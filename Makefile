@@ -4,7 +4,7 @@ KOF ?= kof
 CFLAGS := -free -I copybooks
 RUNENV := BANK_HOME=$(CURDIR) COB_LIBRARY_PATH=$(CURDIR)/build
 
-.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal java-test
+.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal java-test java-compile differential
 
 dirs:
 	@mkdir -p build var/data var/journal var/audit var/out var/in var/run
@@ -62,6 +62,12 @@ kof-portal: build
 
 java-test:
 	mvn -B -f java/pom.xml test
+
+java-compile:
+	mvn -B -f java/pom.xml compile
+
+differential: build java-compile
+	bash harness/differential/run.sh
 
 clean:
 	rm -rf build var/data var/journal var/audit tools/kof/build tools/kof/exbuild tools/kof/facadetest* tools/kof/portalrun
