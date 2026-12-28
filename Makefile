@@ -4,7 +4,7 @@ KOF ?= kof
 CFLAGS := -free -I copybooks
 RUNENV := BANK_HOME=$(CURDIR) COB_LIBRARY_PATH=$(CURDIR)/build
 
-.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal
+.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal java-test
 
 dirs:
 	@mkdir -p build var/data var/journal var/audit var/out var/in var/run
@@ -59,6 +59,9 @@ kof-portal: build
 	@cat tools/kof/src/KofBank.kf tools/kof/facade/BffTypes.kf tools/kof/facade/Bff.kf tools/kof/facade/Portal.kf tools/kof/facade/Demo.kf > tools/kof/portalrun/PortalDemo.kf
 	@$(RUNENV) tests/run.sh --reset-only
 	@cd tools/kof/portalrun && $(RUNENV) $(KOF) run PortalDemo.kf
+
+java-test:
+	mvn -B -f java/pom.xml test
 
 clean:
 	rm -rf build var/data var/journal var/audit tools/kof/build tools/kof/exbuild tools/kof/facadetest* tools/kof/portalrun
