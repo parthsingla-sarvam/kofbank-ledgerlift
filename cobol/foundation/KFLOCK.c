@@ -45,9 +45,20 @@
 #include <ctype.h>
 #include <errno.h>
 #include <fcntl.h>
-#include <unistd.h>
 #include <time.h>
+
+#ifdef _WIN32
+#include <windows.h>
+#include <io.h>
+#include <sys/stat.h>
+#define lk_open(path) _open((path), _O_RDWR | _O_CREAT | _O_BINARY, _S_IREAD | _S_IWRITE)
+#define lk_close(fd) _close(fd)
+#else
+#include <unistd.h>
 #include <sys/file.h>
+#define lk_open(path) open((path), O_RDWR | O_CREAT | O_CLOEXEC, 0644)
+#define lk_close(fd) close(fd)
+#endif
 
 #define MAXLOCKS 256
 
@@ -61,12 +72,75 @@ static long lk_deadline_ms(void)
     return v > 0 ? v : 0;
 }
 
+#ifdef _WIN32
+static long lk_now_ms(void)
+{
+    return (long)GetTickCount64();
+}
+
+static int lk_try_lock(int fd, int nonblock)
+{
+    HANDLE h = (HANDLE)_get_osfhandle(fd);
+    OVERLAPPED ov;
+    DWORD flags = LOCKFILE_EXCLUSIVE_LOCK;
+    if (h == INVALID_HANDLE_VALUE)
+        return -1;
+    memset(&ov, 0, sizeof ov);
+    if (nonblock)
+        flags |= LOCKFILE_FAIL_IMMEDIATELY;
+    if (!LockFileEx(h, flags, 0, 1, 0, &ov)) {
+        DWORD e = GetLastError();
+        if (nonblock && (e == ERROR_LOCK_VIOLATION || e == ERROR_SHARING_VIOLATION))
+            return 1;
+        return -1;
+    }
+    return 0;
+}
+
+static void lk_unlock(int fd)
+{
+    HANDLE h = (HANDLE)_get_osfhandle(fd);
+    OVERLAPPED ov;
+    if (h == INVALID_HANDLE_VALUE)
+        return;
+    memset(&ov, 0, sizeof ov);
+    UnlockFileEx(h, 0, 1, 0, &ov);
+}
+
+static void lk_sleep_ms(int ms)
+{
+    Sleep((DWORD)ms);
+}
+#else
 static long lk_now_ms(void)
 {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return ts.tv_sec * 1000L + ts.tv_nsec / 1000000L;
 }
+
+static int lk_try_lock(int fd, int nonblock)
+{
+    if (flock(fd, LOCK_EX | (nonblock ? LOCK_NB : 0)) == 0)
+        return 0;
+    if (nonblock && (errno == EWOULDBLOCK || errno == EACCES))
+        return 1;
+    return -1;
+}
+
+static void lk_unlock(int fd)
+{
+    flock(fd, LOCK_UN);
+}
+
+static void lk_sleep_ms(int ms)
+{
+    struct timespec nap;
+    nap.tv_sec = 0;
+    nap.tv_nsec = (long)ms * 1000000L;
+    nanosleep(&nap, NULL);
+}
+#endif
 
 static int   lk_fd[MAXLOCKS];
 static char  lk_path[MAXLOCKS][700];
@@ -108,12 +182,15 @@ static void lk_status(char *out, const char *code)
     out[1] = code[1];
 }
 
+#ifdef _WIN32
+__declspec(dllexport)
+#endif
 void KFLOCK(char *mode, char *base, char *name, char *status)
 {
     char b[96], nm[80], clean[80], path[700];
     char m;
     long deadline, start, waited;
-    int  i, fd, e;
+    int  i, fd, r;
 
     lk_trim(base, 80, b);
     lk_trim(name, 64, nm);
@@ -135,16 +212,16 @@ void KFLOCK(char *mode, char *base, char *name, char *status)
             lk_status(status, "61");
             return;
         }
-        fd = open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
+        fd = lk_open(path);
         if (fd < 0) {
             lk_status(status, "EF");
             return;
         }
         if (m == 'A') {
-            if (flock(fd, LOCK_EX | LOCK_NB) != 0) {
-                e = errno;
-                close(fd);
-                lk_status(status, (e == EWOULDBLOCK || e == EACCES) ? "61" : "EF");
+            r = lk_try_lock(fd, 1);
+            if (r != 0) {
+                lk_close(fd);
+                lk_status(status, r == 1 ? "61" : "EF");
                 return;
             }
         } else {
@@ -152,17 +229,18 @@ void KFLOCK(char *mode, char *base, char *name, char *status)
             deadline = lk_deadline_ms();
             start = lk_now_ms();
             for (;;) {
-                if (flock(fd, LOCK_EX | LOCK_NB) == 0)
+                r = lk_try_lock(fd, 1);
+                if (r == 0)
                     break;
-                e = errno;
-                if (e != EWOULDBLOCK && e != EACCES) {
-                    close(fd);
+                if (r < 0) {
+                    lk_close(fd);
                     lk_status(status, "EF");
                     return;
                 }
                 if (deadline == 0) {
-                    if (flock(fd, LOCK_EX) != 0) {
-                        close(fd);
+                    r = lk_try_lock(fd, 0);
+                    if (r != 0) {
+                        lk_close(fd);
                         lk_status(status, "EF");
                         return;
                     }
@@ -170,16 +248,11 @@ void KFLOCK(char *mode, char *base, char *name, char *status)
                 }
                 waited = lk_now_ms() - start;
                 if (waited >= deadline) {
-                    close(fd);
+                    lk_close(fd);
                     lk_status(status, "62");
                     return;
                 }
-                {
-                    struct timespec nap;
-                    nap.tv_sec = 0;
-                    nap.tv_nsec = 2000000; /* 2ms poll interval */
-                    nanosleep(&nap, NULL);
-                }
+                lk_sleep_ms(2); /* 2ms poll interval */
             }
         }
         lk_fd[lk_n] = fd;
@@ -196,8 +269,8 @@ void KFLOCK(char *mode, char *base, char *name, char *status)
             lk_status(status, "00");
             return;
         }
-        flock(lk_fd[i], LOCK_UN);
-        close(lk_fd[i]);
+        lk_unlock(lk_fd[i]);
+        lk_close(lk_fd[i]);
         for (; i < lk_n - 1; i++) {
             lk_fd[i] = lk_fd[i + 1];
             strcpy(lk_path[i], lk_path[i + 1]);
