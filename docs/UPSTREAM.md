@@ -37,11 +37,11 @@ KofBank is a real GnuCOBOL core-banking project with ledger, transaction, intere
 - Clean upstream `main` does not build with GnuCOBOL 3.2.0 because several COBOL programs pass COMP-3 numeric fields directly to `STRING`.
 - The compatibility branch moves those fields to edited display fields before `STRING`.
 - With the compatibility patches, `make build` succeeds.
-- `make test` result: **1627 tests, 1624 passed, 3 failed**.
-- Failing tests:
-  - `collections.audit.create` expected `1`, actual `0`
-  - `collections.audit.execute` expected `1`, actual `0`
-  - `collections.audit.recover` expected `1`, actual `0`
+- Initial `make test` result: 1627 tests, 1624 passed, 3 failed (`collections.audit.create`, `collections.audit.execute`, `collections.audit.recover`).
+- Root cause of the three failures: collections callers pass 12-byte `WS-BEFORE` and status fields to `COLAUD`, whose LINKAGE `LS-BEFORE`/`LS-AFTER` were `PIC X(120)`. `COLAUD` read 120 bytes from 12-byte fields, pulling adjacent working-storage into the audit line; `BAUD` then failed `WRITE` with GnuCOBOL status 71 and silently dropped the line.
+- Baseline fix: `cobol/collections/COLAUD.cbl` now declares `LS-BEFORE`/`LS-AFTER` as `PIC X(12)` to match all collections callers.
+- Final `make test` result: **1627 passed, 0 failed**; concurrency: **45 passed, 0 failed**.
+- Baseline run: https://github.com/parthsingla-sarvam/kofbank-ledgerlift/actions/runs/52359444899
 
 ## Compatibility patches
 
@@ -50,6 +50,7 @@ KofBank is a real GnuCOBOL core-banking project with ledger, transaction, intere
 - `cobol/foundation/BJRN.cbl`: move COMP-3 total to an edited field before `STRING`.
 - `cobol/transactions/BTXNLFC.cbl`: move COMP-3 amount to an edited field before `STRING`.
 - `cobol/foundation/KFLOCK.c`: add a `_WIN32` implementation using `LockFileEx` and `UnlockFileEx`.
+- `cobol/collections/COLAUD.cbl`: match `LS-BEFORE`/`LS-AFTER` to the 12-byte collections caller buffers (fixes the three collections audit baseline failures).
 
 ## Open upstream PRs to use as defect cases
 
