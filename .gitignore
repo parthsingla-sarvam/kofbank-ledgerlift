@@ -2,6 +2,7 @@
 !docs/*.md
 build/
 var/
+java/target/
 *.o
 *.so
 *.cbl.lst

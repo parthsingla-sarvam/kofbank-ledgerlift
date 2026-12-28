@@ -1,0 +1,27 @@
+name: Java Core
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - baseline/ubuntu-ci
+      - feat/java-posting-core
+
+jobs:
+  java-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Test Java core
+        run: mvn -B -f java/pom.xml test
