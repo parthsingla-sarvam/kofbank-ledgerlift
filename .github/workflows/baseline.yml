@@ -1,0 +1,41 @@
+name: Baseline
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - baseline/ubuntu-ci
+
+jobs:
+  ubuntu-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol make gcc
+          cobc --version
+
+      - name: Build
+        run: |
+          set -o pipefail
+          make build 2>&1 | tee baseline-build.log
+
+      - name: Test
+        run: |
+          set -o pipefail
+          make test 2>&1 | tee baseline-test.log
+
+      - name: Upload baseline logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baseline-logs
+          path: |
+            baseline-build.log
+            baseline-test.log
