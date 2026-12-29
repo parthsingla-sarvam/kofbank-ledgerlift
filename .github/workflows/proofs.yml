@@ -1,0 +1,33 @@
+name: Proofs
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - baseline/ubuntu-ci
+      - feat/java-posting-core
+
+jobs:
+  openjml:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Run OpenJML ESC
+        run: bash tools/run-openjml.sh proofs/Trivial.java
+
+      - name: Upload OpenJML log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openjml-log
+          path: build/openjml/openjml-esc.log
