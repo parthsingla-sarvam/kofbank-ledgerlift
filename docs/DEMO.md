@@ -28,3 +28,4 @@ Run this script from the repository root (`make demo` prints it). The demo is 2 
 - `make evidence-check` can be shown separately if time allows: it passes on the current tree and fails when any hashed source file is modified.
 - The headline moment is the mutation matrix in the dashboard: six of nine mutants fail the OpenJML proofs, including the double-entry balance check.
 - All AI-assisted work used Sarvam Code only; see `docs/AI_USAGE.md`. No video file is committed to the repository.
+- For an AI-generated explainer video (Indus / Sarvam Studio Product Explainer Video), use the brief, storyboard, voiceover script, and 1080p screen list in `docs/DEMO_VIDEO.md`.

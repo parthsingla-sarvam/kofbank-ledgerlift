@@ -273,7 +273,7 @@ docs               architecture, proof, benchmark, demo, and AI usage docs
 
 Related docs: `docs/ARCHITECTURE.md`, `docs/PROPERTIES.md`, `docs/PROOF.md`,
 `docs/BENCHMARK.md`, `docs/KNOWN_DIFFERENCES.md`, `docs/DEMO.md`,
-`docs/UPSTREAM.md`, `docs/AI_USAGE.md`.
+`docs/DEMO_VIDEO.md`, `docs/UPSTREAM.md`, `docs/AI_USAGE.md`.
 
 ## License
 
