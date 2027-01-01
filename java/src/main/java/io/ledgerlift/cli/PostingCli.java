@@ -121,7 +121,13 @@ public final class PostingCli {
                 field(fields, 5),
                 field(fields, 6),
                 field(fields, 7),
-                field(fields, 8));
+                field(fields, 8),
+                optionalRole(fields));
+    }
+
+    private static String optionalRole(String[] fields) {
+        String role = field(fields, 9);
+        return role.isEmpty() ? io.ledgerlift.core.AuthorizationGuard.DEFAULT_ROLE : role;
     }
 
     private static Posting parsePosting(String[] fields) {
@@ -246,6 +252,7 @@ public final class PostingCli {
         private final String operator;
         private final String corr;
         private final String request;
+        private final String role;
         private final List<Posting> postings = new ArrayList<>();
 
         private JournalBuilder(
@@ -256,7 +263,8 @@ public final class PostingCli {
                 String channel,
                 String operator,
                 String corr,
-                String request) {
+                String request,
+                String role) {
             this.journalId = journalId;
             this.txnId = txnId;
             this.type = type;
@@ -265,6 +273,7 @@ public final class PostingCli {
             this.operator = operator;
             this.corr = corr;
             this.request = request;
+            this.role = role;
         }
 
         private Journal build() {
@@ -277,7 +286,8 @@ public final class PostingCli {
                     operator,
                     corr,
                     request,
-                    postings);
+                    postings,
+                    role);
         }
     }
 }

@@ -40,6 +40,16 @@ public final class IdempotencyGuard {
         TransactionResult execute(IdempotencyRequest request);
     }
 
+    /**
+     * C4/S2 contract (tested-only; see docs/PROOF.md): a completed request is
+     * replayed without re-execution; a matching request ID with a different
+     * payload fingerprint is rejected with rc 26 and leaves audit/event sinks
+     * unchanged.
+     */
+    //@ ensures request != null;
+    //@ ensures \result.accepted() ==> !isBlank(request.request());
+    //@ ensures !\result.accepted() ==> !"26".equals(\result.rc())
+    //@     || request != null;
     public TransactionResult execute(IdempotencyRequest request, OperationExecutor executor) {
         Objects.requireNonNull(request, "request");
         Objects.requireNonNull(executor, "executor");

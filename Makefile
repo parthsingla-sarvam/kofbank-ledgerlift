@@ -4,7 +4,7 @@ KOF ?= kof
 CFLAGS := -free -I copybooks
 RUNENV := BANK_HOME=$(CURDIR) COB_LIBRARY_PATH=$(CURDIR)/build
 
-.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal java-test java-compile differential
+.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal java-test java-compile differential verify mutants bench bench-smoke judge evidence evidence-check parity-report demo
 
 dirs:
 	@mkdir -p build var/data var/journal var/audit var/out var/in var/run
@@ -68,6 +68,33 @@ java-compile:
 
 differential: build java-compile
 	bash harness/differential/run.sh
+
+verify:
+	bash tools/run-openjml.sh
+
+mutants:
+	bash harness/mutants/run.sh
+
+bench:
+	bash harness/bench/run.sh full
+
+bench-smoke:
+	bash harness/bench/run.sh smoke
+
+parity-report:
+	bash tools/parity-report.sh
+
+evidence:
+	bash tools/evidence.sh
+
+evidence-check:
+	bash tools/evidence-check.sh
+
+judge:
+	bash tools/judge.sh
+
+demo:
+	bash tools/demo.sh
 
 clean:
 	rm -rf build var/data var/journal var/audit tools/kof/build tools/kof/exbuild tools/kof/facadetest* tools/kof/portalrun

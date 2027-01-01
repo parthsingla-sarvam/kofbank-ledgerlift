@@ -35,11 +35,47 @@ public record TransactionPostingRequest(
         int splitCount,
         List<SplitLeg> splitLegs,
         String dueDate,
-        int installment) {
+        int installment,
+        String role) {
 
     public TransactionPostingRequest {
         splitLegs = splitLegs == null
                 ? List.of()
                 : Collections.unmodifiableList(new ArrayList<>(splitLegs));
+    }
+
+    /**
+     * Compatibility constructor for requests without an explicit operator
+     * role; applies the default posting role from {@link AuthorizationGuard}.
+     */
+    public TransactionPostingRequest(
+            String txnId,
+            String type,
+            String status,
+            String src,
+            String dst,
+            long amountPaise,
+            String currency,
+            String description,
+            String operator,
+            String corr,
+            String request,
+            String reason,
+            String origin,
+            String bizDate,
+            String journalId,
+            String ref,
+            String facility,
+            long principalPaise,
+            long interestPaise,
+            long feePaise,
+            int splitCount,
+            List<SplitLeg> splitLegs,
+            String dueDate,
+            int installment) {
+        this(txnId, type, status, src, dst, amountPaise, currency, description,
+                operator, corr, request, reason, origin, bizDate, journalId, ref,
+                facility, principalPaise, interestPaise, feePaise, splitCount,
+                splitLegs, dueDate, installment, AuthorizationGuard.DEFAULT_ROLE);
     }
 }

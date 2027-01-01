@@ -1,0 +1,9 @@
+workload_id,profile,implementation,phase,run,wall_ms,throughput_pps,peak_rss_kb,samples,accepted,rejected
+smoke-a1000-j100-p5000-s20260101,smoke,cobol,warmup,1,4574.602,1092.99,14048,100,100,0
+smoke-a1000-j100-p5000-s20260101,smoke,cobol,measured,1,4156.338,1202.98,14028,100,100,0
+smoke-a1000-j100-p5000-s20260101,smoke,cobol,measured,2,4197.397,1191.21,14024,100,100,0
+smoke-a1000-j100-p5000-s20260101,smoke,cobol,measured,3,5503.366,908.53,14024,100,100,0
+smoke-a1000-j100-p5000-s20260101,smoke,java,warmup,1,574.446,8704.04,14080,100,100,0
+smoke-a1000-j100-p5000-s20260101,smoke,java,measured,1,536.613,9317.70,14052,100,100,0
+smoke-a1000-j100-p5000-s20260101,smoke,java,measured,2,566.704,8822.95,14068,100,100,0
+smoke-a1000-j100-p5000-s20260101,smoke,java,measured,3,623.109,8024.28,14056,100,100,0

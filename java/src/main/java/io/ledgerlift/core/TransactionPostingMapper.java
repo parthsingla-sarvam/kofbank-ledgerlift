@@ -259,7 +259,8 @@ public final class TransactionPostingMapper {
                 nz(request.operator()),
                 nz(request.corr()),
                 nz(request.request()),
-                postings);
+                postings,
+                request.role());
     }
 
     private static Posting posting(

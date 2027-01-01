@@ -1,5 +1,7 @@
 *.md
 !docs/*.md
+!reports/parity.md
+!reports/bench/summary.md
 build/
 var/
 java/target/

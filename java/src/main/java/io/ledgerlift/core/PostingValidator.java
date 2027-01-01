@@ -10,8 +10,21 @@ import java.util.Set;
  */
 public final class PostingValidator {
 
-    public static final int MAX_POSTINGS = 50;
+    public static final int MAX_POSTINGS = PostingRules.MAX_POSTINGS;
+    public static final long MAX_AMOUNT_PAISE = PostingRules.MAX_AMOUNT_PAISE;
 
+    /**
+     * C2/S3 contract (tested-only; see docs/PROOF.md): invalid count, GL,
+     * debit/credit flag, non-positive amount, overflow, out-of-range amount,
+     * or unbalanced totals are rejected with rc 20 and no state mutation. The
+     * pure double-entry rule predicate is proved in proofs/ProofSuite.java.
+     */
+    //@ ensures !\result.accepted() ==> "20".equals(\result.rc());
+    //@ ensures \result.accepted() ==> journal != null && validGlCodes != null;
+    //@ ensures \result.accepted() ==> 1 <= journal.postings().size() && journal.postings().size() <= 50;
+    //@ ensures \result.accepted() ==> \forall int i; 0 <= i < journal.postings().size();
+    //@            journal.postings().get(i).amountPaise() > 0L
+    //@            && journal.postings().get(i).amountPaise() <= 99999999999999999L;
     public ValidationResult validate(Journal journal, Set<String> validGlCodes) {
         if (journal == null) {
             return ValidationResult.reject("JOURNAL REQUIRED");
@@ -21,7 +34,7 @@ public final class PostingValidator {
         }
 
         var postings = journal.postings();
-        if (postings.isEmpty() || postings.size() > MAX_POSTINGS) {
+        if (!PostingRules.validPostingCount(postings.size())) {
             return ValidationResult.reject("INVALID POSTING COUNT");
         }
 
@@ -34,10 +47,10 @@ public final class PostingValidator {
             if (!validGlCodes.contains(posting.glCode())) {
                 return ValidationResult.reject("UNKNOWN GL ACCOUNT");
             }
-            if (posting.dc() != 'D' && posting.dc() != 'C') {
+            if (!PostingRules.validDc(posting.dc())) {
                 return ValidationResult.reject("INVALID DEBIT CREDIT");
             }
-            if (posting.amountPaise() <= 0L) {
+            if (!PostingRules.positiveAmount(posting.amountPaise())) {
                 return ValidationResult.reject("AMOUNT MUST BE POSITIVE");
             }
             try {
@@ -50,8 +63,13 @@ public final class PostingValidator {
                 return ValidationResult.reject("AMOUNT OVERFLOW");
             }
         }
+        for (Posting posting : postings) {
+            if (!PostingRules.amountWithinMaximum(posting.amountPaise())) {
+                return ValidationResult.reject("AMOUNT EXCEEDS MAXIMUM");
+            }
+        }
 
-        if (debits != credits) {
+        if (!PostingRules.doubleEntryBalanced(debits, credits)) {
             return ValidationResult.reject("DEBIT CREDIT MISMATCH");
         }
         return ValidationResult.ok();

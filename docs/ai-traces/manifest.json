@@ -1,0 +1,9 @@
+{
+  "schema": "ledgerlift-ai-traces-v1",
+  "tool": "Sarvam Code",
+  "trace_source": "Sarvam Code session traces",
+  "ai_usage_doc": "docs/AI_USAGE.md",
+  "trace_directory": "docs/ai-traces/",
+  "other_ai_tools": [],
+  "traces": []
+}

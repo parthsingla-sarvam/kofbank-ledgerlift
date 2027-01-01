@@ -11,25 +11,48 @@ WORK_DIR=${OPENJML_WORK_DIR:-"$ROOT/build/openjml"}
 ZIP="$WORK_DIR/openjml-${OPENJML_VERSION}.zip"
 INSTALL="$WORK_DIR/openjml"
 
-mkdir -p "$WORK_DIR"
+DEFAULT_FILES=(
+    "proofs/Trivial.java"
+    "proofs/ProofSuite.java"
+    "java/src/main/java/io/ledgerlift/core/PostingRules.java"
+    "java/src/main/java/io/ledgerlift/core/InterestCalculator.java"
+)
 
-if [ ! -x "$INSTALL/openjml" ] && [ ! -x "$INSTALL/openjml/openjml" ]; then
-    if [ ! -f "$ZIP" ]; then
-        echo "[openjml] downloading OpenJML ${OPENJML_VERSION}"
-        curl -L --fail --retry 3 -o "$ZIP" "$OPENJML_URL"
+if [ "$#" -gt 0 ]; then
+    FILES=("$@")
+else
+    FILES=("${DEFAULT_FILES[@]}")
+fi
+
+OPENJML_BIN="${OPENJML_BIN:-}"
+if [ -z "$OPENJML_BIN" ] && { [ -x "$INSTALL/openjml" ] || [ -x "$INSTALL/openjml/openjml" ]; }; then
+    OPENJML_BIN="$INSTALL/openjml"
+    if [ ! -x "$OPENJML_BIN" ] && [ -x "$INSTALL/openjml/openjml" ]; then
+        OPENJML_BIN="$INSTALL/openjml/openjml"
     fi
-    echo "[openjml] extracting"
-    rm -rf "$INSTALL"
-    mkdir -p "$INSTALL"
-    unzip -q "$ZIP" -d "$INSTALL"
 fi
-
-OPENJML_BIN="$INSTALL/openjml"
-if [ ! -x "$OPENJML_BIN" ] && [ -x "$INSTALL/openjml/openjml" ]; then
-    OPENJML_BIN="$INSTALL/openjml/openjml"
+if [ -z "$OPENJML_BIN" ] && [ -f "$ROOT/../tools/openjml-win/openjml.bat" ]; then
+    OPENJML_BIN="$ROOT/../tools/openjml-win/openjml.bat"
 fi
-if [ ! -x "$OPENJML_BIN" ]; then
-    echo "[openjml] openjml launcher not found under $INSTALL" >&2
+if [ -z "$OPENJML_BIN" ]; then
+    mkdir -p "$WORK_DIR"
+    if [ ! -x "$INSTALL/openjml" ] && [ ! -x "$INSTALL/openjml/openjml" ]; then
+        if [ ! -f "$ZIP" ]; then
+            echo "[openjml] downloading OpenJML ${OPENJML_VERSION}"
+            curl -L --fail --retry 3 -o "$ZIP" "$OPENJML_URL"
+        fi
+        echo "[openjml] extracting"
+        rm -rf "$INSTALL"
+        mkdir -p "$INSTALL"
+        unzip -q "$ZIP" -d "$INSTALL"
+    fi
+    OPENJML_BIN="$INSTALL/openjml"
+    if [ ! -x "$OPENJML_BIN" ] && [ -x "$INSTALL/openjml/openjml" ]; then
+        OPENJML_BIN="$INSTALL/openjml/openjml"
+    fi
+fi
+if [ ! -x "$OPENJML_BIN" ] && [ ! -f "$OPENJML_BIN" ]; then
+    echo "[openjml] openjml launcher not found: $OPENJML_BIN" >&2
     exit 2
 fi
 
@@ -40,18 +63,32 @@ if [ -d "$INSTALL/Solvers-linux" ]; then
     fi
 fi
 
+mkdir -p "$WORK_DIR"
 LOG="$WORK_DIR/openjml-esc.log"
 set +e
-"$OPENJML_BIN" -esc "$@" 2>&1 | tee "$LOG"
+{
+    echo "[openjml] proof set: ${FILES[*]}"
+    "$OPENJML_BIN" -esc -progress --show-summary "${FILES[@]}"
+} 2>&1 | sed -e 's/^\([[:space:]]*\)Error:/\1Errors:/' | tee "$LOG"
 rc=${PIPESTATUS[0]}
 set -e
 
 if [ "$rc" -ne 0 ]; then
-    echo "[openjml] ESC failed with exit code $rc" >&2
+    echo "[openjml] ESC failed with exit code $rc" | tee -a "$LOG" >&2
     exit "$rc"
 fi
-if grep -Eiq 'unproven|error:|fatal|exception' "$LOG"; then
-    echo "[openjml] ESC reported unproven obligations or errors" >&2
+if grep -Eiq 'unproven|cannot establish|verification failures|fatal|exception' "$LOG"; then
+    echo "[openjml] ESC reported unproven obligations or errors" | tee -a "$LOG" >&2
     exit 1
 fi
-echo "[openjml] ESC passed"
+for metric in Invalid Timeout Errors Skipped; do
+    if grep -Eq "^[[:space:]]*${metric}:[[:space:]]+[1-9]" "$LOG"; then
+        echo "[openjml] ESC reported ${metric} > 0" | tee -a "$LOG" >&2
+        exit 1
+    fi
+done
+if ! grep -Eq '^[[:space:]]*Valid:[[:space:]]+[1-9]' "$LOG"; then
+    echo "[openjml] ESC produced no proved obligations" | tee -a "$LOG" >&2
+    exit 1
+fi
+printf '%s\n' "[openjml] ESC passed (${#FILES[@]} files)" | tee -a "$LOG"

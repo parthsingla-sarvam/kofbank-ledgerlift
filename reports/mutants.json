@@ -1,0 +1,56 @@
+[
+  {
+    "property": "C1 double-entry balance check removed",
+    "tests_failed": true,
+    "proof_failed": true,
+    "killed": true
+  },
+  {
+    "property": "C4 duplicate journal check removed",
+    "tests_failed": true,
+    "proof_failed": true,
+    "killed": true
+  },
+  {
+    "property": "C5 asset/liability sign rule flipped",
+    "tests_failed": true,
+    "proof_failed": true,
+    "killed": true
+  },
+  {
+    "property": "C6 postings log append skipped",
+    "tests_failed": true,
+    "proof_failed": false,
+    "killed": true
+  },
+  {
+    "property": "C6 audit/event emission skipped",
+    "tests_failed": true,
+    "proof_failed": false,
+    "killed": true
+  },
+  {
+    "property": "S1 unauthorized operator allowed",
+    "tests_failed": true,
+    "proof_failed": true,
+    "killed": true
+  },
+  {
+    "property": "S3 amount bound removed",
+    "tests_failed": true,
+    "proof_failed": true,
+    "killed": true
+  },
+  {
+    "property": "C7 invalid transaction state transition allowed",
+    "tests_failed": true,
+    "proof_failed": false,
+    "killed": true
+  },
+  {
+    "property": "C8 interest rounding on ties changed",
+    "tests_failed": true,
+    "proof_failed": true,
+    "killed": true
+  }
+]
