@@ -1,7 +1,22 @@
 name: Benchmark
 
+# The smoke profile runs on pull requests, pushes to main, and manual dispatch.
+# The full profile (100,000 accounts / 1,000,000 postings / 20,000 journals,
+# 5 warmup + 10 measured runs) is hours-long because upstream BGLPST scans the
+# whole journal log for every journal; it is opt-in by manual dispatch only and
+# is normally run locally with `make bench`.
+
 on:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: "Benchmark profile to run on manual dispatch"
+        required: false
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - full
   pull_request:
   push:
     branches:
@@ -9,8 +24,8 @@ on:
 
 jobs:
   benchmark-smoke:
-    name: Benchmark smoke (pull request)
-    if: github.event_name == 'pull_request'
+    name: Benchmark smoke
+    if: github.event_name != 'workflow_dispatch' || inputs.profile != 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,10 +57,10 @@ jobs:
           if-no-files-found: ignore
 
   benchmark-full:
-    name: Benchmark full (main / manual)
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    name: Benchmark full (manual, long-running)
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'full'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 360
     steps:
       - name: Checkout
         uses: actions/checkout@v4

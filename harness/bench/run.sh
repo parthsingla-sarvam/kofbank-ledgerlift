@@ -64,10 +64,12 @@ for tool in awk sort grep sed cc cobc javac java stat find xargs; do
     fi
 done
 
+PLATFORM_WINDOWS=0
 case "$(uname -s)" in
     MINGW*|MSYS*|CYGWIN*)
         MOD_EXT=dll
         EXE_EXT=.exe
+        PLATFORM_WINDOWS=1
         ;;
     *)
         MOD_EXT=so
@@ -264,12 +266,39 @@ now_us_set() {
 }
 
 RUN_RC=0
+RUN_WALL_US=0
 run_with_measurement() {
     local rss_file=$1 stdout_file=$2 stderr_file=$3
     shift 3
     local rc=0
+    RUN_WALL_US=0
     set +e
-    if [ -x /usr/bin/time ]; then
+    if [ "$PLATFORM_WINDOWS" -eq 1 ] && command -v powershell.exe >/dev/null 2>&1 \
+        && [ -f harness/bench/measure-windows.ps1 ]; then
+        local cmd_file="$rss_file.cmd" wall_file="$rss_file.wall"
+        : > "$cmd_file"
+        local arg
+        for arg in "$@"; do
+            printf '%s\n' "$arg" >> "$cmd_file"
+        done
+        local native_cmd native_out native_err native_rss native_wall native_script
+        native_cmd=$(cygpath -w "$cmd_file" 2>/dev/null || printf '%s' "$cmd_file")
+        native_out=$(cygpath -w "$stdout_file" 2>/dev/null || printf '%s' "$stdout_file")
+        native_err=$(cygpath -w "$stderr_file" 2>/dev/null || printf '%s' "$stderr_file")
+        native_rss=$(cygpath -w "$rss_file" 2>/dev/null || printf '%s' "$rss_file")
+        native_wall=$(cygpath -w "$wall_file" 2>/dev/null || printf '%s' "$wall_file")
+        native_script=$(cygpath -w "$ROOT/harness/bench/measure-windows.ps1" 2>/dev/null || printf '%s' "$ROOT/harness/bench/measure-windows.ps1")
+        BENCH_CMD_FILE="$native_cmd" powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass \
+            -File "$native_script" \
+            -OutFile "$native_out" -ErrFile "$native_err" \
+            -RssFile "$native_rss" -WallFile "$native_wall"
+        rc=$?
+        local measured_wall
+        measured_wall=$(tr -d '\r\n' < "$wall_file" 2>/dev/null || printf '0')
+        if [ -n "$measured_wall" ] && [ "$measured_wall" -gt 0 ] 2>/dev/null; then
+            RUN_WALL_US=$measured_wall
+        fi
+    elif [ -x /usr/bin/time ]; then
         /usr/bin/time -v -o "$rss_file" "$@" > "$stdout_file" 2> "$stderr_file"
         rc=$?
     else
@@ -373,24 +402,25 @@ execute_run() {
     rm -f "$lat_file"
     local t0 t1 rc journals accepted rejected postings expected_journals expected_postings
 
+    now_us_set
+    t0=$NOW_US_VALUE
     if [ "$impl" = "cobol" ]; then
         reset_cobol_state
-        now_us_set
-        t0=$NOW_US_VALUE
         run_with_measurement "$rss_file" "$stdout_file" "$stderr_file" \
             "$DRIVER_REL" "$workload_rel" "$lat_rel"
-        now_us_set
-        t1=$NOW_US_VALUE
     else
-        now_us_set
-        t0=$NOW_US_VALUE
         run_with_measurement "$rss_file" "$stdout_file" "$stderr_file" \
             java "${JAVA_OPTS[@]}" -cp "$JAVA_BUILD_REL" BenchJava \
             "$workload_rel" "$lat_rel" etc/chart.cfg
-        now_us_set
-        t1=$NOW_US_VALUE
     fi
     rc=$RUN_RC
+    local wall_us
+    if [ "$RUN_WALL_US" -gt 0 ]; then
+        wall_us=$RUN_WALL_US
+    else
+        now_us_set
+        wall_us=$((NOW_US_VALUE - t0))
+    fi
     if [ "$rc" -ne 0 ]; then
         echo "[bench] $impl $phase run $idx failed (rc=$rc)" >&2
         sed 's/^/  /' "$stderr_file" >&2 || true
@@ -418,12 +448,11 @@ execute_run() {
         exit 1
     fi
 
-    local rss_kb wall_us wall_ms throughput_pps
+    local rss_kb wall_ms throughput_pps
     rss_kb=$(parse_rss_kb "$rss_file")
     if [ -z "$rss_kb" ]; then
         rss_kb=0
     fi
-    wall_us=$((t1 - t0))
     wall_ms=$(awk -v us="$wall_us" 'BEGIN { printf "%.3f", us / 1000.0 }')
     throughput_pps=$(awk -v us="$wall_us" -v p="$expected_postings" \
         'BEGIN { if (us <= 0) print "0.00"; else printf "%.2f", p * 1000000.0 / us }')

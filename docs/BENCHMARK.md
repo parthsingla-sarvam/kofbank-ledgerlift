@@ -15,9 +15,9 @@ recorded machine and must not be read as mainframe throughput.
 
 ## What is compared
 
-- **COBOL (`cobol`)**: the unmodified upstream posting modules `BGLPST`,
-  `BJRN`, `BHSH`, `BWR` and the `KFLOCK` native helper, compiled for this
-  benchmark with `cobc -O2 -free` (GnuCOBOL 3.2.0) into
+- **COBOL (`cobol`)**: the pinned upstream posting modules `BGLPST`, `BJRN`,
+  `BHSH`, `BWR` and the `KFLOCK` native helper, compiled for this benchmark with
+  `cobc -O2 -free` (GnuCOBOL 3.2.0) into
   `build/bench/cobol/lib`. `harness/bench/cobol_bench_driver.cbl` reads the
   workload in the golden journal format, submits one journal per `CALL "BGLPST"`
   and records elapsed nanoseconds around that call. The upstream duplicate
@@ -56,14 +56,14 @@ Profiles implemented in `harness/bench/run.sh`:
 | `smoke` | 1,000 | 100 | 5,000 | 20260101 | 1 | 3 | 5 |
 | `full` | 100,000 | 20,000 | 1,000,000 | 20260101 | 5 | 10 | 5 |
 
-The `full` profile implements the parameters from `IMPLEMENTATION_PLAN.md`
-section 8 and is selectable with `make bench` (`bash harness/bench/run.sh
-full`). It was **not** run to completion in the reported environment: the
-upstream `BGLPST` duplicate check calls `BJRN` mode `G`, which scans the whole
-`journal.log` for every journal. At 20,000 journals of 51 journal-log lines
-that is roughly 10.2 billion sequential line reads in one pass, and the smoke
-measurement already shows COBOL scaling with journal count (4,197.397 ms
-median run for 100 journals in the committed smoke result). A full pass is
+The `full` profile implements the parameters from
+`docs/IMPLEMENTATION_PLAN.md` section 8 and is selectable with `make bench`
+(`bash harness/bench/run.sh full`). It was **not** run to completion in the
+reported environment: the upstream `BGLPST` duplicate check calls `BJRN` mode
+`G`, which scans the whole `journal.log` for every journal. At 20,000 journals
+of 51 journal-log lines that is roughly 10.2 billion sequential line reads in
+one pass, and the smoke measurement already shows COBOL scaling with journal
+count (3,366.280 ms median run for 100 journals in the committed smoke result). A full pass is
 projected to take hours per measured run, which
 neither the local machine nor the 90-minute CI budget can complete. The
 committed benchmark numbers below are therefore from the `smoke` profile only;
@@ -78,8 +78,11 @@ no full-profile numbers are claimed.
   posting-core latency measured inside each driver (`CALL "BGLPST"` vs
   `PostingEngine.post`), pooled over all measured runs. One batch is one journal
   of 50 postings.
-- **Peak RSS** = maximum resident set size across measured runs, taken from
-  `/usr/bin/time -v` ("Maximum resident set size (kbytes)").
+- **Peak RSS** = maximum resident set size across measured runs: from
+  `/usr/bin/time -v` (`Maximum resident set size (kbytes)`) on POSIX, and on
+  Windows/MSYS from `harness/bench/measure-windows.ps1`, which samples the
+  child process `PeakWorkingSet64` while it runs (MSYS GNU time reports the
+  MSYS wrapper's own RSS for native Windows children and is not used there).
 - **Startup time** = median wall time of fresh processes on a minimal
   one-journal workload (2 postings, balanced, same file for both sides).
 - **Artifact size** = compiled posting-path artifacts: the COBOL benchmark
@@ -101,9 +104,13 @@ no full-profile numbers are claimed.
   Per-run wall time, throughput, peak RSS and sample counts are kept in
   `reports/bench/runs.csv`.
 - Wall time is measured in the harness with bash `EPOCHREALTIME` (microsecond
-  resolution). Peak RSS comes from GNU `/usr/bin/time -v`.
+  resolution); on Windows/MSYS the measurement helper times process start to
+  exit with a .NET `Stopwatch` so PowerShell's own startup is not counted.
+  Peak RSS comes from GNU `/usr/bin/time -v` on POSIX and from the Windows
+  helper's `PeakWorkingSet64` sampling on Windows/MSYS.
 - `hyperfine` and Python are not assumed; the harness only requires bash, awk,
-  coreutils, GNU time (with a `/proc` polling fallback), GnuCOBOL, and JDK 17.
+  coreutils, GnuCOBOL, and JDK 17, plus GNU time (or a `/proc` polling
+  fallback) on POSIX and `powershell.exe` for the Windows measurement helper.
 - A driver run that does not report exactly the expected journal/posting counts
   with zero rejections fails the benchmark.
 - Charts are generated from `reports/bench/raw.csv` by
@@ -140,51 +147,46 @@ These are the values recorded in `reports/bench/raw.csv`,
 - COBOL compiler: cobc (GnuCOBOL) 3.2.0, flags `-O2 (cobc -O2 -free)`
 - Java runtime: `openjdk version "17.0.21.1" 2026-11-17`, JVM flags `-Xms256m -Xmx2g`
 - Host: `MSYS_NT-10.0-26300 3.6.12-50c44b7c.x86_64`, x86_64, 12 logical CPUs
-- Generated (UTC): 2027-01-01T07:55:47Z
+- Generated (UTC): 2027-01-01T14:50:48Z
 
 | Metric | Upstream GnuCOBOL | Java 17 core | Delta (Java - GnuCOBOL) |
 |---|---:|---:|---:|
-| Throughput (postings/s) | 1191.21 | 8822.95 | +7631.74 (+640.7%) |
-| p50 batch latency (ms) | 39.398 | 0.179 | -39.219 (-99.5%) |
-| p95 batch latency (ms) | 74.161 | 0.390 | -73.771 (-99.5%) |
-| p99 batch latency (ms) | 100.945 | 0.680 | -100.265 (-99.3%) |
-| Peak RSS (KB) | 14028 | 14068 | +40 (+0.3%) |
-| Startup time (ms) | 381.702 | 472.087 | +90.385 (+23.7%) |
-| Artifact size (bytes) | 142109 | 87329 | -54780 (-38.5%) |
+| Throughput (postings/s) | 1485.32 | 14543.97 | +13058.65 (+879.2%) |
+| p50 batch latency (ms) | 29.017 | 0.120 | -28.897 (-99.6%) |
+| p95 batch latency (ms) | 42.060 | 0.268 | -41.792 (-99.4%) |
+| p99 batch latency (ms) | 48.845 | 0.377 | -48.468 (-99.2%) |
+| Peak RSS (KB) | 19760 | 62244 | +42484 (+215.0%) |
+| Startup time (ms) | 233.170 | 250.025 | +16.855 (+7.2%) |
+| Artifact size (bytes) | 142109 | 87498 | -54611 (-38.4%) |
 
-Throughput ratio: Java 17 core is 7.41x the GnuCOBOL throughput on this workload.
+Throughput ratio: Java 17 core is 9.79x the GnuCOBOL throughput on this workload.
 
 Per-run measured wall times from `reports/bench/raw.csv` / `runs.csv`: COBOL
-median run 4,197.397 ms (runs 4,156.338 / 4,197.397 / 5,503.366 ms); Java median
-run 566.704 ms (runs 536.613 / 566.704 / 623.109 ms). Peak RSS was
-14,028 KB for COBOL and 14,068 KB for Java. Checksums and raw values are in
+median run 3,366.280 ms (runs 2,949.238 / 3,366.280 / 3,390.800 ms); Java median
+run 343.785 ms (runs 362.248 / 270.672 / 343.785 ms). Peak RSS was
+19,760 KB for COBOL and 62,244 KB for Java. Checksums and raw values are in
 `reports/bench/raw.csv`.
 
 ### Reading these numbers
 
 - `smoke` is intentionally small and is a regression smoke profile, not a
   headline benchmark. The Java measured wall time includes a startup of about
-  0.47 s on this Windows/MSYS environment, so end-to-end throughput is diluted
-  by JVM startup while the per-journal p50 latency (0.179 ms against 39.398 ms)
+  0.25 s on this Windows/MSYS environment, so end-to-end throughput is diluted
+  by JVM startup while the per-journal p50 latency (0.120 ms against 29.017 ms)
   shows the pure posting-core difference.
-- Smoke measurements varied materially between repeated invocations on this
-  host: earlier smoke runs of the same code measured COBOL at 649.46 and
-  976.72 postings/s and Java at 2,605.48 and 3,046.86 postings/s, versus the
-  committed run above (1,191.21 and 8,822.95 postings/s). Within the committed
-  run, measured COBOL throughput ranged from 908.53 to 1,202.98 postings/s and
-  Java from 8,024.28 to 9,317.70 postings/s. Use the smoke profile for
-  regression checks, not headline claims.
+- Within the committed run, measured COBOL throughput ranged from 1,474.58 to
+  1,695.35 postings/s and Java from 13,802.70 to 18,472.54 postings/s. Use the
+  smoke profile for regression checks, not headline claims.
 - The COBOL side does real indexed-file work inside `BGLPST` (GL lookup,
   duplicate journal scan, journal append, balance rewrite, postings-log append
   and lock calls), while the Java core is the pure in-memory engine. This is a
   comparison of the upstream posting path against the modernized core, not an
   isolated language microbenchmark.
 - Per-journal Java latency includes JIT warmup and GC effects across the pooled
-  measured runs (p99 0.680 ms vs p50 0.179 ms in the committed run; larger tail
-  spikes were seen in earlier runs).
-- Startup times on this host include the MSYS2 process-launch overhead and are
-  higher than they would be on a native Linux runner; they are reported as
-  measured on the recorded host.
+  measured runs (p99 0.377 ms vs p50 0.120 ms in the committed run).
+- Peak RSS on the recorded Windows/MSYS host is the child process peak working
+  set sampled by the measurement helper; the earlier MSYS GNU time reading was
+  replaced because it measured the MSYS wrapper rather than the native child.
 - Artifact sizes exclude the OS COBOL runtime and the JDK, as stated above.
 - The full profile is implemented and selectable, but not run here because of
   the upstream quadratic journal-log scan described above. Do not present the

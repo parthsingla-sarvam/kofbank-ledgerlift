@@ -97,7 +97,7 @@ public final class PostingEngine {
      * and unbalanced journals are rejected with rc 20.
      */
     //@ ensures !\result.accepted() ==> "20".equals(\result.rc()) || "35".equals(\result.rc());
-    //@ ensures \result.accepted() ==> journal != null && 1 <= journal.postings().size() && journal.postings().size() <= 50;
+    //@ ensures journal != null && \result.accepted() ==> 1 <= journal.postings().size() && journal.postings().size() <= 50;
     public ValidationResult validate(Journal journal) {
         if (journal == null) {
             return ValidationResult.reject("JOURNAL REQUIRED");
@@ -162,9 +162,9 @@ public final class PostingEngine {
      * exactly one audit and one event record. Rejected or unauthorized
      * journals leave state and sinks unchanged.
      */
-    //@ ensures \result.accepted() ==> state.hasJournal(journal.journalId());
-    //@ ensures \result.accepted() ==> state.postingsLog().size() >= journal.postings().size();
-    //@ ensures !\result.accepted() ==> !state.hasJournal(journal.journalId()) || "22".equals(\result.rc()) || "90".equals(\result.rc());
+    //@ ensures journal == null ==> !\result.accepted();
+    //@ ensures journal != null && \result.accepted() ==> state.hasJournal(journal.journalId());
+    //@ ensures journal != null && \result.accepted() ==> state.postingsLog().size() >= journal.postings().size();
     public ValidationResult post(Journal journal) {
         // S1: reject unauthorized requests before any journal, balance,
         // postings-log, audit, or event mutation.

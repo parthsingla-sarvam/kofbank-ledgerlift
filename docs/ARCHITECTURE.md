@@ -130,18 +130,22 @@ bugs.
 The proof-carrying evidence bundle is generated and checked as follows:
 
 1. `make evidence` runs `tools/evidence.sh`. It hashes the COBOL source, Java
-   source, JML proofs, and test vectors; records tool versions, the pinned
+   source, JML proofs, test vectors, harness scripts, and tooling scripts;
+   records tool versions, the pinned
    upstream commit `cf9e12b20e3c379d7560561806adc0c11536d3d4`, proof results
-   from docs/PROOF.md plus the OpenJML log when present, mutation results from
-   `reports/mutants.json`, the benchmark CSV hash, and the AI trace manifest
-   path (`docs/AI_USAGE.md`). It writes `evidence/manifest.json` and the
+   from docs/PROOF.md plus the OpenJML log when present (with per-method timings
+   normalized out of the log hash), mutation results from
+   `reports/mutants.json`, the benchmark CSV, per-run CSV, and chart hashes, and
+   the AI trace manifest path (`docs/AI_USAGE.md`). It writes
+   `evidence/manifest.json` and the
    self-contained static index `reports/index.html`, which links the manifest,
    mutation report, parity report, and benchmark artifacts without any server
    or network dependency.
 2. `make evidence-check` runs `tools/evidence-check.sh`. It re-hashes the same
-   COBOL, Java, JML, and test-vector source groups and the committed non-doc
-   artifacts, verifies manifest shape and required keys, checks the benchmark
-   CSV hash, and checks the static index links. It exits non-zero if any hashed
+   COBOL, Java, JML, test-vector, harness, and tooling source groups and the
+   committed non-doc artifacts, verifies manifest shape and required keys,
+   checks the benchmark CSV hash, and checks the static index links. It exits
+   non-zero if any hashed
    source file is added, removed, or modified, or any artifact is stale.
 3. CI runs `make evidence-check` in `.github/workflows/ci.yml` on every push
    and pull request, so a stale bundle fails the build.

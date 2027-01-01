@@ -1,5 +1,6 @@
 IDENTIFICATION DIVISION.
 PROGRAM-ID. BXOUTB.
+*> Modified by LedgerLift (2026-12-28): GnuCOBOL 3.2 compatibility patch; see docs/UPSTREAM.md.
 
 *> Durable outbound intent (GATE 3, outbox pattern).  Answers: what should
 *> be sent, why, which internal operation created it, which external

@@ -2,7 +2,7 @@
 #
 # LedgerLift mutation gate.
 #
-# Seeds the nine defects from IMPLEMENTATION_PLAN.md section 6 into temporary
+# Seeds the nine defects from docs/IMPLEMENTATION_PLAN.md section 6 into temporary
 # copies of the live source tree (never the working tree), then runs the Java
 # test suite, the OpenJML proof set, and the relevant upstream COBOL checks.
 # Writes reports/mutants.json as a JSON array of exactly nine entries with
@@ -18,6 +18,9 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 cd "$ROOT" || exit 2
 
 REPORT="$ROOT/reports/mutants.json"
+# Remove any previous report so a failed run can never upload a stale all-killed
+# result; a fresh report is written before the script exits.
+rm -f "$REPORT"
 
 die() {
     echo "[mutants] ERROR: $*" >&2
@@ -162,7 +165,7 @@ insert_after_line() {
 }
 
 # ---------------------------------------------------------------------------
-# Mutation definitions (nine defects from IMPLEMENTATION_PLAN.md section 6)
+# Mutation definitions (nine defects from docs/IMPLEMENTATION_PLAN.md section 6)
 # ---------------------------------------------------------------------------
 
 mutate_balance() {
@@ -286,8 +289,8 @@ mutate_interest_rounding() {
     local d="$1"
     replace_literal \
         "$d/java/src/main/java/io/ledgerlift/core/InterestCalculator.java" \
-        'if (remainder * 2L >= denominator) {' \
-        'if (remainder * 2L > denominator) {' \
+        'if (remainder >= denominator - remainder) {' \
+        'if (remainder > denominator - remainder) {' \
         'C8 change Java interest rounding on ties'
     local cobol="$d/cobol/interest/BINT.cbl"
     [ -f "$cobol" ] || die "C8: target file not found: $cobol"
@@ -366,7 +369,7 @@ run_proofs() {
     PROOF_FAILED=0
 
     log "  proofs: bash tools/run-openjml.sh"
-    ( cd "$tree" && bash tools/run-openjml.sh ) > "$logfile" 2>&1
+    ( cd "$tree" && OPENJML_LOG="$logfile.esc.log" bash tools/run-openjml.sh ) > "$logfile" 2>&1
     rc=$?
 
     if [ "$rc" -ne 0 ] \
@@ -502,6 +505,7 @@ MUTANT_PROPS=(
 TOTAL=${#MUTANT_IDS[@]}
 [ "$TOTAL" -eq 9 ] || die "expected exactly 9 mutant definitions, found $TOTAL"
 
+TESTS_CAUGHT=0
 TESTS_ONLY_CAUGHT=0
 TESTS_PLUS_PROOFS_CAUGHT=0
 PROOF_CAUGHT=0
@@ -556,7 +560,10 @@ for i in "${!MUTANT_IDS[@]}"; do
     fi
 
     if [ "$tests_failed" = "true" ]; then
-        TESTS_ONLY_CAUGHT=$((TESTS_ONLY_CAUGHT + 1))
+        TESTS_CAUGHT=$((TESTS_CAUGHT + 1))
+        if [ "$proof_failed" = "false" ]; then
+            TESTS_ONLY_CAUGHT=$((TESTS_ONLY_CAUGHT + 1))
+        fi
     fi
     if [ "$killed" = "true" ]; then
         TESTS_PLUS_PROOFS_CAUGHT=$((TESTS_PLUS_PROOFS_CAUGHT + 1))
@@ -582,10 +589,15 @@ done
 
 printf '\n]\n' >> "$JSON"
 
+mkdir -p "$ROOT/reports" || die "could not create reports directory"
+mv "$JSON" "$REPORT" || die "could not write $REPORT"
+log "wrote $REPORT ($TOTAL entries)"
+
 log "caught summary:"
 echo "tests-only caught: $TESTS_ONLY_CAUGHT/$TOTAL"
 echo "tests-plus-proofs caught: $TESTS_PLUS_PROOFS_CAUGHT/$TOTAL"
 echo "proof failures (mutants caught by OpenJML proofs): $PROOF_CAUGHT/$TOTAL"
+echo "tests failed (mutants caught by tests at all): $TESTS_CAUGHT/$TOTAL"
 echo "tests-only caught: $TESTS_ONLY_CAUGHT of $TOTAL mutants killed by tests alone"
 echo "tests-plus-proofs caught: $TESTS_PLUS_PROOFS_CAUGHT of $TOTAL mutants killed by tests plus proofs"
 
@@ -597,12 +609,8 @@ if [ "$PROOF_CAUGHT" -lt 1 ]; then
     echo "[mutants] ERROR: no mutant failed the OpenJML proofs" >&2
     exit 1
 fi
-if [ "$TESTS_ONLY_CAUGHT" -lt 1 ]; then
+if [ "$TESTS_CAUGHT" -lt 1 ]; then
     echo "[mutants] ERROR: no mutant was caught by tests" >&2
     exit 1
 fi
-
-mkdir -p "$ROOT/reports" || die "could not create reports directory"
-mv "$JSON" "$REPORT" || die "could not write $REPORT"
-log "wrote $REPORT ($TOTAL entries)"
 exit 0

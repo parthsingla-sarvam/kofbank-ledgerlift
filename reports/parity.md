@@ -6,7 +6,7 @@ Default policy is behavior parity. This report records the intentional hardening
 
 ## 1. S1 authorization guard
 
-- **Input:** a balanced two-posting journal with journal ID `J00000000001` and amount `250000.00` to account `A00000000001` (the `deposit.jrn` scenario), submitted with a missing operator, a blank operator, or a disallowed role.
+- **Input:** a single balanced two-posting DEPOSIT journal with journal ID `J00000000001` and amount `250000.00` to account `A00000000001` on a fresh ledger (the same deposit shape as the second journal of `harness/differential/golden/deposit.jrn`, shown standalone), submitted with a missing operator, a blank operator, or a disallowed role.
 - **Old COBOL output (upstream `BGLPST` has no operator or role check; a missing or blank `BK-JRN-OPERATOR` is still accepted):**
 
 ```text

@@ -1,6 +1,6 @@
 # Mutation gate
 
-`harness/mutants/run.sh` seeds the nine defects from `IMPLEMENTATION_PLAN.md`
+`harness/mutants/run.sh` seeds the nine defects from `docs/IMPLEMENTATION_PLAN.md`
 section 6 into temporary copies of the live source tree and checks whether the
 Java tests, the OpenJML proof set, and the relevant upstream COBOL checks catch
 each defect.

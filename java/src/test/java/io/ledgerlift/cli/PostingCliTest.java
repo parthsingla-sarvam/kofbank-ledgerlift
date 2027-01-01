@@ -5,8 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class PostingCliTest {
 
@@ -81,6 +83,25 @@ class PostingCliTest {
                 RESULT|J00000000001|22|JOURNAL ALREADY WRITTEN
                 BALANCE|A00000000001|250000.00|250000.00|0.00|BRL
                 """, output);
+    }
+
+    @Test
+    void explicitBlankRoleFieldIsRejected(@TempDir Path tempDir) throws Exception {
+        Path golden = tempDir.resolve("blank-role.jrn");
+        Files.writeString(golden, """
+                JRN|J1|T1|DEPOSIT|20261002|TXN|OP01|CORR1|REQ1|
+                PST|1000|D|100.00||BRL|test|20261002
+                PST|2000|C|100.00|A00000000001|BRL|test|20261002
+                """, StandardCharsets.UTF_8);
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        try (PrintStream out = new PrintStream(buffer, true, StandardCharsets.UTF_8)) {
+            int rc = PostingCli.run(golden, CHART, out);
+            assertEquals(0, rc);
+        }
+        String output = buffer.toString(StandardCharsets.UTF_8);
+        org.junit.jupiter.api.Assertions.assertTrue(
+                output.contains("RESULT|J1|20|OPERATOR ROLE NOT ALLOWED"), output);
+        org.junit.jupiter.api.Assertions.assertTrue(output.contains("BALANCE|A00000000001|NONE"), output);
     }
 
     private static String run(String goldenFile) throws Exception {

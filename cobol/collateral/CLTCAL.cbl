@@ -1,5 +1,6 @@
 IDENTIFICATION DIVISION.
 PROGRAM-ID. CLTCAL.
+*> Modified by LedgerLift (2026-12-28): GnuCOBOL 3.2 compatibility patch; see docs/UPSTREAM.md.
 
 DATA DIVISION.
 WORKING-STORAGE SECTION.

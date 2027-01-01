@@ -1,11 +1,11 @@
 {
   "schema": "ledgerlift-evidence-v1",
-  "generated_at": "2027-01-01T09:00:58Z",
+  "generated_at": "2027-01-01T15:26:45Z",
   "upstream_repo": "https://github.com/melmonfre/kofbank",
   "upstream_commit": "cf9e12b20e3c379d7560561806adc0c11536d3d4",
   "repository": {
-    "branch": "feat/java-posting-core",
-    "commit": "dd90f8a1c89cb01e964cefdab54fe01e12567899"
+    "branch": "unknown",
+    "commit": "unknown"
   },
   "ai_trace_manifest": "docs/AI_USAGE.md",
   "ai_trace_manifest_path": "docs/AI_USAGE.md",
@@ -17,14 +17,16 @@
     "gnucobol": "cobc (GnuCOBOL) 3.2.0",
     "openjml": "21.0.30 (pinned; tools/versions.env)",
     "z3": "4.16.0 (pinned; tools/versions.env)",
-    "git": "git version 2.56.1.windows.2",
+    "git": "not available",
     "os": "MSYS_NT-10.0-26300 3.6.12-50c44b7c.x86_64 x86_64"
   },
   "source_group_summary": {
-    "cobol": {"file_count": 407, "tree_sha256": "c27eee414b39e0134ddd8d60519109ed1e2a8873698de5bd0ac9b6c477d056ea"},
-    "java": {"file_count": 39, "tree_sha256": "1b76f723483fc97e95e73ad6c8e373ea6232ec40e6bbcdaeab04b1117027719d"},
-    "jml": {"file_count": 2, "tree_sha256": "432d6a104aee05da9f348047d2970b55e1a41008f7c444276c31b335e5b2340f"},
-    "test_vectors": {"file_count": 4, "tree_sha256": "dbe283c0a7df780afea55d06e52c4276e6e1031046c19e85657d9a1394fd9bda"}
+    "cobol": {"file_count": 407, "tree_sha256": "fd7bdf30e844797a3348cdbb1737294ea579e7c4b043b264f32de20d958a449d"},
+    "java": {"file_count": 39, "tree_sha256": "5a4fbb628e05b66da113f08b78fd4abbc29e2969e34c87dc6d4131056e18a961"},
+    "jml": {"file_count": 2, "tree_sha256": "f0415ed69844f7a1994d6af76077a949e17daa2291efd1409afc6ad32b2b2d81"},
+    "test_vectors": {"file_count": 4, "tree_sha256": "dbe283c0a7df780afea55d06e52c4276e6e1031046c19e85657d9a1394fd9bda"},
+    "harness": {"file_count": 14, "tree_sha256": "d80518074b74f72f8fc34934c2f24e1e911863063259595bfa0812c375ac16e1"},
+    "tools": {"file_count": 7, "tree_sha256": "c3d659cb7425ec751e017b09d61795ad585238d0da1d06ff63b49931146e68d4"}
   },
   "hashes": {
     "cobol": {
@@ -45,7 +47,7 @@
       "cobol/boundary/BBNDCLI.cbl": "578e4f2bf80db2b9fef1771a051d86474af6bd0e0cf01dc265ee06022d4a279e",
       "cobol/boundary/BSEC.cbl": "0de83851ab6b66203eef1915b9f504ae9ec9ae8d4f1835bb4a2700e7abd34afc",
       "cobol/boundary/BXMSGID.cbl": "c8e1e151757d90097767a91ea75bde36b17ac74768e7b0c57862f2b987e4bc8c",
-      "cobol/boundary/BXOUTB.cbl": "c6a954c5348dfc3c33b3b36f7cec7fc3a134d2810b7db7d72a22b923e4410413",
+      "cobol/boundary/BXOUTB.cbl": "48db8818688e41fd0d989ba2157ba5e2f3ca7d1352b09d4278bd4e1b1d85af62",
       "cobol/boundary/BXPIPE.cbl": "2716b19df489bb4d7c355c54d2adbd5fa71076a09af35d1885209dc79a5bdccc",
       "cobol/boundary/BXTP.cbl": "304df2428b402d842b67b49454d0ecb176922c67f36e3cc9d8606fccbeb99e77",
       "cobol/cards/CCRCASTO.cbl": "3a527ea0bebd9e102f75bf19fef2e6297af0c87db91e46d17dcdba76178ef5fa",
@@ -83,7 +85,7 @@
       "cobol/collateral/CLTALQ.cbl": "50e6de079cd6c05c155ef907ec379b523b76567e4140c551c54164e448695f41",
       "cobol/collateral/CLTASTO.cbl": "e74b1d2e17ae65e43fabf5cbe81d35404d554f7dac8c24a94e13ad43bea18b6d",
       "cobol/collateral/CLTAUD.cbl": "882a1808616a94e1c5a5ff7361f502cee28e99cf4729e57dfd1b3c9ea363d600",
-      "cobol/collateral/CLTCAL.cbl": "3742b6ece933f2331a9242c8dad4fcb31dda99a3465d0a55c0f054e68d549432",
+      "cobol/collateral/CLTCAL.cbl": "f0cd23ec054af85dfde4eda77de3bad70477edf11eaa2c8bf0085b3ff11a546f",
       "cobol/collateral/CLTCFG.cbl": "bdf882f948f783b415f03d06a440fbe29e84e7e1366f5e3b789b7e322f48c146",
       "cobol/collateral/CLTCLI.cbl": "4854812b8e9b0931a9180c2c25e362705d1760cda0956f4954d3879bab7281bd",
       "cobol/collateral/CLTCVR.cbl": "cb8f1863f10457666804d744b6a30c5d434abdd852b576711efb925d21cccc57",
@@ -111,7 +113,7 @@
       "cobol/collections/COLAQ.cbl": "818a325a6ded01383e602d72a6992085299cbafa78ce76d1f4c2234736f8d2a4",
       "cobol/collections/COLARR.cbl": "afb7c26633153e20fd06872f73cc3c3ce8c4a7f1f2968222dd157cf57e7e1452",
       "cobol/collections/COLASTO.cbl": "7a85836ebc96727e6695c26e8da8ab4d7ae203f7aa8904a2471e256534e27f31",
-      "cobol/collections/COLAUD.cbl": "df2d3d097a690d74a090b677a34a210c861072f7e96301850757d65cf99974bb",
+      "cobol/collections/COLAUD.cbl": "5d212c0dedaa805d70a8c1ba9502cff1dfa61d8463e96f2eb132a69a294c1e46",
       "cobol/collections/COLCFG.cbl": "c4c7c6f2bd0dcb884f72f5b1d3699c1282abab7773a691e5e55f545490f10207",
       "cobol/collections/COLCLI.cbl": "b31c6663da075a47b3e1f457853437c6964ae42a34956b707ecd80facfe88efc",
       "cobol/collections/COLCLIQ.cbl": "10f78d95b84d8fabc6234a990b814b023496cf0ef2721e7cefd81bc5cdbb96d7",
@@ -170,11 +172,11 @@
       "cobol/foundation/BEVT.cbl": "973fa840f1b04f3175fd531614998d2af7fb39bcc9d094aa0c5c5df01c07bc5f",
       "cobol/foundation/BHSH.cbl": "ec927f1931e7ea44af9f363b3188881469df1e4804544d3d9849c19532d5f004",
       "cobol/foundation/BIDM.cbl": "e272a31433d68516269ff0760355c7dabf7fe97399f06becb8895db2426452ab",
-      "cobol/foundation/BJRN.cbl": "a34d35524356c3c88821071a5d74e806aa4e671a72b1be851e7938781b9b5e86",
+      "cobol/foundation/BJRN.cbl": "5c5078d8a7187b3db1640f4e45eccd731c0a6a783adaf4c7e3148c737f5b0f05",
       "cobol/foundation/BLCK.cbl": "a58ba45637a3c7a820a3e4b4b734b40abec18ca05313d31d491d41700688a139",
       "cobol/foundation/BSEQ.cbl": "a6b50ea9016b70f027c2d9c090e8f865a98793fe354b81467c37d831ea1f7919",
       "cobol/foundation/BWR.cbl": "ead04ab78576b37f66d2eb1f7db566013e3debcabfb49fa7c58348956beb73c0",
-      "cobol/foundation/KFLOCK.c": "f2dddcb885e6ba25cdb459b6d2a8b1b54237893b360b866305f3c4245eca977d",
+      "cobol/foundation/KFLOCK.c": "b84e9d2dac94380f351fae18d69f29fb8a6218cf079e4a9820b8da4eaa32f920",
       "cobol/interest/BINT.cbl": "8aeba623fa771514af5ce5a8e3421fb0d02102a75af4d84d0875febd9ef46e8b",
       "cobol/interest/BINTCLI.cbl": "56ac1d4c66f2bfb91221aa880816d70ac00f10084a090268cca5d151c1b50997",
       "cobol/ledger/BGLBAL.cbl": "e69294ba4599be871a66b4b568b3560c3f6e1d44f2f471ecbd937bdb063c2af9",
@@ -277,7 +279,7 @@
       "cobol/reconciliation/BRECTXN.cbl": "ca125decd69d46510b908b653b5102199315ebfbadc269d15668fe1a5c112da4",
       "cobol/transactions/BTXNCLI.cbl": "5fd0b356fdaa15fa25ab812e64f572255ebf534ebe661b00ddf44cec6336188f",
       "cobol/transactions/BTXNCMD.cbl": "1fbf76e5f39a059c204b0a57fd8a8bcac68c81bd2599cdac9de5bbebdc1ab1ca",
-      "cobol/transactions/BTXNLFC.cbl": "c5ed410ae4483cfbdc177e07fad749784c3989174a96b6e4fec82f16acd3a99c",
+      "cobol/transactions/BTXNLFC.cbl": "d2ef918996ef9186dd3afeb8375607c6cc3f7206ce34ce4a27671ae51539d0e1",
       "cobol/transactions/BTXNPOST.cbl": "2347b4025890d4360665d84d470dff93d3645c673f60d66bab8ab837c383f7e8",
       "cobol/transactions/BTXNQRY.cbl": "866b0bbe34b8ad0b88c35befd6779bbca76b519d2fab32b76a44f8aa9810edfa",
       "cobol/transactions/BTXNRCV.cbl": "89d0fd9199730592abbf24e5c327d18ba5282a9072c40fdbe17b4d0cf5005e07",
@@ -438,7 +440,7 @@
     },
     "java": {
       "java/pom.xml": "acc664426e30cbb022d22d293de446952a7b7beed3a1f2a41c20b789200fd200",
-      "java/src/main/java/io/ledgerlift/cli/PostingCli.java": "d64f3a5b5f522dc76112f5890f53fe143373a4784306f3c8c65dc4c7d98335f4",
+      "java/src/main/java/io/ledgerlift/cli/PostingCli.java": "c23f321546aa732ad3097e3f36d92af75749218becf221d8b33fa5479182698a",
       "java/src/main/java/io/ledgerlift/core/AccountBalance.java": "d6dc4402402a394c67922ecb4e202b6092d0534ad32d73b0483627ce0e282212",
       "java/src/main/java/io/ledgerlift/core/AuditRecord.java": "ef4bbdeb824138fa3de14933cd75725b580100869b7b3856cfb15a4f7a25416b",
       "java/src/main/java/io/ledgerlift/core/AuditSink.java": "9d7e884a4d4d1692943fee8db80fe32681736c83c55f550de0e17ffcd6bb7cc3",
@@ -446,19 +448,19 @@
       "java/src/main/java/io/ledgerlift/core/EventRecord.java": "bc7d8365b0cefcb09c89c1e8304f410dddd16069af43e920e0732c756ef8206f",
       "java/src/main/java/io/ledgerlift/core/EventSink.java": "32a38beb735c8ee51c90b97561c37e91a53b2c904555c87626925fd8b26a6353",
       "java/src/main/java/io/ledgerlift/core/GlAccount.java": "43ab6670dacd8d1b926142e45ce40f3b4c54659396c8664e0e9d680494d4680a",
-      "java/src/main/java/io/ledgerlift/core/IdempotencyGuard.java": "ea5c4ff6b349243e52820acef04c066c414b109341e1b6545acbe1e37056de61",
+      "java/src/main/java/io/ledgerlift/core/IdempotencyGuard.java": "afdb0a3769a94beff3724d395e806b86297d78ec1912f46657bec1db7253400f",
       "java/src/main/java/io/ledgerlift/core/IdempotencyRecord.java": "e3ea67b694cb4353d4c81d27fc27fda9c42697af6ed8b1fdad8bfe1b580738bd",
       "java/src/main/java/io/ledgerlift/core/IdempotencyRequest.java": "b0c893a7357110224681314b288176ac9c4c4d6363d992ac6a3c5de555036b84",
       "java/src/main/java/io/ledgerlift/core/IdempotencyStore.java": "c6ebdcab10dd66005c8c6ed597be31b10f5f5c7df3cf9d5a21f281d3f1d4b43b",
       "java/src/main/java/io/ledgerlift/core/InMemoryIdempotencyStore.java": "403739a883126daaabbfdef8f5d8e1aef35772a98a39aa6b838cad06fe150d51",
-      "java/src/main/java/io/ledgerlift/core/InterestCalculator.java": "da896b0105e080636ce060da325c816a77b5c2bfa19c3d55dc9084195640f2e6",
+      "java/src/main/java/io/ledgerlift/core/InterestCalculator.java": "98c14051a4e890c580466432707e992cf816e770c32e4ba446f5e5038552c9c8",
       "java/src/main/java/io/ledgerlift/core/Journal.java": "783f53f2ac5217257de981dfff41a6fdc6aa63f1a231c59380f500949ad64dbc",
       "java/src/main/java/io/ledgerlift/core/LedgerState.java": "5d19aa5e1d295ccc2deee209217bb3624dffe1c3684b3f7a478701026f911689",
       "java/src/main/java/io/ledgerlift/core/Posting.java": "91744097997905858e7a12b72bb85288e2666b5c2edd328856ca8d3b4d936c78",
-      "java/src/main/java/io/ledgerlift/core/PostingEngine.java": "2d1992c8747ab9f2ddd0a1c86a6ecd7ba9b1b74d6db8e2d8fb266b2b92459752",
+      "java/src/main/java/io/ledgerlift/core/PostingEngine.java": "0b59ec7fdbb2e9d8de776ecc0a8a1b5fbfc151ea2d89fdd9bec87dc63fdd6cdd",
       "java/src/main/java/io/ledgerlift/core/PostingLogEntry.java": "6e142a765d3f58a56b51b8b644f9f6773c699b7f53ccfb70e409a18d391d7584",
       "java/src/main/java/io/ledgerlift/core/PostingRules.java": "be770cb2b9d869a618e04519a7f3c3e6f6ee1d656ac0a68099f587f94608eed3",
-      "java/src/main/java/io/ledgerlift/core/PostingValidator.java": "788880caf29c127d7310e4ce4cdc3832641bf4279f63de1ba3ebde4bdfdfd50e",
+      "java/src/main/java/io/ledgerlift/core/PostingValidator.java": "3ccfb2878f0ef31d144ccd9f002757a4305cbb55946d5c05f4bce1a51197595d",
       "java/src/main/java/io/ledgerlift/core/SplitLeg.java": "b0d23bab06edffb8727e780ca799ca1aad0e46f6d55e414fb88806ad68cda51f",
       "java/src/main/java/io/ledgerlift/core/TransactionLifecycle.java": "ceb2a9e8684b4392644fb80a344a39bd1fe510c7bfc27d205d9f0e582fc1b783",
       "java/src/main/java/io/ledgerlift/core/TransactionPostingMapper.java": "d240d60cc58e059ed8fb8aa2dc41090d20fe232a5e750f784a1beadb49aceddd",
@@ -466,11 +468,11 @@
       "java/src/main/java/io/ledgerlift/core/TransactionPostingResult.java": "4aa276aef79a08ec567711c54a1bf96b3ed6bbc7b9b03805d659d50f99cc2ae7",
       "java/src/main/java/io/ledgerlift/core/TransactionResult.java": "2e25944e68f27adba09556a164788aaaa0bf93378d9fc6d365a106a7683bbacb",
       "java/src/main/java/io/ledgerlift/core/ValidationResult.java": "b70fd3583f86c133a3ef8d37421a38e20b6fac30317c1e247cbbfab992c83899",
-      "java/src/test/java/io/ledgerlift/cli/PostingCliTest.java": "e31d5d237789177ea32425c457986219acb593c4fe5c7b873360dcf77765a872",
+      "java/src/test/java/io/ledgerlift/cli/PostingCliTest.java": "e1ebc9e2d32b8519eee7796dbc72e7412bfd076fe22efe978bb73d85d95ea23c",
       "java/src/test/java/io/ledgerlift/core/AuthorizationGuardTest.java": "00473ffddd355ad17205a41dbe9332349ba78b32debfc247b5a4fa603f555079",
       "java/src/test/java/io/ledgerlift/core/IdempotencyGuardTest.java": "497b60c3acc61d822970520d967f7ea06e4659b44c949a1c689826f94f4b6f81",
       "java/src/test/java/io/ledgerlift/core/InputSafetyTest.java": "20a5b83f3abd16c1e9c45bf3f163f79777c9d0c51751ea5c9cd1a16c524f9fc8",
-      "java/src/test/java/io/ledgerlift/core/InterestCalculatorTest.java": "83478fcc1ed487b7ad302a01f540b594e422f551522cec68ad756f1dcc393037",
+      "java/src/test/java/io/ledgerlift/core/InterestCalculatorTest.java": "aed81f88b58b5bf77d2cfc5300e872a79cbdc28b8fe2586efc6ab2a30a183b53",
       "java/src/test/java/io/ledgerlift/core/PostingCompletenessTest.java": "b961899ade05b5172e7373c4ac768e79fa82df01edefa3da463eb598f04432d2",
       "java/src/test/java/io/ledgerlift/core/PostingEngineTest.java": "d849e6d3d73e5bfe6d576e726fc5cd4a74111d435749fc1c120ec03ce829208d",
       "java/src/test/java/io/ledgerlift/core/PostingValidatorTest.java": "caadb989e8298ceca2bd642aff7fdedf2e7485c80bc184a06ce93f4200bd500c",
@@ -478,7 +480,7 @@
       "java/src/test/java/io/ledgerlift/core/TransactionPostingMapperTest.java": "668521378b5e7fa85854401ba6ea1d1601490da59653477d5cb79f9fb32f170e"
     },
     "jml": {
-      "proofs/ProofSuite.java": "603ae89345c6cd66066d3ea0d36a089bb1316c484dac4570f71163bfebc7e385",
+      "proofs/ProofSuite.java": "f1b5ec30101d9e698e59f47be9f0e57c8dacd6fe42b4a9b864499ecf55539c5a",
       "proofs/Trivial.java": "da399acd630db066baae6715d2be3cac5bdf63b5231fb03e87ebe5b50c9dfece"
     },
     "test_vectors": {
@@ -486,6 +488,31 @@
       "harness/differential/golden/duplicate.jrn": "af1aae93fd8ef166dca6438a86625480fe0869efcc4b5ffe7dcb62e5c74a3f40",
       "harness/differential/golden/transfer.jrn": "5ab795d97c80bdd64795ec6dcf4f3c9c115421e9aac5cdd8c4464a3a9cdd71ba",
       "harness/differential/golden/unbalanced.jrn": "6164dc93f1e9b00375c306dfc67404ee580d7d56b8c4ab1e3d4e4c7b155c8575"
+    },
+    "harness": {
+      "harness/bench/BenchJava.java": "10b1575d551ecf3f569e398b784efee910acb173b1234511cb4d26413bab3c9a",
+      "harness/bench/ChartGen.java": "9ac1bc4c68a089abcc5a00ae019c44e81c620bc7b8dd6462790aa1dfacac590c",
+      "harness/bench/bench_clock.c": "e0dd98893957e15c172161be0cf929a3bf3a99bee1157adfebed371a22b7875d",
+      "harness/bench/cobol_bench_driver.cbl": "5aae94e63f85c502a348250e1743aad7cc34711e54f8e84163621cb80fbf0ec5",
+      "harness/bench/gen_workload.awk": "935d5c5f28ef1fe6161b0b9e3e08a96a44b8eb785b108593e303871aaaac0960",
+      "harness/bench/measure-windows.ps1": "b0a992cffecc499bbbc6215b45955ef3caf66c365ffb744cd768ed875d42507b",
+      "harness/bench/run.sh": "1cc023dca0e5c4a7fb17c9b5bbea4e5c5e657a52cae0765768036827642514ae",
+      "harness/bench/summarize.awk": "7f3eb7720499d1bbc24ad5657261de33dca02cb1502b4c8326144b31a819e120",
+      "harness/differential/README.md": "3582443f338294d7f04174e96e5db493abfe465ae9aac58eb0fb89c2ac2a22d7",
+      "harness/differential/run.sh": "012b56588fbba0faee0f5b4cf326d122624e54f5babebbb425f524e1fc01efac",
+      "harness/differential/upstream_driver.cbl": "a36ed05726464389984ae9d6328b49a2d7c9b6c6586875306a1e433fa5414f29",
+      "harness/mutants/README.txt": "9e03b2f87fd65c99547bfe8adc809d0a2cf13b10203fc55fe65c69ef49a0279e",
+      "harness/mutants/btxnstt_probe.cbl": "80ad6ced9a835983715ee9b8fd435016a7e9fc700fabc7ea0b259bfd5ed0d422",
+      "harness/mutants/run.sh": "914ed7537bd786c3e897793e6005bc0d765297ea074dcc4b06f4d6b8b8d00de1"
+    },
+    "tools": {
+      "tools/demo.sh": "645077b16104c016deb45eabf453aa8903b56e5dceb284586e0b9bb150c96eac",
+      "tools/evidence-check.sh": "51e5eb2c06c5c22f9725e08e9f1661b5a2661512b89983af4647c9c8ad207979",
+      "tools/evidence.sh": "a80af26f3c0528feee65ec9d323b343dff1b21c5aee22a29fa0ca96acac3bb52",
+      "tools/judge.sh": "4d6e98c1ec991485c52db148fcace4d1bec2b2cfefdc0e2c7aa4580579769985",
+      "tools/parity-report.sh": "5eeea521a688ad15b4bb21ccd1105cc7473d286fa943b0c56086dfab3ffcd733",
+      "tools/run-openjml.sh": "1f98b307e56d4a60324adc44a11d4d63e43cc05aa0c6a3db57c58fd9f1cf76b1",
+      "tools/versions.env": "facfbd7c5f7bb95d193914c69b141345531fe09e4cefaf0c43c60094e81ec384"
     }
   },
   "proof_results": {
@@ -495,7 +522,7 @@
     "proof_doc": "docs/PROOF.md",
     "log_path": "build/openjml/openjml-esc.log",
     "log_present": true,
-    "log_sha256": "eb8ed30e82f3e13111cb05bbb4540c1c85445446b11b0cb2385721f5aab2c83c",
+    "log_sha256": "70a7fcbbea09a04e8f0072d049249b6b9636c0308ca260cf84c94dcdd13b04f2",
     "proved_count": 1,
     "tested_only_count": 8,
     "unknown_count": 0,
@@ -579,15 +606,15 @@
   },
   "benchmark_csv": {
     "path": "reports/bench/raw.csv",
-    "sha256": "bdc4d5d2282c7ab4edaf9d00e6f8279d539aa89f794c72033e13244bfa636cea"
+    "sha256": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f"
   },
   "benchmark_csv_path": "reports/bench/raw.csv",
-  "benchmark_csv_sha256": "bdc4d5d2282c7ab4edaf9d00e6f8279d539aa89f794c72033e13244bfa636cea",
+  "benchmark_csv_sha256": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f",
   "benchmark": {
     "csv_path": "reports/bench/raw.csv",
-    "csv_sha256": "bdc4d5d2282c7ab4edaf9d00e6f8279d539aa89f794c72033e13244bfa636cea",
+    "csv_sha256": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f",
     "summary_path": "reports/bench/summary.md",
-    "summary_sha256": "da2b0cd578954012e21e8dbb7ff017d09fd7447238d7b6e991f4fa8b5cc67ff7",
+    "summary_sha256": "a93ae3fbb2896e653f96ac1923e4e7bad0519e2069514fb17e1d172ddbfbdbf2",
     "charts_directory": "reports/bench/charts",
     "charts": [
       "reports/bench/charts/latency.png",
@@ -598,15 +625,20 @@
   },
   "artifacts": {
     "reports/mutants.json": "ca6cf53d72e8761d4ba00c302ae0f8fd5f468b6e7d8d8f0addc501721fb556bb",
-    "reports/parity.md": "6049b5cd3d851db623ad8d168358a9b512c8d6b9d15283ff3b410606abda7ea4",
-    "reports/bench/raw.csv": "bdc4d5d2282c7ab4edaf9d00e6f8279d539aa89f794c72033e13244bfa636cea",
-    "reports/bench/summary.md": "da2b0cd578954012e21e8dbb7ff017d09fd7447238d7b6e991f4fa8b5cc67ff7",
+    "reports/parity.md": "29cf4e9d269c554f306bbab6adf35fb50406e2f86d254f2db9a34e63986cdda5",
+    "reports/bench/raw.csv": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f",
+    "reports/bench/runs.csv": "ed988d146cd3fee3325455ecbada5d660392bcdf0c00f30c2a5e6ee3e7576fde",
+    "reports/bench/summary.md": "a93ae3fbb2896e653f96ac1923e4e7bad0519e2069514fb17e1d172ddbfbdbf2",
     "reports/index.html": "d5c19235c852a0bf8872fc1aedd312f7ae90e44028b4f4d4902597143e8839f4",
-    "docs/PROOF.md": "c2569f5c933c761be3fccd9995f770ef0695adeb6ab770e45ecc5eceb29a99f1",
-    "docs/AI_USAGE.md": "cf0d92261a2e9dc876d2d5a9d5f35d022cb1e2cf090a62d2cf67639a91724334",
+    "docs/PROOF.md": "86e6ea74a10ed20332c2e01fe36cdc47615d3067dad2bc27b560fac5809a4d05",
+    "docs/AI_USAGE.md": "149d4c779fe085de6c51b3507f8e782cab635c32cd06663697e07a8fd3d0f1dc",
     "docs/KNOWN_DIFFERENCES.md": "c3578e75fc3b682e74edab24b9d1c62c6fe3b229eb9ff01ac54caf025e0b48c3",
-    "docs/DEMO.md": "195cf525b88e9c262c125c83ca13036482294b03c42ef67833e84a3ccdab80ec",
-    "docs/ai-traces/manifest.json": "0405717f3054d906c74bb1d3d34a06d83042429e74c24c942d5e1bd0242559e6"
+    "docs/DEMO.md": "c3dc43b301de322435694bdfd7688d21c35f6b442f870286bf2f6dc4cb5a5c06",
+    "docs/ai-traces/manifest.json": "d8a65e78d299702306c03745b173fe116d663437ed02c68f84201eee301f0876",
+    "reports/bench/charts/latency.png": "5a64ce6e96f102aa82da4c358224b0f1d192a883c5098e33777d4077f6a05331",
+    "reports/bench/charts/latency.svg": "47b693c19315d172b7d648469696a5d83af6b331593c76f5b7fecd3647f3ddbf",
+    "reports/bench/charts/throughput.png": "7a574dcdaebf85ca382bba4ec5195a4bb1e26a935679078df4754a1f917e61a9",
+    "reports/bench/charts/throughput.svg": "bc764638fd6f118d748432359277f5892d92c0bc9cdd8f0a40f1c85183555e0b"
   },
   "reports": {
     "index": "reports/index.html",

@@ -15,9 +15,10 @@ at upstream commit `cf9e12b20e3c379d7560561806adc0c11536d3d4` (GPL-3.0).
   scorecard with links to `evidence/manifest.json`, `reports/mutants.json`,
   `reports/parity.md`, and the benchmark artifacts under `reports/bench/`.
 - `make evidence` builds the proof-carrying evidence bundle: hashes of the
-  COBOL source, Java source, JML proofs, and test vectors, tool versions, proof
-  and mutation results, benchmark CSV hash, and the AI trace manifest into
-  `evidence/manifest.json`, plus the static index `reports/index.html`.
+  COBOL source, Java source, JML proofs, test vectors, harness scripts, and
+  tooling scripts, tool versions, proof and mutation results, benchmark CSV,
+  run, and chart hashes, and the AI trace manifest into `evidence/manifest.json`,
+  plus the static index `reports/index.html`.
 - `make parity-report` generates `reports/parity.md`, which records the
   intentional hardening differences (S1 authorization guard, S3 input bounds),
   the preserved CREDCHRG/CREDREF reversal quirk, and validation error ordering,
@@ -122,11 +123,11 @@ bound, allow invalid transaction state transition, change interest rounding on
 ties) into temporary copies, runs the Java tests, the OpenJML proof set, and the
 relevant upstream COBOL checks, and writes `reports/mutants.json`.
 
-The committed run kills all 9/9 mutants. The gate reports tests-only versus
-tests-plus-proofs caught counts (9/9 by tests alone and 9/9 by tests plus
-proofs), and 6 of the 9 mutants also fail the OpenJML proofs (`proof_failed:
-true`), including the double-entry balance rule. If any mutant survives or no
-proof fails, `make mutants` exits non-zero.
+The committed run kills all 9/9 mutants. Tests fail on all 9/9 mutants; 6 of
+the 9 mutants also fail the OpenJML proofs (`proof_failed: true`), including
+the double-entry balance rule, so 3/9 are caught by tests alone and 9/9 by
+tests plus proofs. If any mutant survives or no proof fails, `make mutants`
+exits non-zero and writes the report from that run (never a stale report).
 
 ## 6. Benchmark
 
@@ -156,18 +157,18 @@ Measured smoke results, copied from `reports/bench/summary.md` and derived from
 
 | Metric | Upstream GnuCOBOL | Java 17 core | Delta (Java - GnuCOBOL) |
 |---|---:|---:|---:|
-| Throughput (postings/s) | 1191.21 | 8822.95 | +7631.74 (+640.7%) |
-| p50 batch latency (ms) | 39.398 | 0.179 | -39.219 (-99.5%) |
-| p95 batch latency (ms) | 74.161 | 0.390 | -73.771 (-99.5%) |
-| p99 batch latency (ms) | 100.945 | 0.680 | -100.265 (-99.3%) |
-| Peak RSS (KB) | 14028 | 14068 | +40 (+0.3%) |
-| Startup time (ms) | 381.702 | 472.087 | +90.385 (+23.7%) |
-| Artifact size (bytes) | 142109 | 87329 | -54780 (-38.5%) |
+| Throughput (postings/s) | 1485.32 | 14543.97 | +13058.65 (+879.2%) |
+| p50 batch latency (ms) | 29.017 | 0.120 | -28.897 (-99.6%) |
+| p95 batch latency (ms) | 42.060 | 0.268 | -41.792 (-99.4%) |
+| p99 batch latency (ms) | 48.845 | 0.377 | -48.468 (-99.2%) |
+| Peak RSS (KB) | 19760 | 62244 | +42484 (+215.0%) |
+| Startup time (ms) | 233.170 | 250.025 | +16.855 (+7.2%) |
+| Artifact size (bytes) | 142109 | 87498 | -54611 (-38.4%) |
 
-Throughput ratio: Java 17 core is 7.41x the GnuCOBOL throughput on this smoke
+Throughput ratio: Java 17 core is 9.79x the GnuCOBOL throughput on this smoke
 workload. `smoke` is a regression smoke profile, not a headline benchmark; the
-Java wall time includes about 0.47 s of JVM startup on the recorded
-Windows/MSYS host.
+Java window includes about 0.25 s of JVM startup on the recorded Windows/MSYS
+host, and peak RSS is sampled from the child working set on Windows/MSYS.
 
 ## 7. Limitations
 

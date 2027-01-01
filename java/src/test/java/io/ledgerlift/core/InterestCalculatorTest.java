@@ -14,15 +14,20 @@ class InterestCalculatorTest {
     }
 
     @Test
-    void exactHalfPaiseTiesRoundHalfUp() {
-        // 5400 paise * 1000 bps * 1 day / (10000 * 360) = 1.5 paise -> 2.
-        assertEquals(2L, InterestCalculator.accruePaise(5_400L, 1000, 1, 360));
-        // 1800 paise * 1000 bps * 1 day / 3,600,000 = 0.5 paise -> 1.
-        assertEquals(1L, InterestCalculator.accruePaise(1_800L, 1000, 1, 360));
-        // 9000 paise * 1000 bps * 1 day / 3,600,000 = 2.5 paise -> 3.
-        assertEquals(3L, InterestCalculator.accruePaise(9_000L, 1000, 1, 360));
-        // 90 paise * 1000 bps * 1 day / 3,650,000 = 0.0246 -> 0.
+    void accrualRoundsMicroBrlHalfUpThenTruncatesToPaise() {
+        // COBOL BINT: WS-WORK PIC S9(19)V9(06) ROUNDED then MOVE (truncating)
+        // to INT-INTEREST PIC S9(15)V99.
+        // 54.00 * 0.10 * 1 / 360 = 0.015000 BRL -> 0.01 = 1 paise.
+        assertEquals(1L, InterestCalculator.accruePaise(5_400L, 1000, 1, 360));
+        // 18.00 * 0.10 * 1 / 360 = 0.005000 BRL -> 0.00 = 0 paise.
+        assertEquals(0L, InterestCalculator.accruePaise(1_800L, 1000, 1, 360));
+        // 90.00 * 0.10 * 1 / 360 = 0.025000 BRL -> 0.02 = 2 paise.
+        assertEquals(2L, InterestCalculator.accruePaise(9_000L, 1000, 1, 360));
+        // 0.90 * 0.10 * 1 / 365 = 0.000246... BRL -> 0 paise.
         assertEquals(0L, InterestCalculator.accruePaise(90L, 1000, 1, 365));
+        // Exact micro-BRL tie: 1.80 * 0.2857 * 7 / 360 = 0.0099995 BRL.
+        // ROUNDED to six decimals gives 0.010000 BRL -> 1 paise.
+        assertEquals(1L, InterestCalculator.accruePaise(180L, 2857, 7, 360));
     }
 
     @Test
@@ -36,6 +41,8 @@ class InterestCalculatorTest {
         assertEquals(1L, InterestCalculator.roundHalfUp(1499L, 1000L));
         assertEquals(2L, InterestCalculator.roundHalfUp(1500L, 1000L));
         assertEquals(0L, InterestCalculator.roundHalfUp(0L, 36000L));
+        // Large denominator: doubling the remainder would overflow long.
+        assertEquals(1L, InterestCalculator.roundHalfUp(5_000_000_000_000_000_000L, Long.MAX_VALUE));
     }
 
     @Test
@@ -52,5 +59,14 @@ class InterestCalculatorTest {
                 () -> InterestCalculator.accruePaise(10_000L, 1000, 30, 300));
         assertThrows(IllegalArgumentException.class,
                 () -> InterestCalculator.roundHalfUp(1L, 0L));
+        assertThrows(IllegalArgumentException.class,
+                () -> InterestCalculator.roundHalfUp(-1L, 2L));
+    }
+
+    @Test
+    void overflowIsRejectedInsteadOfThrowingArithmeticException() {
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> InterestCalculator.accruePaise(PostingRules.MAX_AMOUNT_PAISE, 1000, 30, 360));
+        assertEquals("NUMERIC OVERFLOW", error.getMessage());
     }
 }

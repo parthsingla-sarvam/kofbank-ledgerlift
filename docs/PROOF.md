@@ -13,8 +13,9 @@ class and method cover it. A test is never reported as a proof.
 - The script checks the fixed proof set below, writes
   `build/openjml/openjml-esc.log`, and exits non-zero on any unproven
   obligation, timeout, error, or skipped method.
-- OpenJML version: 21.0.30 with bundled Z3 solver (pinned in
-  `tools/versions.env`).
+- OpenJML version: 21.0.30 with the Z3 solver pinned in `tools/versions.env`;
+  `tools/run-openjml.sh` passes `--prover z3-${Z3_VERSION}` (z3-4.16.0) so the
+  proof run uses that pinned solver.
 
 Proof set checked by `tools/run-openjml.sh`:
 
@@ -64,11 +65,18 @@ Contract column gives the JML contract file and class/method. For every
     tested-only, covered by
     `TransactionLifecycleTest.invalidTransitionsAreRejectedAndNeverProduceNextState`
     and `TransactionLifecycleTest.unknownActionIsRejectedWithUnknownActionMessage`.
-  - C8 `BINT` interest rounding on ties: contract on
-    `InterestCalculator.roundHalfUp` in
+  - C8 `BINT` accrual rounding: contract on `InterestCalculator.roundHalfUp` in
     `java/src/main/java/io/ledgerlift/core/InterestCalculator.java`, proved by
-    OpenJML through `ProofSuite.c8RoundHalfUp`, and covered by
-    `InterestCalculatorTest.exactHalfPaiseTiesRoundHalfUp`.
+    OpenJML through `ProofSuite.c8RoundHalfUp`. The accrual model mirrors
+    `BINT` `DO-ACCRUE` (round the exact micro-BRL value half-up to six decimal
+    places, then truncate to paise on the MOVE to `INT-INTEREST`) and rejects
+    numeric overflow with `IllegalArgumentException("NUMERIC OVERFLOW")`. Covered
+    by `InterestCalculatorTest.accrualRoundsMicroBrlHalfUpThenTruncatesToPaise`,
+    `InterestCalculatorTest.roundHalfUpHandlesTiesAndNeighbours`, and
+    `InterestCalculatorTest.overflowIsRejectedInsteadOfThrowingArithmeticException`.
+  - C9 `BLIM` limits are not modernized in this scope: there is no Java model,
+    JML contract, or OpenJML proof; the upstream COBOL `tests/test_blim.sh`
+    suite is the only evidence.
 
 ## Proof boundary
 

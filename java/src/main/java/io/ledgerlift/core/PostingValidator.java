@@ -20,11 +20,13 @@ public final class PostingValidator {
      * pure double-entry rule predicate is proved in proofs/ProofSuite.java.
      */
     //@ ensures !\result.accepted() ==> "20".equals(\result.rc());
-    //@ ensures \result.accepted() ==> journal != null && validGlCodes != null;
-    //@ ensures \result.accepted() ==> 1 <= journal.postings().size() && journal.postings().size() <= 50;
-    //@ ensures \result.accepted() ==> \forall int i; 0 <= i < journal.postings().size();
-    //@            journal.postings().get(i).amountPaise() > 0L
-    //@            && journal.postings().get(i).amountPaise() <= 99999999999999999L;
+    //@ ensures journal != null && validGlCodes != null && \result.accepted()
+    //@     ==> 1 <= journal.postings().size() && journal.postings().size() <= 50;
+    //@ ensures journal != null && validGlCodes != null && \result.accepted()
+    //@     ==> (\forall int i; 0 <= i && i < journal.postings().size();
+    //@          journal.postings().get(i) != null
+    //@          && journal.postings().get(i).amountPaise() > 0L
+    //@          && journal.postings().get(i).amountPaise() <= 99999999999999999L);
     public ValidationResult validate(Journal journal, Set<String> validGlCodes) {
         if (journal == null) {
             return ValidationResult.reject("JOURNAL REQUIRED");

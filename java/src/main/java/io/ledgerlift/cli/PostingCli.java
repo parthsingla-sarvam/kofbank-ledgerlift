@@ -126,8 +126,10 @@ public final class PostingCli {
     }
 
     private static String optionalRole(String[] fields) {
-        String role = field(fields, 9);
-        return role.isEmpty() ? io.ledgerlift.core.AuthorizationGuard.DEFAULT_ROLE : role;
+        if (fields.length <= 9) {
+            return io.ledgerlift.core.AuthorizationGuard.DEFAULT_ROLE;
+        }
+        return field(fields, 9);
     }
 
     private static Posting parsePosting(String[] fields) {

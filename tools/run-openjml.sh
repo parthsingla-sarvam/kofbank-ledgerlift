@@ -63,12 +63,12 @@ if [ -d "$INSTALL/Solvers-linux" ]; then
     fi
 fi
 
-mkdir -p "$WORK_DIR"
-LOG="$WORK_DIR/openjml-esc.log"
+LOG="${OPENJML_LOG:-$WORK_DIR/openjml-esc.log}"
+mkdir -p "$(dirname "$LOG")" "$WORK_DIR"
 set +e
 {
     echo "[openjml] proof set: ${FILES[*]}"
-    "$OPENJML_BIN" -esc -progress --show-summary "${FILES[@]}"
+    "$OPENJML_BIN" -esc -progress --show-summary --prover "z3-${Z3_VERSION}" "${FILES[@]}"
 } 2>&1 | sed -e 's/^\([[:space:]]*\)Error:/\1Errors:/' | tee "$LOG"
 rc=${PIPESTATUS[0]}
 set -e
@@ -81,7 +81,7 @@ if grep -Eiq 'unproven|cannot establish|verification failures|fatal|exception' "
     echo "[openjml] ESC reported unproven obligations or errors" | tee -a "$LOG" >&2
     exit 1
 fi
-for metric in Invalid Timeout Errors Skipped; do
+for metric in Invalid Infeasible Timeout Errors Skipped; do
     if grep -Eq "^[[:space:]]*${metric}:[[:space:]]+[1-9]" "$LOG"; then
         echo "[openjml] ESC reported ${metric} > 0" | tee -a "$LOG" >&2
         exit 1

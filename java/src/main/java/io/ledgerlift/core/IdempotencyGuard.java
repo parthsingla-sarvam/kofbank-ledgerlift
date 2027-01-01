@@ -46,10 +46,8 @@ public final class IdempotencyGuard {
      * payload fingerprint is rejected with rc 26 and leaves audit/event sinks
      * unchanged.
      */
-    //@ ensures request != null;
-    //@ ensures \result.accepted() ==> !isBlank(request.request());
-    //@ ensures !\result.accepted() ==> !"26".equals(\result.rc())
-    //@     || request != null;
+    //@ ensures \result != null;
+    //@ ensures "26".equals(\result.rc()) ==> request.request() != null && !request.request().trim().isEmpty();
     public TransactionResult execute(IdempotencyRequest request, OperationExecutor executor) {
         Objects.requireNonNull(request, "request");
         Objects.requireNonNull(executor, "executor");

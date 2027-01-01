@@ -13,7 +13,7 @@ No other AI assistant, code generator, chatbot, or model provider was used to pr
 
 ## Trace source
 
-Sarvam Code session traces are the only AI trace source. Exported trace artifacts, when attached to a release or submission, live under `docs/ai-traces/` and are indexed by `docs/ai-traces/manifest.json`. This file (`docs/AI_USAGE.md`) is the AI trace manifest referenced by `evidence/manifest.json` (`ai_trace_manifest`).
+Sarvam Code session traces are the only AI trace source. Session transcripts are retained by Sarvam Code's local session store; `docs/ai-traces/manifest.json` lists the LedgerLift sessions that produced this repository. Raw transcript payloads are not committed to the repository; exported copies can be attached to the submission from the session store. This file (`docs/AI_USAGE.md`) is the AI trace manifest referenced by `evidence/manifest.json` (`ai_trace_manifest`).
 
 ## Trace manifest
 
@@ -28,6 +28,6 @@ Sarvam Code session traces are the only AI trace source. Exported trace artifact
 
 ## Compliance rules
 
-- Do not paste or import traces from any other AI tool.
+- Do not paste or import traces from any other AI tool. No other AI tool or model provider was used for this repository.
 - Do not add an AI chatbot or AI feature to the product.
 - Keep the proof boundary honest: tool results, not model claims, decide whether a property is proved or tested-only.

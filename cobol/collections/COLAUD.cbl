@@ -1,5 +1,6 @@
 IDENTIFICATION DIVISION.
 PROGRAM-ID. COLAUD.
+*> Modified by LedgerLift (2026-12-28): audit buffer length compatibility fix; see docs/UPSTREAM.md.
 
 DATA DIVISION.
 WORKING-STORAGE SECTION.

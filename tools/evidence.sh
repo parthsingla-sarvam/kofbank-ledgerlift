@@ -94,6 +94,16 @@ list_group_files() {
                 done
             }
             ;;
+        harness)
+            {
+                [ -d harness ] && find harness -type f ! -path 'harness/differential/golden/*' 2>/dev/null || true
+            }
+            ;;
+        tools)
+            {
+                [ -d tools ] && find tools -maxdepth 1 -type f \( -name '*.sh' -o -name 'versions.env' \) 2>/dev/null || true
+            }
+            ;;
         *)
             echo "[evidence] unknown source group: $group" >&2
             exit 1
@@ -199,7 +209,7 @@ GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || printf 'unknown')
 GIT_HEAD=$(git rev-parse HEAD 2>/dev/null || printf 'unknown')
 GENERATED_AT=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
 
-for group in cobol java jml test_vectors; do
+for group in cobol java jml test_vectors harness tools; do
     hash_group_tsv "$group" | LC_ALL=C sort > "$TMP_DIR/${group}.tsv"
 done
 
@@ -211,7 +221,9 @@ proof_log_hash=""
 proof_status="documented"
 if [ -f "$PROOF_LOG" ]; then
     proof_log_present=true
-    proof_log_hash=$(sha256_of "$PROOF_LOG")
+    # Normalize the timing fields OpenJML prints so the hash is reproducible
+    # across proof runs of the same proof set.
+    proof_log_hash=$(sed -E 's/\[[0-9.]+ secs\]//g; s/^[[:space:]]*DURATION:.*$//' "$PROOF_LOG" | tr -d '\r' | sha256sum | awk '{print $1}')
     if grep -q 'ESC passed' "$PROOF_LOG"; then
         if grep -Eiq 'unproven|error:|fatal' "$PROOF_LOG"; then
             proof_status="failed"
@@ -335,7 +347,7 @@ emit_group_summary() {
     local first=1
     local group count tree
     printf '  "source_group_summary": {\n'
-    for group in cobol java jml test_vectors; do
+    for group in cobol java jml test_vectors harness tools; do
         count=$(wc -l < "$TMP_DIR/${group}.tsv" | tr -d ' ')
         tree=$(awk -F '\t' '{ print $2 "  " $1 }' "$TMP_DIR/${group}.tsv" | sha256sum | awk '{print $1}')
         if [ "$first" -eq 1 ]; then
@@ -388,6 +400,7 @@ ARTIFACT_PATHS=(
     reports/mutants.json
     reports/parity.md
     reports/bench/raw.csv
+    reports/bench/runs.csv
     reports/bench/summary.md
     reports/index.html
     docs/PROOF.md
@@ -406,8 +419,17 @@ for path in "${ARTIFACT_PATHS[@]}"; do
         ARTIFACT_COUNT=$((ARTIFACT_COUNT + 1))
     fi
 done > "$TMP_DIR/artifact_paths.txt"
+while IFS= read -r chart; do
+    if [ -n "$chart" ] && [ -f "$chart" ]; then
+        printf '%s\n' "$chart" >> "$TMP_DIR/artifact_paths.txt"
+        ARTIFACT_COUNT=$((ARTIFACT_COUNT + 1))
+    fi
+done < <(list_charts)
 if [ "$ARTIFACT_COUNT" -gt 0 ]; then
-    hash_paths_tsv < "$TMP_DIR/artifact_paths.txt" > "$ARTIFACT_TSV"
+    while IFS= read -r artifact; do
+        [ -n "$artifact" ] || continue
+        printf '%s\t%s\n' "$artifact" "$(sha256_of "$artifact")" >> "$ARTIFACT_TSV"
+    done < "$TMP_DIR/artifact_paths.txt"
 fi
 
 emit_artifacts() {
@@ -458,7 +480,7 @@ EOF
     emit_group_summary
     printf '\n  "hashes": {\n'
     first_group=1
-    for group in cobol java jml test_vectors; do
+    for group in cobol java jml test_vectors harness tools; do
         if [ "$first_group" -eq 1 ]; then
             first_group=0
         else

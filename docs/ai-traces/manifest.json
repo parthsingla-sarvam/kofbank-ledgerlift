@@ -4,6 +4,44 @@
   "trace_source": "Sarvam Code session traces",
   "ai_usage_doc": "docs/AI_USAGE.md",
   "trace_directory": "docs/ai-traces/",
+  "raw_transcripts_committed": false,
+  "note": "Session transcripts are retained in the local Sarvam Code session store; this manifest lists the LedgerLift sessions. Export copies from the session store when attaching them to the submission.",
   "other_ai_tools": [],
-  "traces": []
+  "traces": [
+    {
+      "session_id": "01a2bbed-4500-72c3-98bc-bb8bf3636c29",
+      "started": "2026-12-28",
+      "purpose": "Main LedgerLift build session: fork, baseline, COBOL specs, Java posting core, differential harness, OpenJML CI."
+    },
+    {
+      "session_id": "01a2c05d-2cd4-7930-9646-8765224799bf",
+      "started": "2026-12-29",
+      "purpose": "Goal planner for the P0 completion objective."
+    },
+    {
+      "session_id": "01a2c067-426a-7492-a3e4-023d075acd8f",
+      "started": "2026-12-29",
+      "purpose": "Worker: CI workflows for tests, proofs, mutation gate, and benchmark smoke."
+    },
+    {
+      "session_id": "01a2c067-4558-7c33-9f4d-73af178b21dc",
+      "started": "2026-12-29",
+      "purpose": "Worker: Java boundary hardening (S1, S3) and JML/OpenJML proof set (interrupted run)."
+    },
+    {
+      "session_id": "01a2c067-4558-7c33-9f4d-73b2b37ed56d",
+      "started": "2026-12-29",
+      "purpose": "Worker: benchmark harness (interrupted run)."
+    },
+    {
+      "session_id": "01a2d01b-f460-7bc0-a13f-9f376b8e1fbb",
+      "started": "2027-01-01",
+      "purpose": "Goal planner for the P0 completion and review round."
+    },
+    {
+      "session_id": "01a2cffa-2cb4-7d11-b100-6128ed3e4c8b",
+      "started": "2027-01-01",
+      "purpose": "Completion, independent review, and hardening session for the finished repository."
+    }
+  ]
 }

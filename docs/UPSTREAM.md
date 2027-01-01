@@ -52,6 +52,8 @@ KofBank is a real GnuCOBOL core-banking project with ledger, transaction, intere
 - `cobol/foundation/KFLOCK.c`: add a `_WIN32` implementation using `LockFileEx` and `UnlockFileEx`.
 - `cobol/collections/COLAUD.cbl`: match `LS-BEFORE`/`LS-AFTER` to the 12-byte collections caller buffers (fixes the three collections audit baseline failures).
 
+Each modified upstream file carries a prominent modification notice naming LedgerLift and the modification date, alongside the retained upstream copyright and license notices (GPL-3.0 section 5(a)).
+
 ## Open upstream PRs to use as defect cases
 
 - PR #4: PIX auto-settlement of `UNKNOWN` transfers.

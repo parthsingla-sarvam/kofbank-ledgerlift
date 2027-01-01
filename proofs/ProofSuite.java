@@ -72,11 +72,11 @@ public class ProofSuite {
         return PostingRules.authorized(operatorPresent, roleAllowed);
     }
 
-    /** C8 (P1): exact half-paise ties round up (half-up, away from zero). */
+    /** C8 (P1): exact half ties round up (half-up, away from zero). */
     //@ requires numerator >= 0L;
-    //@ requires denominator > 0L && denominator <= 4611686018427387903L;
+    //@ requires denominator > 0L;
     //@ ensures \result == numerator / denominator
-    //@     + ((2L * (numerator % denominator) >= denominator) ? 1L : 0L);
+    //@     + ((numerator % denominator >= denominator - (numerator % denominator)) ? 1L : 0L);
     public static long c8RoundHalfUp(long numerator, long denominator) {
         return InterestCalculator.roundHalfUp(numerator, denominator);
     }

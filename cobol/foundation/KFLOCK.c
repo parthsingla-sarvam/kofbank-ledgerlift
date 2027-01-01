@@ -1,5 +1,8 @@
 /* KFLOCK - narrow native cross-process advisory lock helper for KofBank.
  *
+ * Modified by LedgerLift (2026-12-28): added a _WIN32 LockFileEx implementation
+ * for local Windows builds; see docs/UPSTREAM.md.
+ *
  * Provides true cross-process mutual exclusion via flock(2) on a per-key lock
  * file. The lock fd is kept in a process-static table keyed by the resolved
  * path so a lock acquired in one COBOL CALL is still held for later CALLs in

@@ -118,6 +118,16 @@ list_group_files() {
                 done
             }
             ;;
+        harness)
+            {
+                [ -d harness ] && find harness -type f ! -path 'harness/differential/golden/*' 2>/dev/null || true
+            }
+            ;;
+        tools)
+            {
+                [ -d tools ] && find tools -maxdepth 1 -type f \( -name '*.sh' -o -name 'versions.env' \) 2>/dev/null || true
+            }
+            ;;
         *)
             echo "[evidence-check] unknown source group: $group" >&2
             exit 1
@@ -184,7 +194,7 @@ awk '
     }
 ' "$MANIFEST" > "$TMP_DIR/hashes.tsv"
 
-for group in cobol java jml test_vectors; do
+for group in cobol java jml test_vectors harness tools; do
     awk -F '\t' -v g="$group" '$1 == g { print $2 "\t" $3 }' "$TMP_DIR/hashes.tsv" \
         | LC_ALL=C sort > "$TMP_DIR/${group}.manifest"
     if [ ! -s "$TMP_DIR/${group}.manifest" ]; then

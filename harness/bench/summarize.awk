@@ -86,7 +86,7 @@ END {
     print ""
     print "- **Throughput** = postings divided by the median measured wall time of the full driver process over the generated workload (includes process startup, input parsing, and the posting core)."
     print "- **p50/p95/p99 batch latency** = nearest-rank percentiles of per-journal posting-core latency measured inside each driver (`CALL \"BGLPST\"` / `PostingEngine.post`), pooled across all measured runs. One batch is one journal of 50 postings."
-    print "- **Peak RSS** = maximum resident set size across measured runs, reported by `/usr/bin/time -v` in KB."
+    print "- **Peak RSS** = maximum resident set size across measured runs (GNU `/usr/bin/time -v` on POSIX; child `PeakWorkingSet64` sampling on Windows/MSYS), in KB."
     print "- **Startup time** = median wall time of fresh processes on a minimal one-journal workload."
     print "- **Artifact size** = compiled posting-path artifacts: COBOL driver plus `BGLPST`, `BJRN`, `BHSH`, `BWR`, `KFLOCK` modules; Java `io.ledgerlift.core` classes plus `BenchJava` driver class. OS/JVM runtimes are excluded on both sides."
     print ""
