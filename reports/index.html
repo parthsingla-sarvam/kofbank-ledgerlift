@@ -3,39 +3,978 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LedgerLift evidence bundle</title>
+<meta name="color-scheme" content="dark">
+<title>LedgerLift - proof-carrying COBOL modernization</title>
 <style>
-body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 2rem auto; max-width: 56rem; line-height: 1.5; color: #1b1f23; }
-h1 { font-size: 1.6rem; }
-h2 { font-size: 1.15rem; margin-top: 1.75rem; }
-li { margin: 0.35rem 0; }
-code { background: #f2f4f7; padding: 0.1rem 0.3rem; border-radius: 3px; }
-a { color: #0b57d0; }
-.note { color: #57606a; }
+:root {
+  --bg: #060a13;
+  --panel: #0f182b;
+  --panel-2: #121d33;
+  --line: rgba(148, 163, 184, 0.16);
+  --line-strong: rgba(148, 163, 184, 0.3);
+  --text: #e8eef9;
+  --muted: #93a4bd;
+  --dim: #6b7c96;
+  --cyan: #38bdf8;
+  --teal: #2dd4bf;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.55;
+  background:
+    radial-gradient(1200px 700px at 10% -12%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(1000px 620px at 92% -6%, rgba(167, 139, 250, 0.13), transparent 58%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 78%);
+}
+a { color: var(--cyan); }
+code {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  padding: 0.12rem 0.35rem;
+  border-radius: 5px;
+  color: #cfe3ff;
+  background: rgba(148, 163, 184, 0.1);
+  word-break: break-word;
+}
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(6, 10, 19, 0.82);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand svg { width: 28px; height: 28px; flex: none; }
+.nav-links {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.11);
+}
+.hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(2.6rem, 6vw, 4.6rem) 1.25rem 0.8rem;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.hero h1 {
+  margin: 0.7rem 0 0;
+  font-size: clamp(2.3rem, 5.8vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.grad {
+  background: linear-gradient(100deg, var(--cyan), var(--teal) 45%, var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lede {
+  margin: 1.1rem 0 0;
+  max-width: 47rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.4rem 0 1.5rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(15, 24, 43, 0.72);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.badge b { color: var(--text); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.88rem;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+.btn.primary {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(45, 212, 191, 0.2));
+  border-color: rgba(56, 189, 248, 0.52);
+}
+.generated {
+  margin-top: 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--dim);
+}
+.stats {
+  max-width: 1120px;
+  margin: 1.4rem auto 0;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.stat {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(18, 29, 51, 0.9), rgba(13, 21, 38, 0.9));
+}
+.stat::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  opacity: 0.85;
+}
+.stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+.stat-value {
+  margin: 0.25rem 0 0.15rem;
+  font-size: 1.9rem;
+  font-weight: 780;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.stat-value.green { color: var(--green); }
+.stat-value.cyan { color: var(--cyan); }
+.stat-sub { font-size: 0.79rem; color: var(--dim); line-height: 1.45; }
+.panel {
+  max-width: 1120px;
+  margin: 1.25rem auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(17, 27, 48, 0.86), rgba(12, 20, 36, 0.9));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  scroll-margin-top: 76px;
+}
+.panel-head { margin-bottom: 1rem; }
+.kicker {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.panel h2 {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+.lede-sm {
+  margin: 0.45rem 0 0;
+  max-width: 54rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0 1rem;
+}
+.sum {
+  padding: 0.38rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(148, 163, 184, 0.05);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.sum b { color: var(--text); }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.9rem 0;
+}
+.chip {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(148, 163, 184, 0.06);
+}
+.chip b { color: var(--text); font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.filters button {
+  font: inherit;
+  font-size: 0.79rem;
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.07);
+  border: 1px solid var(--line);
+  padding: 0.38rem 0.7rem;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filters button:hover { color: var(--text); border-color: var(--line-strong); }
+.filters button.active {
+  color: #06131f;
+  background: linear-gradient(135deg, var(--cyan), var(--teal));
+  border-color: transparent;
+  font-weight: 700;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(6, 10, 19, 0.35);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th {
+  text-align: left;
+  padding: 0.72rem 0.9rem;
+  font-size: 0.69rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 650;
+  white-space: nowrap;
+  background: rgba(148, 163, 184, 0.05);
+  border-bottom: 1px solid var(--line);
+}
+td {
+  padding: 0.68rem 0.9rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  vertical-align: top;
+}
+tbody tr:hover { background: rgba(148, 163, 184, 0.045); }
+td.num, th.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+td.num.java { color: var(--cyan); font-weight: 650; }
+td.num.delta { color: var(--muted); }
+.unit { color: var(--dim); font-size: 0.76rem; margin-left: 0.25rem; }
+.mutant-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.3rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 7px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+.mutant-desc { font-weight: 600; }
+.mutant-row[data-kind="proof"] td:first-child { box-shadow: inset 3px 0 0 var(--rose); }
+.mutant-row[data-kind="tests-only"] td:first-child { box-shadow: inset 3px 0 0 var(--teal); }
+.mutant-row.is-hidden { display: none; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  white-space: nowrap;
+}
+.tag.caught {
+  color: var(--green);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+.tag.proof {
+  color: var(--rose);
+  background: rgba(251, 113, 133, 0.1);
+  border: 1px solid rgba(251, 113, 133, 0.3);
+}
+.tag.neutral {
+  color: var(--dim);
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--line);
+}
+.verdict {
+  display: inline-flex;
+  padding: 0.18rem 0.55rem;
+  border-radius: 7px;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+}
+.verdict.killed { color: #052e1f; background: linear-gradient(135deg, #34d399, #2dd4bf); }
+.verdict.survived { color: #3b0a12; background: var(--rose); }
+.pill {
+  display: inline-flex;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.pill.proved {
+  color: var(--green);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.pill.tested {
+  color: var(--amber);
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+.pill.unknown {
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--line);
+}
+details summary {
+  cursor: pointer;
+  color: var(--cyan);
+  font-size: 0.77rem;
+}
+details summary:hover { text-decoration: underline; }
+.note-body {
+  margin-top: 0.5rem;
+  max-width: 30rem;
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
+.sub { margin-top: 0.22rem; color: var(--dim); font-size: 0.75rem; }
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.chart { margin: 0; background: #fff; border-radius: 14px; padding: 0.75rem; }
+.chart img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.chart figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.2rem 0;
+  color: #334155;
+  font-size: 0.77rem;
+}
+.chart figcaption a { color: #0b57d0; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.diff-card {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(6, 10, 19, 0.35);
+}
+.diff-card h3 { margin: 0.35rem 0 0.45rem; font-size: 1rem; }
+.diff-card p { margin: 0 0 0.65rem; color: var(--muted); font-size: 0.84rem; }
+.diff-card pre { margin: 0; }
+.diff-card pre code {
+  display: block;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(6, 10, 19, 0.65);
+  color: #d7e6ff;
+  font-size: 0.73rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tagline {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tagline.harden { color: var(--amber); }
+.tagline.preserve { color: var(--violet); }
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+}
+.subcard {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(6, 10, 19, 0.35);
+}
+.subcard h3 { margin: 0 0 0.6rem; font-size: 0.94rem; }
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.81rem;
+}
+.link-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.hash { color: var(--dim); font-size: 0.7rem; }
+.golden { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+.golden a {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  text-decoration: none;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+}
+.golden a:hover { border-color: var(--cyan); }
+.cmd {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(2, 6, 14, 0.75);
+  color: #cfe3ff;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+.footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 2.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  color: var(--dim);
+  font-size: 0.77rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel, .stat { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media print {
+  body { background: #fff; color: #111; }
+  body::before, .nav, .cta { display: none; }
+  .panel, .stat { border-color: #ddd; background: #fff; box-shadow: none; }
+}
 </style>
 </head>
 <body>
-<h1>LedgerLift evidence bundle</h1>
-<p>Static index for the proof-carrying LedgerLift modernization. Every link is a relative file link; the page has no server-side dependency, no JavaScript fetch, and no external assets.</p>
-<ul>
-  <li><a href="../evidence/manifest.json">evidence/manifest.json</a> &mdash; upstream commit, source hashes, tool versions, proof results, mutation results, benchmark CSV hash, AI trace manifest</li>
-  <li><a href="mutants.json">reports/mutants.json</a> &mdash; mutation gate results</li>
-  <li><a href="parity.md">reports/parity.md</a> &mdash; parity versus hardening report</li>
-  <li><a href="bench/raw.csv">reports/bench/raw.csv</a> &mdash; raw benchmark measurements</li>
-  <li><a href="bench/summary.md">reports/bench/summary.md</a> &mdash; benchmark comparison summary</li>
-  <li><a href="bench/charts/">reports/bench/charts/</a> &mdash; benchmark charts</li>
-  <li><a href="../docs/PROOF.md">docs/PROOF.md</a> &mdash; property proof status</li>
-  <li><a href="../docs/KNOWN_DIFFERENCES.md">docs/KNOWN_DIFFERENCES.md</a> &mdash; known differences</li>
-  <li><a href="../docs/AI_USAGE.md">docs/AI_USAGE.md</a> &mdash; AI usage and trace manifest</li>
-  <li><a href="../docs/DEMO.md">docs/DEMO.md</a> &mdash; two-minute demo script</li>
-</ul>
-<h2>Benchmark charts</h2>
-<ul>
-  <li><a href="bench/charts/latency.png">reports/bench/charts/latency.png</a></li>
-  <li><a href="bench/charts/latency.svg">reports/bench/charts/latency.svg</a></li>
-  <li><a href="bench/charts/throughput.png">reports/bench/charts/throughput.png</a></li>
-  <li><a href="bench/charts/throughput.svg">reports/bench/charts/throughput.svg</a></li>
-</ul>
-<p class="note">Generated by <code>make evidence</code> (tools/evidence.sh). Verify freshness with <code>make evidence-check</code>.</p>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="LedgerLift home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#38bdf8"/>
+            <stop offset="1" stop-color="#2dd4bf"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="5" width="24" height="22" rx="6" fill="url(#lg)"/>
+        <path d="M10 11.5h12M10 16h12M10 20.5h7" stroke="#04111f" stroke-width="2.1" stroke-linecap="round"/>
+      </svg>
+      LedgerLift
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#mutations">Mutation gate</a>
+      <a href="#proofs">Proofs</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#parity">Parity</a>
+      <a href="#evidence">Evidence</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="eyebrow">Fork of KofBank &middot; upstream <span class="mono">cf9e12b20e3c</span></div>
+  <h1>Proof-carrying <span class="grad">COBOL modernization</span></h1>
+  <p class="lede">LedgerLift modernizes KofBank's COBOL ledger posting path into a pure Java 17 core, backed by OpenJML proofs, a mutation gate, differential parity against upstream GnuCOBOL, and a fixed-seed benchmark. Every artifact on this page is generated from the committed evidence bundle.</p>
+  <div class="badges">
+    <span class="badge">License <b>GPL-3.0</b></span>
+    <span class="badge">Core <b>Java 17</b></span>
+    <span class="badge">Upstream <b>GnuCOBOL 3.2.0</b></span>
+    <span class="badge">Proofs <b>OpenJML 21.0.30</b></span>
+    <span class="badge">Solver <b>Z3 4.16.0</b></span>
+    <span class="badge">Mode <b>offline static dashboard</b></span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#mutations">Mutation gate</a>
+    <a class="btn" href="#benchmark">Benchmark results</a>
+    <a class="btn" href="#proofs">Proof status</a>
+    <a class="btn" href="../evidence/manifest.json">Evidence manifest</a>
+  </div>
+  <div class="generated">Evidence generated 2027-01-01T17:20:47Z &middot; upstream cf9e12b20e3c379d7560561806adc0c11536d3d4 &middot; verify freshness with <code>make evidence-check</code></div>
+</section>
+<section class="stats" aria-label="Headline results">
+  <div class="stat">
+    <div class="stat-label">Mutation gate</div>
+    <div class="stat-value green">9/9 killed</div>
+    <div class="stat-sub">Tests fail on 9/9; 6 also fail OpenJML proofs; 3 caught by tests alone.</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">OpenJML property status</div>
+    <div class="stat-value green">1 proved</div>
+    <div class="stat-sub">8 tested-only, 0 unknown. P0 proof table status: passed.</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Java throughput ratio</div>
+    <div class="stat-value cyan">9.79x</div>
+    <div class="stat-sub">14,543.97 vs 1,485.32 postings/s on the smoke profile.</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">p50 batch latency</div>
+    <div class="stat-value">-99.6%</div>
+    <div class="stat-sub">0.120 ms vs 29.017 ms (Java - GnuCOBOL), one journal of 50 postings.</div>
+  </div>
+</section>
+<section id="mutations" class="panel">
+  <div class="panel-head">
+    <div class="kicker">Gate 01</div>
+    <h2>Mutation gate: kill all nine seeded defects</h2>
+    <p class="lede-sm">Each mutant removes or flips one property in an isolated copy of the tree. A mutant is killed when tests fail, when the OpenJML proof set fails, or both. Proof-carrying means the proof catches defects tests alone can miss.</p>
+  </div>
+  <div class="summary-row"><span class="sum"><b>9/9</b> tests fail</span><span class="sum"><b>6/9</b> proofs fail</span><span class="sum"><b>9/9</b> killed</span><span class="sum"><b>3</b> caught by tests alone</span></div>
+  <div class="filters" role="group" aria-label="Filter mutants">
+    <button type="button" class="active" data-filter="all" aria-pressed="true">All 9</button>
+    <button type="button" data-filter="proof" aria-pressed="false">Proof also fails 6</button>
+    <button type="button" data-filter="tests-only" aria-pressed="false">Tests only 3</button>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Mutant</th><th>Seeded defect</th><th>Tests</th><th>OpenJML proofs</th><th>Outcome</th></tr></thead>
+    <tbody>
+<tr class="mutant-row" data-kind="proof">
+  <td><span class="mutant-id">C1</span></td>
+  <td><span class="mutant-desc">Double-entry balance check removed</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag proof">proof fails</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+<tr class="mutant-row" data-kind="proof">
+  <td><span class="mutant-id">C4</span></td>
+  <td><span class="mutant-desc">Duplicate journal check removed</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag proof">proof fails</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+<tr class="mutant-row" data-kind="proof">
+  <td><span class="mutant-id">C5</span></td>
+  <td><span class="mutant-desc">Asset/liability sign rule flipped</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag proof">proof fails</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+<tr class="mutant-row" data-kind="tests-only">
+  <td><span class="mutant-id">C6</span></td>
+  <td><span class="mutant-desc">Postings log append skipped</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag neutral">proof passes</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+<tr class="mutant-row" data-kind="tests-only">
+  <td><span class="mutant-id">C6</span></td>
+  <td><span class="mutant-desc">Audit/event emission skipped</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag neutral">proof passes</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+<tr class="mutant-row" data-kind="proof">
+  <td><span class="mutant-id">S1</span></td>
+  <td><span class="mutant-desc">Unauthorized operator allowed</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag proof">proof fails</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+<tr class="mutant-row" data-kind="proof">
+  <td><span class="mutant-id">S3</span></td>
+  <td><span class="mutant-desc">Amount bound removed</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag proof">proof fails</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+<tr class="mutant-row" data-kind="tests-only">
+  <td><span class="mutant-id">C7</span></td>
+  <td><span class="mutant-desc">Invalid transaction state transition allowed</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag neutral">proof passes</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+<tr class="mutant-row" data-kind="proof">
+  <td><span class="mutant-id">C8</span></td>
+  <td><span class="mutant-desc">Interest rounding on ties changed</span></td>
+  <td><span class="tag caught">tests fail</span></td>
+  <td><span class="tag proof">proof fails</span></td>
+  <td><span class="verdict killed">KILLED</span></td>
+</tr>
+    </tbody>
+  </table></div>
+  <p class="lede-sm">Full machine-readable results: <a href="mutants.json">mutants.json</a>. Rerun with <code>make mutants</code>.</p>
+</section>
+<section id="proofs" class="panel">
+  <div class="panel-head">
+    <div class="kicker">Gate 02</div>
+    <h2>Proof status: honest labels, no test called a proof</h2>
+    <p class="lede-sm">One P0 property is fully proved at its contract boundary; for the others, pure decision predicates are proved and state or loop behavior is covered by named tests. This table is parsed from <code>docs/PROOF.md</code>.</p>
+  </div>
+  <div class="summary-row"><span class="sum"><b>1</b> proved</span><span class="sum"><b>8</b> tested-only</span><span class="sum">OpenJML <b>21.0.30</b></span><span class="sum">Z3 <b>4.16.0</b></span></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Property</th><th>Status</th><th>Contract</th><th>Evidence</th></tr></thead>
+    <tbody>
+<tr>
+  <td><span class="mutant-id">C1</span></td>
+  <td><strong>Double-entry balance</strong></td>
+  <td><span class="pill proved">PROVED</span></td>
+  <td><code>proofs/ProofSuite.java</code><div class="sub"><code>ProofSuite.c1DoubleEntry (contract on PostingRules.doubleEntryBalanced)</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">OpenJML log validates ProofSuite.c1DoubleEntry and io.ledgerlift.core.PostingRules.doubleEntryBalanced; PostingValidator.validate and PostingEngine.validate reject when this proved rule is false. Covered also by PostingValidatorTest.rejectsUnbalancedJournal and PostingEngineTest.rejectsUnbalancedJournal.</div></details></td>
+</tr>
+<tr>
+  <td><span class="mutant-id">C2</span></td>
+  <td><strong>Posting validation</strong></td>
+  <td><span class="pill tested">TESTED-ONLY</span></td>
+  <td><code>java/src/main/java/io/ledgerlift/core/PostingValidator.java</code><div class="sub"><code>PostingValidator.validate</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">JML contract on PostingValidator.validate; pure count/amount/dc predicates are additionally proved in ProofSuite.c2PostingValidation but state-unchanged behavior is tested. Covering tests: PostingValidatorTest.acceptsBalancedJournal, PostingValidatorTest.rejectsEmptyJournal, PostingValidatorTest.rejectsMoreThanFiftyPostings, PostingValidatorTest.rejectsUnknownGlAccount, PostingValidatorTest.rejectsInvalidDebitCreditFlag, PostingValidatorTest.rejectsNonPositiveAmount, PostingEngineTest.rejectsUnknownGlAccount, PostingEngineTest.rejectsInvalidDebitCreditFlag, PostingEngineTest.rejectsNonPositiveAmount.</div></details></td>
+</tr>
+<tr>
+  <td><span class="mutant-id">C3</span></td>
+  <td><strong>Journal-first atomicity</strong></td>
+  <td><span class="pill tested">TESTED-ONLY</span></td>
+  <td><code>java/src/main/java/io/ledgerlift/core/PostingEngine.java</code><div class="sub"><code>PostingEngine.post</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">JML contract on PostingEngine.post and crash seams; covering tests: PostingEngineTest.crashAfterJournalPersistsJournalBeforeBalances, PostingEngineTest.crashAfterBalancesUpdatesBalancesBeforePostings, PostingEngineTest.crashAfterPostingsAppendsPostingsBeforeReturning, PostingEngineTest.recoverAfterJournalCrashCompletesPosting, PostingEngineTest.recoverAfterBalancesCrashDoesNotDoubleUpdateBalances, PostingEngineTest.recoverAfterPostingsCrashIsNoOp.</div></details></td>
+</tr>
+<tr>
+  <td><span class="mutant-id">C4</span></td>
+  <td><strong>Idempotency</strong></td>
+  <td><span class="pill tested">TESTED-ONLY</span></td>
+  <td><code>java/src/main/java/io/ledgerlift/core/IdempotencyGuard.java</code><div class="sub"><code>IdempotencyGuard.execute</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">JML contract on IdempotencyGuard.execute and PostingEngine.post duplicate guard; pure duplicate check predicate is additionally proved in ProofSuite.c4DuplicateCheckPasses. Covering tests: IdempotencyGuardTest.replayReturnsStoredResultWithoutReexecuting, IdempotencyGuardTest.blankRequestSkipsIdempotency, PostingEngineTest.rejectsDuplicateJournal, PostingEngineTest.validationRunsBeforeDuplicateCheck.</div></details></td>
+</tr>
+<tr>
+  <td><span class="mutant-id">C5</span></td>
+  <td><strong>Balance update correctness</strong></td>
+  <td><span class="pill tested">TESTED-ONLY</span></td>
+  <td><code>proofs/ProofSuite.java</code><div class="sub"><code>ProofSuite.c5SignedDelta, ProofSuite.c5AvailablePaise, ProofSuite.c5NextSequence</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">JML contracts on the three pure rules are proved by OpenJML and PostingEngine.updateBalances calls them, but the per-posting loop integration is tested, not proved. Covering tests: PostingEngineTest.assetDebitIncreasesAndCreditDecreases, PostingEngineTest.liabilityDebitDecreasesAndCreditIncreases, PostingEngineTest.otherGlTypesLeaveDeltaUnchanged, PostingEngineTest.availableEqualsLedgerMinusBlockedAndPreservesBlocked, PostingEngineTest.sequenceIncrementsOncePerPostingForSameEntity.</div></details></td>
+</tr>
+<tr>
+  <td><span class="mutant-id">C6</span></td>
+  <td><strong>Posting and audit completeness</strong></td>
+  <td><span class="pill tested">TESTED-ONLY</span></td>
+  <td><code>java/src/main/java/io/ledgerlift/core/PostingEngine.java</code><div class="sub"><code>PostingEngine.post</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">JML contract on PostingEngine.post and emitAccepted; covering integration tests: PostingCompletenessTest.acceptedMultiPostingJournalWritesExactPostingsAndSingleAuditEvent, PostingCompletenessTest.eachAcceptedJournalAddsOneAuditAndOneEventAndOneLinePerPosting, PostingCompletenessTest.rejectedJournalWritesNoPostingsNoAuditAndNoEvent, PostingCompletenessTest.unauthorizedJournalWritesNoPostingsNoAuditAndNoEvent, PostingCompletenessTest.duplicateJournalDoesNotAddSecondPostingsAuditOrEvent, PostingCompletenessTest.crashAfterJournalWritesNoPostingsAuditOrEvent, PostingCompletenessTest.noPostingLogLineExistsWithoutPersistedJournal.</div></details></td>
+</tr>
+<tr>
+  <td><span class="mutant-id">S1</span></td>
+  <td><strong>Authorization and operator identity</strong></td>
+  <td><span class="pill tested">TESTED-ONLY</span></td>
+  <td><code>java/src/main/java/io/ledgerlift/core/AuthorizationGuard.java</code><div class="sub"><code>AuthorizationGuard.authorize</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">JML contract on AuthorizationGuard.authorize; pure decision predicate is additionally proved in ProofSuite.s1Authorized and PostingRules.authorized, while state/sink immutability and audit operator inclusion are tested. Covering tests: AuthorizationGuardTest.missingOperatorIsRejectedWithRc20AndNoStateOrSinkMutation, AuthorizationGuardTest.blankOperatorIsRejectedWithRc20AndNoStateOrSinkMutation, AuthorizationGuardTest.disallowedRoleIsRejectedWithRc20AndNoStateOrSinkMutation, AuthorizationGuardTest.acceptedJournalIncludesOperatorInAuditAndEmitsOneEvent, AuthorizationGuardTest.authorizationRunsBeforeDuplicateCheckAndValidation.</div></details></td>
+</tr>
+<tr>
+  <td><span class="mutant-id">S2</span></td>
+  <td><strong>Replay and payload mismatch</strong></td>
+  <td><span class="pill tested">TESTED-ONLY</span></td>
+  <td><code>java/src/main/java/io/ledgerlift/core/IdempotencyGuard.java</code><div class="sub"><code>IdempotencyGuard.execute</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">JML contract on IdempotencyGuard.execute; covering test: IdempotencyGuardTest.payloadMismatchIsRejected.</div></details></td>
+</tr>
+<tr>
+  <td><span class="mutant-id">S3</span></td>
+  <td><strong>Input safety</strong></td>
+  <td><span class="pill tested">TESTED-ONLY</span></td>
+  <td><code>java/src/main/java/io/ledgerlift/core/PostingValidator.java</code><div class="sub"><code>PostingValidator.validate</code></div></td>
+  <td><details><summary>Evidence and covering tests</summary><div class="note-body">JML contract on PostingValidator.validate and PostingEngine.validate/post; exact PIC S9(15)V99 maximum predicate is additionally proved in ProofSuite.c2AmountWithinMaximum and PostingRules.amountWithinMaximum. Covering tests: InputSafetyTest.boundMatchesPicS9Of15V99MaximumInPaise, InputSafetyTest.exactMaximumIsAcceptedAtValidationAndPosting, InputSafetyTest.maximumPlusOneIsRejectedWithRc20AndNoStateChange, InputSafetyTest.longMaxValueIsRejectedWithoutStateChange, InputSafetyTest.negativeAndNullGuardsAreRejectedWithRc20AndNoStateChange, PostingValidatorTest.rejectsOverflow.</div></details></td>
+</tr>
+    </tbody>
+  </table></div>
+  <p class="lede-sm">P1 scope notes (C7 lifecycle, C8 accrual rounding, and unmodernized C9 limits) and the proof boundary are documented in <a href="../docs/PROOF.md">docs/PROOF.md</a>. Rerun with <code>make verify</code>.</p>
+</section>
+<section id="benchmark" class="panel">
+  <div class="panel-head">
+    <div class="kicker">Gate 03</div>
+    <h2>Fixed-seed benchmark: upstream GnuCOBOL vs Java 17 core</h2>
+    <p class="lede-sm">Same workload id and same machine, sequential runs with warmup discarded. Deltas are Java - GnuCOBOL; positive throughput is faster, negative latency is faster.</p>
+  </div>
+  <div class="chips"><span class="chip">profile <b>smoke</b></span><span class="chip">accounts <b>1,000</b></span><span class="chip">journals <b>100</b></span><span class="chip">postings <b>5,000</b></span><span class="chip">seed <b>20260101</b></span><span class="chip">runs <b>3 measured / 1 warmup</b></span><span class="chip">workload <b>smoke-a1000-j100-p5000-s20260101</b></span><span class="chip" title="6ff6a32ce80fee62d5e9a19bd89e353d53602831d634a3e7986bcb7a288e5ed0">sha256 <b>6ff6a32ce80fee62</b></span></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Metric</th><th class="num">Upstream GnuCOBOL</th><th class="num">Java 17 core</th><th class="num">Delta (Java - GnuCOBOL)</th></tr></thead>
+    <tbody>
+<tr><td>Throughput <span class="unit">postings/s</span></td><td class="num">1,485.32</td><td class="num java">14,543.97</td><td class="num delta">+13,058.65 (+879.2%)</td></tr>
+<tr><td>Median run wall time <span class="unit">ms</span></td><td class="num">3,366.280</td><td class="num java">343.785</td><td class="num delta">-3,022.495 (-89.8%)</td></tr>
+<tr><td>p50 batch latency <span class="unit">ms</span></td><td class="num">29.017</td><td class="num java">0.120</td><td class="num delta">-28.897 (-99.6%)</td></tr>
+<tr><td>p95 batch latency <span class="unit">ms</span></td><td class="num">42.060</td><td class="num java">0.268</td><td class="num delta">-41.792 (-99.4%)</td></tr>
+<tr><td>p99 batch latency <span class="unit">ms</span></td><td class="num">48.845</td><td class="num java">0.377</td><td class="num delta">-48.468 (-99.2%)</td></tr>
+<tr><td>Peak RSS <span class="unit">KB</span></td><td class="num">19,760</td><td class="num java">62,244</td><td class="num delta">+42,484 (+215.0%)</td></tr>
+<tr><td>Startup time <span class="unit">ms</span></td><td class="num">233.170</td><td class="num java">250.025</td><td class="num delta">+16.855 (+7.2%)</td></tr>
+<tr><td>Artifact size <span class="unit">bytes</span></td><td class="num">142,109</td><td class="num java">87,498</td><td class="num delta">-54,611 (-38.4%)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="charts">
+    <figure class="chart"><img src="bench/charts/throughput.svg" alt="Throughput chart: upstream GnuCOBOL vs Java 17 core"><figcaption><span>Throughput (postings/s, log scale)</span><a href="bench/charts/throughput.png">PNG</a></figcaption></figure>
+    <figure class="chart"><img src="bench/charts/latency.svg" alt="Batch latency chart: upstream GnuCOBOL vs Java 17 core"><figcaption><span>Batch latency percentiles (ms)</span><a href="bench/charts/latency.png">PNG</a></figcaption></figure>
+  </div>
+  <p class="lede-sm">The committed run is the <strong>smoke</strong> profile, a regression profile rather than a full-scale claim; the full profile is selectable manually and was not run to completion (documented in <code>docs/BENCHMARK.md</code>). Peak RSS and wall time on the recorded Windows/MSYS host are measured by <code>harness/bench/measure-windows.ps1</code>. Raw data: <a href="bench/raw.csv">bench/raw.csv</a>, per-run samples <a href="bench/runs.csv">bench/runs.csv</a>, narrative <a href="bench/summary.md">bench/summary.md</a>. Rerun with <code>make bench-smoke</code>.</p>
+</section>
+<section id="parity" class="panel">
+  <div class="panel-head">
+    <div class="kicker">Gate 04</div>
+    <h2>Differential parity and intentional hardening</h2>
+    <p class="lede-sm">Default policy is behavior parity with the pinned upstream COBOL. Every intentional hardening difference and every preserved quirk is documented with exact old output, exact new output, reason, and covering test in <a href="parity.md">reports/parity.md</a> and <a href="../docs/KNOWN_DIFFERENCES.md">docs/KNOWN_DIFFERENCES.md</a>.</p>
+  </div>
+  <div class="grid-2">
+    <article class="diff-card">
+      <span class="tagline harden">Intentional hardening &middot; S1</span>
+      <h3>Authorization guard</h3>
+      <p>Upstream <code>BGLPST</code> relies on surrounding layers and accepts a missing or blank operator. Java checks operator and allowed role at the posting boundary, before any state change, and records the operator in the audit record.</p>
+      <pre><code>COBOL  RESULT|J00000000001|00|
+Java   RESULT|J00000000001|20|OPERATOR REQUIRED</code></pre>
+    </article>
+    <article class="diff-card">
+      <span class="tagline harden">Intentional hardening &middot; S3</span>
+      <h3>Null, overflow and amount bounds</h3>
+      <p>COBOL fields are fixed-width <code>PIC S9(15)V99</code>. Java rejects null inputs, <code>long</code> overflow, and amounts above <code>99_999_999_999_999_999</code> paise with rc 20 and no state change, while accepting the exact maximum.</p>
+      <pre><code>max      RESULT|J00000000001|00|
+max + 1  RESULT|J00000000001|20|AMOUNT EXCEEDS MAXIMUM</code></pre>
+    </article>
+    <article class="diff-card">
+      <span class="tagline preserve">Preserved upstream quirk</span>
+      <h3>CREDCHRG and CREDREF ignore reversal</h3>
+      <p>Upstream builds reversal postings in the same direction for <code>CREDCHRG</code> and <code>CREDREF</code>. Java keeps that behavior for strict parity instead of silently changing a ledger rule.</p>
+      <pre><code>CREDCHRG RV  POSTING|1|3000|D|100.00|F00000000001|BRL|...
+CREDREF  RV  POSTING|1|2000|D|100.00||BRL|...</code></pre>
+    </article>
+    <article class="diff-card">
+      <span class="tagline preserve">Parity confirmed</span>
+      <h3>Validation error ordering</h3>
+      <p>Upstream does not short-circuit posting validation, so the last error encountered wins, then the balance check runs. Java's posting boundary preserves that ordering.</p>
+      <pre><code>COBOL  RESULT|J00000000001|20|AMOUNT MUST BE POSITIVE
+Java   RESULT|J00000000001|20|AMOUNT MUST BE POSITIVE</code></pre>
+    </article>
+  </div>
+  <h3 style="font-size:0.9rem;margin:1.1rem 0 0;">Golden journals replayed through both sides</h3>
+  <div class="golden">
+    <a href="../harness/differential/golden/deposit.jrn">deposit.jrn</a>
+    <a href="../harness/differential/golden/duplicate.jrn">duplicate.jrn</a>
+    <a href="../harness/differential/golden/transfer.jrn">transfer.jrn</a>
+    <a href="../harness/differential/golden/unbalanced.jrn">unbalanced.jrn</a>
+  </div>
+  <p class="lede-sm">Run with <code>make differential</code>; regenerate the report with <code>make parity-report</code>.</p>
+</section>
+<section id="evidence" class="panel">
+  <div class="panel-head">
+    <div class="kicker">Bundle</div>
+    <h2>Evidence manifest and hashed artifacts</h2>
+    <p class="lede-sm">This page is generated by <code>make evidence</code> from <a href="../evidence/manifest.json">evidence/manifest.json</a>. No server, no JavaScript network calls, and no external assets are used.</p>
+  </div>
+  <div class="cols">
+    <div class="subcard">
+      <h3>Hashed artifacts</h3>
+      <ul class="link-list">
+<li><a href="mutants.json">reports/mutants.json</a><code class="hash" title="ca6cf53d72e8761d4ba00c302ae0f8fd5f468b6e7d8d8f0addc501721fb556bb">ca6cf53d72e8&hellip;</code></li>
+<li><a href="parity.md">reports/parity.md</a><code class="hash" title="29cf4e9d269c554f306bbab6adf35fb50406e2f86d254f2db9a34e63986cdda5">29cf4e9d269c&hellip;</code></li>
+<li><a href="bench/raw.csv">reports/bench/raw.csv</a><code class="hash" title="21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f">21f5e31c7212&hellip;</code></li>
+<li><a href="bench/runs.csv">reports/bench/runs.csv</a><code class="hash" title="ed988d146cd3fee3325455ecbada5d660392bcdf0c00f30c2a5e6ee3e7576fde">ed988d146cd3&hellip;</code></li>
+<li><a href="bench/summary.md">reports/bench/summary.md</a><code class="hash" title="a93ae3fbb2896e653f96ac1923e4e7bad0519e2069514fb17e1d172ddbfbdbf2">a93ae3fbb289&hellip;</code></li>
+<li><a href="../docs/PROOF.md">docs/PROOF.md</a><code class="hash" title="86e6ea74a10ed20332c2e01fe36cdc47615d3067dad2bc27b560fac5809a4d05">86e6ea74a10e&hellip;</code></li>
+<li><a href="../docs/AI_USAGE.md">docs/AI_USAGE.md</a><code class="hash" title="149d4c779fe085de6c51b3507f8e782cab635c32cd06663697e07a8fd3d0f1dc">149d4c779fe0&hellip;</code></li>
+<li><a href="../docs/KNOWN_DIFFERENCES.md">docs/KNOWN_DIFFERENCES.md</a><code class="hash" title="c3578e75fc3b682e74edab24b9d1c62c6fe3b229eb9ff01ac54caf025e0b48c3">c3578e75fc3b&hellip;</code></li>
+<li><a href="../docs/DEMO.md">docs/DEMO.md</a><code class="hash" title="6d22fb7fa66bbbe0d1c58d86b5d22b36f632fe94f05f55c4d73b0d0b867d50ae">6d22fb7fa66b&hellip;</code></li>
+<li><a href="../docs/ai-traces/manifest.json">docs/ai-traces/manifest.json</a><code class="hash" title="d8a65e78d299702306c03745b173fe116d663437ed02c68f84201eee301f0876">d8a65e78d299&hellip;</code></li>
+<li><a href="bench/charts/latency.png">reports/bench/charts/latency.png</a><code class="hash" title="5a64ce6e96f102aa82da4c358224b0f1d192a883c5098e33777d4077f6a05331">5a64ce6e96f1&hellip;</code></li>
+<li><a href="bench/charts/latency.svg">reports/bench/charts/latency.svg</a><code class="hash" title="47b693c19315d172b7d648469696a5d83af6b331593c76f5b7fecd3647f3ddbf">47b693c19315&hellip;</code></li>
+<li><a href="bench/charts/throughput.png">reports/bench/charts/throughput.png</a><code class="hash" title="7a574dcdaebf85ca382bba4ec5195a4bb1e26a935679078df4754a1f917e61a9">7a574dcdaebf&hellip;</code></li>
+<li><a href="bench/charts/throughput.svg">reports/bench/charts/throughput.svg</a><code class="hash" title="bc764638fd6f118d748432359277f5892d92c0bc9cdd8f0a40f1c85183555e0b">bc764638fd6f&hellip;</code></li>
+        <li><a href="../evidence/manifest.json">evidence/manifest.json</a><span class="hash">full manifest</span></li>
+      </ul>
+    </div>
+    <div class="subcard">
+      <h3>Hashed source groups</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Group</th><th class="num">Files</th><th>Tree sha256</th></tr></thead>
+        <tbody>
+<tr><td>COBOL and copybooks</td><td class="num">407</td><td><code title="fd7bdf30e844797a3348cdbb1737294ea579e7c4b043b264f32de20d958a449d">fd7bdf30e844&hellip;</code></td></tr>
+<tr><td>Java sources and pom</td><td class="num">39</td><td><code title="5a4fbb628e05b66da113f08b78fd4abbc29e2969e34c87dc6d4131056e18a961">5a4fbb628e05&hellip;</code></td></tr>
+<tr><td>JML proofs</td><td class="num">2</td><td><code title="f0415ed69844f7a1994d6af76077a949e17daa2291efd1409afc6ad32b2b2d81">f0415ed69844&hellip;</code></td></tr>
+<tr><td>Golden journals and vectors</td><td class="num">4</td><td><code title="dbe283c0a7df780afea55d06e52c4276e6e1031046c19e85657d9a1394fd9bda">dbe283c0a7df&hellip;</code></td></tr>
+<tr><td>Harness scripts</td><td class="num">14</td><td><code title="d80518074b74f72f8fc34934c2f24e1e911863063259595bfa0812c375ac16e1">d80518074b74&hellip;</code></td></tr>
+<tr><td>Tooling scripts</td><td class="num">8</td><td><code title="bb621dbc303042083cca6c66406223c1cac9cc0e929ad26fc93034c49d13a629">bb621dbc3030&hellip;</code></td></tr>
+        </tbody>
+      </table></div>
+      <h3 style="margin-top:1rem;">Recorded tool versions</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tool</th><th>Version</th></tr></thead>
+        <tbody>
+<tr><td>Java runtime</td><td><code>&quot;openjdk version \&quot;17.0.21.1\&quot; 2026-11-17</code></td></tr>
+<tr><td>javac</td><td><code>&quot;javac 17.0.21.1</code></td></tr>
+<tr><td>Maven</td><td><code>&quot;Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)</code></td></tr>
+<tr><td>GnuCOBOL</td><td><code>&quot;cobc (GnuCOBOL) 3.2.0</code></td></tr>
+<tr><td>OpenJML</td><td><code>&quot;21.0.30 (pinned; tools/versions.env)</code></td></tr>
+<tr><td>Z3</td><td><code>&quot;4.16.0 (pinned; tools/versions.env)</code></td></tr>
+<tr><td>Host OS</td><td><code>&quot;MSYS_NT-10.0-26300 3.6.12-50c44b7c.x86_64 x86_64</code></td></tr>
+<tr><td>git</td><td><code>&quot;not available</code></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="subcard">
+      <h3>AI trace manifest</h3>
+      <p class="lede-sm" style="margin-top:0;">All AI-assisted work used Sarvam Code only. The manifest lists the sessions and points to the AI usage record.</p>
+      <ul class="link-list">
+        <li><a href="../docs/AI_USAGE.md">docs/AI_USAGE.md</a><span class="hash">usage record</span></li>
+        <li><a href="../docs/ai-traces/manifest.json">docs/ai-traces/manifest.json</a><span class="hash">session index</span></li>
+        <li><a href="../docs/PROOF.md">docs/PROOF.md</a><span class="hash">proof report</span></li>
+        <li><a href="../docs/DEMO.md">docs/DEMO.md</a><span class="hash">two-minute demo script</span></li>
+      </ul>
+      <h3 style="margin-top:1rem;">Verify this bundle</h3>
+      <pre class="cmd"><code>make judge          # every gate + PASS/FAIL scorecard
+make evidence-check # manifest freshness check
+make dashboard      # regenerate this page</code></pre>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <span>LedgerLift: proof-carrying modernization of a real COBOL ledger. GPL-3.0 fork of KofBank at upstream <code>cf9e12b20e3c379d7560561806adc0c11536d3d4</code>.</span>
+  <span>Generated by <code>make evidence</code> (<code>tools/evidence.sh</code>, <code>tools/dashboard.sh</code>).</span>
+</footer>
+<script>
+(function () {
+  var buttons = document.querySelectorAll(".filters button");
+  var rows = document.querySelectorAll(".mutant-row");
+  if (buttons.length && rows.length) {
+    Array.prototype.forEach.call(buttons, function (btn) {
+      btn.addEventListener("click", function () {
+        Array.prototype.forEach.call(buttons, function (other) {
+          other.classList.remove("active");
+          other.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        var filter = btn.getAttribute("data-filter");
+        Array.prototype.forEach.call(rows, function (row) {
+          var kind = row.getAttribute("data-kind");
+          var show = filter === "all" || kind === filter;
+          row.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var byId = {};
+  links.forEach(function (link) {
+    var id = link.getAttribute("href").slice(1);
+    if (document.getElementById(id)) {
+      byId[id] = link;
+    }
+  });
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) {
+          return;
+        }
+        links.forEach(function (link) { link.classList.remove("active"); });
+        if (byId[entry.target.id]) {
+          byId[entry.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    Object.keys(byId).forEach(function (id) {
+      observer.observe(document.getElementById(id));
+    });
+  }
+})();
+</script>
 </body>
 </html>

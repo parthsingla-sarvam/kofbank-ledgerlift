@@ -18,7 +18,12 @@ at upstream commit `cf9e12b20e3c379d7560561806adc0c11536d3d4` (GPL-3.0).
   COBOL source, Java source, JML proofs, test vectors, harness scripts, and
   tooling scripts, tool versions, proof and mutation results, benchmark CSV,
   run, and chart hashes, and the AI trace manifest into `evidence/manifest.json`,
-  plus the static index `reports/index.html`.
+  plus the offline static dashboard `reports/index.html`.
+- `reports/index.html` is the demo dashboard: a single self-contained page
+  (no server, no network calls, no external assets) showing the mutation matrix,
+  proof status, benchmark table and charts, parity cards, and hashed evidence
+  links. `make dashboard` regenerates it from the committed manifest and
+  reports.
 - `make parity-report` generates `reports/parity.md`, which records the
   intentional hardening differences (S1 authorization guard, S3 input bounds),
   the preserved CREDCHRG/CREDREF reversal quirk, and validation error ordering,
@@ -220,6 +225,7 @@ make bench-smoke
 make bench
 make parity-report
 make evidence
+make dashboard
 make evidence-check
 make judge
 make demo

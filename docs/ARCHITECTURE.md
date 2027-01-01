@@ -137,15 +137,18 @@ The proof-carrying evidence bundle is generated and checked as follows:
    normalized out of the log hash), mutation results from
    `reports/mutants.json`, the benchmark CSV, per-run CSV, and chart hashes, and
    the AI trace manifest path (`docs/AI_USAGE.md`). It writes
-   `evidence/manifest.json` and the
-   self-contained static index `reports/index.html`, which links the manifest,
-   mutation report, parity report, and benchmark artifacts without any server
-   or network dependency.
+   `evidence/manifest.json`, then runs `tools/dashboard.sh` to build the
+   self-contained static dashboard `reports/index.html` from the manifest and
+   reports. The dashboard presents the mutation matrix, proof status, benchmark
+   table and charts, parity cards, and links to the manifest, mutation report,
+   parity report, and benchmark artifacts without any server or network
+   dependency (`make dashboard` regenerates it on its own; the generated view
+   is not itself hashed in the manifest).
 2. `make evidence-check` runs `tools/evidence-check.sh`. It re-hashes the same
    COBOL, Java, JML, test-vector, harness, and tooling source groups and the
    committed non-doc artifacts, verifies manifest shape and required keys,
-   checks the benchmark CSV hash, and checks the static index links. It exits
-   non-zero if any hashed
+   checks the benchmark CSV hash, and checks the static dashboard links. It
+   exits non-zero if any hashed
    source file is added, removed, or modified, or any artifact is stale.
 3. CI runs `make evidence-check` in `.github/workflows/ci.yml` on every push
    and pull request, so a stale bundle fails the build.

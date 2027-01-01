@@ -1,6 +1,6 @@
 {
   "schema": "ledgerlift-evidence-v1",
-  "generated_at": "2027-01-01T15:26:45Z",
+  "generated_at": "2027-01-01T17:20:47Z",
   "upstream_repo": "https://github.com/melmonfre/kofbank",
   "upstream_commit": "cf9e12b20e3c379d7560561806adc0c11536d3d4",
   "repository": {
@@ -26,7 +26,7 @@
     "jml": {"file_count": 2, "tree_sha256": "f0415ed69844f7a1994d6af76077a949e17daa2291efd1409afc6ad32b2b2d81"},
     "test_vectors": {"file_count": 4, "tree_sha256": "dbe283c0a7df780afea55d06e52c4276e6e1031046c19e85657d9a1394fd9bda"},
     "harness": {"file_count": 14, "tree_sha256": "d80518074b74f72f8fc34934c2f24e1e911863063259595bfa0812c375ac16e1"},
-    "tools": {"file_count": 7, "tree_sha256": "c3d659cb7425ec751e017b09d61795ad585238d0da1d06ff63b49931146e68d4"}
+    "tools": {"file_count": 8, "tree_sha256": "bb621dbc303042083cca6c66406223c1cac9cc0e929ad26fc93034c49d13a629"}
   },
   "hashes": {
     "cobol": {
@@ -506,9 +506,10 @@
       "harness/mutants/run.sh": "914ed7537bd786c3e897793e6005bc0d765297ea074dcc4b06f4d6b8b8d00de1"
     },
     "tools": {
+      "tools/dashboard.sh": "749a540adc35495cdddccdd3ecdc362f9f7cd3d2cf42dbf086598ffbb6e2dc27",
       "tools/demo.sh": "645077b16104c016deb45eabf453aa8903b56e5dceb284586e0b9bb150c96eac",
       "tools/evidence-check.sh": "51e5eb2c06c5c22f9725e08e9f1661b5a2661512b89983af4647c9c8ad207979",
-      "tools/evidence.sh": "a80af26f3c0528feee65ec9d323b343dff1b21c5aee22a29fa0ca96acac3bb52",
+      "tools/evidence.sh": "d3e336e8e7958cc525b4434ab56b7cac4edfe73c6037e904d6616f52070dc7da",
       "tools/judge.sh": "4d6e98c1ec991485c52db148fcace4d1bec2b2cfefdc0e2c7aa4580579769985",
       "tools/parity-report.sh": "5eeea521a688ad15b4bb21ccd1105cc7473d286fa943b0c56086dfab3ffcd733",
       "tools/run-openjml.sh": "1f98b307e56d4a60324adc44a11d4d63e43cc05aa0c6a3db57c58fd9f1cf76b1",
@@ -629,11 +630,10 @@
     "reports/bench/raw.csv": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f",
     "reports/bench/runs.csv": "ed988d146cd3fee3325455ecbada5d660392bcdf0c00f30c2a5e6ee3e7576fde",
     "reports/bench/summary.md": "a93ae3fbb2896e653f96ac1923e4e7bad0519e2069514fb17e1d172ddbfbdbf2",
-    "reports/index.html": "d5c19235c852a0bf8872fc1aedd312f7ae90e44028b4f4d4902597143e8839f4",
     "docs/PROOF.md": "86e6ea74a10ed20332c2e01fe36cdc47615d3067dad2bc27b560fac5809a4d05",
     "docs/AI_USAGE.md": "149d4c779fe085de6c51b3507f8e782cab635c32cd06663697e07a8fd3d0f1dc",
     "docs/KNOWN_DIFFERENCES.md": "c3578e75fc3b682e74edab24b9d1c62c6fe3b229eb9ff01ac54caf025e0b48c3",
-    "docs/DEMO.md": "c3dc43b301de322435694bdfd7688d21c35f6b442f870286bf2f6dc4cb5a5c06",
+    "docs/DEMO.md": "6d22fb7fa66bbbe0d1c58d86b5d22b36f632fe94f05f55c4d73b0d0b867d50ae",
     "docs/ai-traces/manifest.json": "d8a65e78d299702306c03745b173fe116d663437ed02c68f84201eee301f0876",
     "reports/bench/charts/latency.png": "5a64ce6e96f102aa82da4c358224b0f1d192a883c5098e33777d4077f6a05331",
     "reports/bench/charts/latency.svg": "47b693c19315d172b7d648469696a5d83af6b331593c76f5b7fecd3647f3ddbf",
@@ -642,6 +642,7 @@
   },
   "reports": {
     "index": "reports/index.html",
+    "dashboard": "tools/dashboard.sh",
     "parity": "reports/parity.md",
     "mutants": "reports/mutants.json",
     "benchmark_raw_csv": "reports/bench/raw.csv",
