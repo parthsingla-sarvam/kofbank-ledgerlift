@@ -98,6 +98,7 @@ PROCEDURE DIVISION.
         "|accepted=" WS-ACCEPTED-ED
         "|rejected=" WS-REJECTED-ED
         "|postings=" WS-POSTINGS-ED
+    MOVE 0 TO RETURN-CODE
     GOBACK.
 
 PROCESS-LINE.

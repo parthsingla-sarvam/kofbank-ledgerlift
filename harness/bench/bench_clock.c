@@ -35,12 +35,13 @@ BENCH_EXPORT long long benchclk_ns(void) {
 #endif
 }
 
-BENCH_EXPORT void BENCHCLK(long long *out) {
+BENCH_EXPORT int BENCHCLK(long long *out) {
     if (out != 0) {
         *out = benchclk_ns();
     }
+    return 0;
 }
 
-BENCH_EXPORT void benchclk(long long *out) {
-    BENCHCLK(out);
+BENCH_EXPORT int benchclk(long long *out) {
+    return BENCHCLK(out);
 }
