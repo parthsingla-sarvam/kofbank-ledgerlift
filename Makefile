@@ -4,7 +4,7 @@ KOF ?= kof
 CFLAGS := -free -I copybooks
 RUNENV := BANK_HOME=$(CURDIR) COB_LIBRARY_PATH=$(CURDIR)/build
 
-.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal java-test java-compile differential verify mutants bench bench-smoke judge evidence evidence-check dashboard parity-report demo
+.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal java-test java-compile differential verify mutants bench bench-smoke judge evidence evidence-check dashboard demo-page parity-report demo
 
 dirs:
 	@mkdir -p build var/data var/journal var/audit var/out var/in var/run
@@ -92,6 +92,9 @@ evidence-check:
 
 dashboard:
 	bash tools/dashboard.sh
+
+demo-page:
+	bash tools/demo-page.sh
 
 judge:
 	bash tools/judge.sh

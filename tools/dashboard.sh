@@ -967,7 +967,8 @@ cat >> "$PAGE" <<EOF
     <span class="badge">Mode <b>offline static dashboard</b></span>
   </div>
   <div class="cta">
-    <a class="btn primary" href="#mutations">Mutation gate</a>
+    <a class="btn primary" href="../demo/index.html">Open product demo</a>
+    <a class="btn" href="#mutations">Mutation gate</a>
     <a class="btn" href="#benchmark">Benchmark results</a>
     <a class="btn" href="#proofs">Proof status</a>
     <a class="btn" href="../evidence/manifest.json">Evidence manifest</a>

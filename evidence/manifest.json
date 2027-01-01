@@ -1,6 +1,6 @@
 {
   "schema": "ledgerlift-evidence-v1",
-  "generated_at": "2027-01-01T17:20:47Z",
+  "generated_at": "2027-01-01T17:53:40Z",
   "upstream_repo": "https://github.com/melmonfre/kofbank",
   "upstream_commit": "cf9e12b20e3c379d7560561806adc0c11536d3d4",
   "repository": {
@@ -26,7 +26,7 @@
     "jml": {"file_count": 2, "tree_sha256": "f0415ed69844f7a1994d6af76077a949e17daa2291efd1409afc6ad32b2b2d81"},
     "test_vectors": {"file_count": 4, "tree_sha256": "dbe283c0a7df780afea55d06e52c4276e6e1031046c19e85657d9a1394fd9bda"},
     "harness": {"file_count": 14, "tree_sha256": "d80518074b74f72f8fc34934c2f24e1e911863063259595bfa0812c375ac16e1"},
-    "tools": {"file_count": 8, "tree_sha256": "bb621dbc303042083cca6c66406223c1cac9cc0e929ad26fc93034c49d13a629"}
+    "tools": {"file_count": 9, "tree_sha256": "869b890af92c19bca82fde0dbef2c4806595b571234410dc750149287ddb1917"}
   },
   "hashes": {
     "cobol": {
@@ -506,7 +506,8 @@
       "harness/mutants/run.sh": "914ed7537bd786c3e897793e6005bc0d765297ea074dcc4b06f4d6b8b8d00de1"
     },
     "tools": {
-      "tools/dashboard.sh": "749a540adc35495cdddccdd3ecdc362f9f7cd3d2cf42dbf086598ffbb6e2dc27",
+      "tools/dashboard.sh": "f36b1d1f23fd0841a5efd20c87a3e479de8accd7e8845ba545c226002504b1d2",
+      "tools/demo-page.sh": "9ad0f1ea95cd4323a571eb91a521a8ba51a7e9c2b35d02550d43287854df5cbe",
       "tools/demo.sh": "645077b16104c016deb45eabf453aa8903b56e5dceb284586e0b9bb150c96eac",
       "tools/evidence-check.sh": "51e5eb2c06c5c22f9725e08e9f1661b5a2661512b89983af4647c9c8ad207979",
       "tools/evidence.sh": "d3e336e8e7958cc525b4434ab56b7cac4edfe73c6037e904d6616f52070dc7da",
@@ -633,7 +634,7 @@
     "docs/PROOF.md": "86e6ea74a10ed20332c2e01fe36cdc47615d3067dad2bc27b560fac5809a4d05",
     "docs/AI_USAGE.md": "149d4c779fe085de6c51b3507f8e782cab635c32cd06663697e07a8fd3d0f1dc",
     "docs/KNOWN_DIFFERENCES.md": "c3578e75fc3b682e74edab24b9d1c62c6fe3b229eb9ff01ac54caf025e0b48c3",
-    "docs/DEMO.md": "6d22fb7fa66bbbe0d1c58d86b5d22b36f632fe94f05f55c4d73b0d0b867d50ae",
+    "docs/DEMO.md": "806c7f5c27b31d3391486101babc179ec502a87a7e80063e36497db6de9be4ce",
     "docs/ai-traces/manifest.json": "d8a65e78d299702306c03745b173fe116d663437ed02c68f84201eee301f0876",
     "reports/bench/charts/latency.png": "5a64ce6e96f102aa82da4c358224b0f1d192a883c5098e33777d4077f6a05331",
     "reports/bench/charts/latency.svg": "47b693c19315d172b7d648469696a5d83af6b331593c76f5b7fecd3647f3ddbf",
