@@ -1,6 +1,10 @@
 *.md
+!docs/*.md
+!reports/parity.md
+!reports/bench/summary.md
 build/
 var/
+java/target/
 *.o
 *.so
 *.cbl.lst

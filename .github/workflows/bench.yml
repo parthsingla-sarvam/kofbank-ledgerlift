@@ -1,0 +1,90 @@
+name: Benchmark
+
+# The smoke profile runs on pull requests, pushes to main, and manual dispatch.
+# The full profile (100,000 accounts / 1,000,000 postings / 20,000 journals,
+# 5 warmup + 10 measured runs) is hours-long because upstream BGLPST scans the
+# whole journal log for every journal; it is opt-in by manual dispatch only and
+# is normally run locally with `make bench`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Benchmark profile to run on manual dispatch"
+        required: false
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - full
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  benchmark-smoke:
+    name: Benchmark smoke
+    if: github.event_name != 'workflow_dispatch' || inputs.profile != 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol make gcc
+          cobc --version
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Run benchmark smoke
+        run: make bench-smoke
+
+      - name: Upload benchmark artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-smoke
+          path: reports/bench/
+          if-no-files-found: ignore
+
+  benchmark-full:
+    name: Benchmark full (manual, long-running)
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install GnuCOBOL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol make gcc
+          cobc --version
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Run full benchmark
+        run: make bench
+
+      - name: Upload benchmark artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-full
+          path: reports/bench/
+          if-no-files-found: ignore

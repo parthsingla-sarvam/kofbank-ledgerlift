@@ -4,7 +4,7 @@ KOF ?= kof
 CFLAGS := -free -I copybooks
 RUNENV := BANK_HOME=$(CURDIR) COB_LIBRARY_PATH=$(CURDIR)/build
 
-.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal
+.PHONY: build test concurrency-test clean bank eod dirs seed kof-test kof-example kof-facade-test kof-portal java-test java-compile differential verify mutants bench bench-smoke judge evidence evidence-check dashboard parity-report demo
 
 dirs:
 	@mkdir -p build var/data var/journal var/audit var/out var/in var/run
@@ -59,6 +59,45 @@ kof-portal: build
 	@cat tools/kof/src/KofBank.kf tools/kof/facade/BffTypes.kf tools/kof/facade/Bff.kf tools/kof/facade/Portal.kf tools/kof/facade/Demo.kf > tools/kof/portalrun/PortalDemo.kf
 	@$(RUNENV) tests/run.sh --reset-only
 	@cd tools/kof/portalrun && $(RUNENV) $(KOF) run PortalDemo.kf
+
+java-test:
+	mvn -B -f java/pom.xml test
+
+java-compile:
+	mvn -B -f java/pom.xml compile
+
+differential: build java-compile
+	bash harness/differential/run.sh
+
+verify:
+	bash tools/run-openjml.sh
+
+mutants:
+	bash harness/mutants/run.sh
+
+bench:
+	bash harness/bench/run.sh full
+
+bench-smoke:
+	bash harness/bench/run.sh smoke
+
+parity-report:
+	bash tools/parity-report.sh
+
+evidence:
+	bash tools/evidence.sh
+
+evidence-check:
+	bash tools/evidence-check.sh
+
+dashboard:
+	bash tools/dashboard.sh
+
+judge:
+	bash tools/judge.sh
+
+demo:
+	bash tools/demo.sh
 
 clean:
 	rm -rf build var/data var/journal var/audit tools/kof/build tools/kof/exbuild tools/kof/facadetest* tools/kof/portalrun
