@@ -24,12 +24,54 @@ fail() {
     FAILURES=$((FAILURES + 1))
 }
 
+# Hash file contents independent of checkout line endings (CRLF vs LF) so the
+# manifest matches the same source tree on Windows and Linux runners.
 sha256_of() {
-    sha256sum "$1" | awk '{print $1}'
+    tr -d '\r' < "$1" | sha256sum | awk '{print $1}'
 }
 
+# One awk pass produces LF-normalized copies, then one sha256sum batch hashes
+# them, so the manifest matches the same tree on Windows and Linux runners.
 hash_paths_tsv() {
-    xargs sha256sum | awk '{ line = $0; sub(/^[0-9a-fA-F]+ [ *]/, "", line); print line "\t" $1 }'
+    local batch="$TMP_DIR/lfhash"
+    rm -rf "$batch"
+    mkdir -p "$batch"
+    awk -v dir="$batch" '
+        { path[++n] = $0 }
+        END {
+            for (i = 1; i <= n; i++) {
+                f = path[i]
+                out = dir "/" i
+                while ((getline line < f) > 0) {
+                    sub(/\r$/, "", line)
+                    print line > out
+                }
+                close(f)
+                close(out)
+                print f "\t" out
+            }
+        }
+    ' > "$batch/map.tsv"
+    if [ ! -s "$batch/map.tsv" ]; then
+        rm -rf "$batch"
+        return 0
+    fi
+    cut -f2 "$batch/map.tsv" | xargs sha256sum > "$batch/sums.txt"
+    awk '
+        NR == FNR {
+            line = $0
+            sub(/^[0-9a-fA-F]+[[:space:]]+[* ]?/, "", line)
+            h[line] = $1
+            next
+        }
+        {
+            tab = index($0, "\t")
+            f = substr($0, 1, tab - 1)
+            norm = substr($0, tab + 1)
+            printf "%s\t%s\n", f, h[norm]
+        }
+    ' "$batch/sums.txt" "$batch/map.tsv"
+    rm -rf "$batch"
 }
 
 hash_group_tsv() {

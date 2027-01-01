@@ -6,6 +6,10 @@
  * GnuCOBOL calls BENCHCLK (uppercase C symbol) with a PIC S9(18) COMP-5
  * parameter passed by reference.
  */
+#ifndef _WIN32
+#define _POSIX_C_SOURCE 199309L
+#endif
+
 #ifdef _WIN32
 #include <windows.h>
 #define BENCH_EXPORT __declspec(dllexport)
