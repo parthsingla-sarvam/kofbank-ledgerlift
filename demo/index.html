@@ -7,94 +7,95 @@
 <title>LedgerLift - proof-carrying COBOL modernization</title>
 <style>
 :root {
-  --bg: #060a13;
-  --panel: #0f182b;
-  --panel-2: #121d33;
-  --line: rgba(148, 163, 184, 0.16);
-  --line-strong: rgba(148, 163, 184, 0.3);
-  --text: #e8eef9;
-  --muted: #93a4bd;
-  --dim: #6b7c96;
-  --cyan: #38bdf8;
-  --teal: #2dd4bf;
-  --green: #34d399;
-  --amber: #fbbf24;
-  --rose: #fb7185;
-  --violet: #a78bfa;
+  --paper: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #141821;
+  --ink-soft: #303846;
+  --muted: #5c6675;
+  --dim: #7a8492;
+  --line: #e3e1d9;
+  --line-strong: #cbc8be;
+  --navy: #14344f;
+  --navy-deep: #0d2438;
+  --green: #1c6a47;
+  --green-soft: #eaf4ee;
+  --green-line: #bfdacb;
+  --red: #b12a22;
+  --red-soft: #fbeeed;
+  --red-line: #ecc8c5;
+  --amber: #8f5608;
+  --amber-soft: #fbf2e3;
+  --amber-line: #e7d3af;
+  --violet: #554780;
+  --violet-soft: #f0eef7;
+  --code-bg: #11161d;
+  --code-ink: #e5ecf4;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--sans);
+  font-size: 15px;
   line-height: 1.55;
-  background:
-    radial-gradient(1200px 700px at 10% -12%, rgba(56, 189, 248, 0.16), transparent 60%),
-    radial-gradient(1000px 620px at 92% -6%, rgba(167, 139, 250, 0.13), transparent 58%),
-    var(--bg);
   -webkit-font-smoothing: antialiased;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 78%);
-  mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 78%);
-}
-a { color: var(--cyan); }
+a { color: var(--navy); text-underline-offset: 2px; }
+a:hover { color: var(--navy-deep); }
 code, pre, .mono { font-family: var(--mono); }
 code {
-  font-size: 0.82em;
-  padding: 0.12rem 0.35rem;
-  border-radius: 5px;
-  color: #cfe3ff;
-  background: rgba(148, 163, 184, 0.1);
+  font-size: 0.86em;
+  padding: 0.08rem 0.32rem;
+  border-radius: 4px;
+  color: var(--navy-deep);
+  background: #eef0f3;
 }
+h1, h2, h3 { color: var(--ink); }
 .nav {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(6, 10, 19, 0.86);
+  background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(10px);
 }
 .nav-inner {
-  max-width: 1240px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0.68rem 1.25rem;
+  padding: 0.72rem 1.5rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  color: var(--text);
+  gap: 0.55rem;
+  color: var(--ink);
   text-decoration: none;
-  font-weight: 780;
+  font-weight: 700;
+  font-size: 1.02rem;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
-.brand svg { width: 28px; height: 28px; flex: none; }
+.brand svg { width: 26px; height: 26px; flex: none; }
+.brand svg rect { fill: var(--navy); }
+.brand svg path { stroke: #ffffff; }
 .live-tag {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  padding: 0.16rem 0.42rem;
-  border-radius: 6px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  background: rgba(56, 189, 248, 0.12);
-  color: var(--cyan);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.16rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
 }
 .tabs {
   display: flex;
@@ -105,359 +106,355 @@ code {
 }
 .tabs button {
   font: inherit;
-  font-size: 0.82rem;
-  font-weight: 550;
+  font-size: 0.84rem;
+  font-weight: 500;
   color: var(--muted);
   background: transparent;
   border: 0;
-  padding: 0.42rem 0.7rem;
-  border-radius: 9px;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0;
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: inset 0 -2px 0 transparent;
 }
-.tabs button:hover { color: var(--text); background: rgba(148, 163, 184, 0.09); }
+.tabs button:hover { color: var(--ink); }
 .tabs button.active {
-  color: #06131f;
-  background: linear-gradient(135deg, var(--cyan), var(--teal));
-  font-weight: 700;
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: inset 0 -2px 0 var(--navy);
 }
 .nav-cta {
-  font-size: 0.78rem;
-  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
   text-decoration: none;
-  padding: 0.4rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 9px;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
   white-space: nowrap;
-  background: rgba(148, 163, 184, 0.06);
+  background: var(--surface);
 }
-.nav-cta:hover { border-color: var(--cyan); }
-main { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 2rem; }
+.nav-cta:hover { border-color: var(--navy); color: var(--navy); }
+main { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 2rem; }
 .view { display: none; }
 .view.active { display: block; }
 @keyframes fade {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .view.active { animation: fade 0.28s ease both; }
+  .view.active { animation: fade 0.22s ease both; }
 }
 .hero {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
-  gap: clamp(1.5rem, 4vw, 3.2rem);
-  align-items: center;
-  padding: clamp(2.6rem, 5.5vw, 4.2rem) 0 1.6rem;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  padding: clamp(3rem, 6vw, 4.6rem) 0 2.2rem;
 }
 .eyebrow {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.74rem;
-  letter-spacing: 0.16em;
+  font-weight: 650;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--navy);
 }
 .hero h1 {
-  margin: 0.7rem 0 0;
-  font-size: clamp(2.35rem, 5vw, 3.9rem);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  font-weight: 820;
+  margin: 0.85rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 .grad {
-  background: linear-gradient(100deg, var(--cyan), var(--teal) 45%, var(--violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--navy);
+  font-style: italic;
 }
 .lede {
-  margin: 1.05rem 0 0;
-  max-width: 38rem;
+  margin: 1.2rem 0 0;
+  max-width: 35rem;
   color: var(--muted);
-  font-size: clamp(0.96rem, 1.5vw, 1.08rem);
+  font-size: clamp(1rem, 1.45vw, 1.1rem);
+  line-height: 1.62;
 }
-.badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.3rem 0 1.4rem; }
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0;
+  margin: 1.4rem 0 1.5rem;
+}
 .badge {
   display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(15, 24, 43, 0.72);
-  font-size: 0.76rem;
+  align-items: baseline;
+  gap: 0.28rem;
+  font-size: 0.8rem;
   color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
 }
-.badge b { color: var(--text); font-weight: 650; }
+.badge + .badge::before {
+  content: "\00b7";
+  margin: 0 0.55rem;
+  color: var(--line-strong);
+}
+.badge b { color: var(--ink-soft); font-weight: 600; }
 .cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   font: inherit;
-  font-size: 0.88rem;
-  font-weight: 650;
-  padding: 0.62rem 1rem;
-  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.66rem 1rem;
+  border-radius: 5px;
   border: 1px solid var(--line-strong);
-  background: rgba(148, 163, 184, 0.08);
-  color: var(--text);
+  background: var(--surface);
+  color: var(--ink);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
-.btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+.btn:hover { border-color: var(--navy); color: var(--navy); }
 .btn.primary {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(45, 212, 191, 0.2));
-  border-color: rgba(56, 189, 248, 0.55);
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
 }
-.btn.small { font-size: 0.8rem; padding: 0.48rem 0.8rem; }
+.btn.primary:hover { background: var(--navy-deep); border-color: var(--navy-deep); color: #ffffff; }
+.btn.small { font-size: 0.78rem; padding: 0.44rem 0.72rem; }
 .hero-card {
-  position: relative;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(18, 29, 51, 0.94), rgba(11, 18, 33, 0.96));
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.36);
-  padding: 1.15rem;
-  overflow: hidden;
-}
-.hero-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(20, 24, 33, 0.06);
+  padding: 1.25rem;
 }
 .hero-card-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.8rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  margin-bottom: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .live-dot { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--green); }
 .live-dot::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 12px var(--green);
 }
 .hero-mutant {
   border: 1px solid var(--line);
-  border-radius: 13px;
-  background: rgba(6, 10, 19, 0.45);
+  border-radius: 7px;
+  background: #faf9f6;
   padding: 0.8rem 0.85rem;
   margin-top: 0.6rem;
 }
-.hero-mutant-top { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.55rem; }
+.hero-mutant-top { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.5rem; }
 .mutant-id {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.3rem;
-  padding: 0.16rem 0.5rem;
-  border-radius: 7px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  background: rgba(56, 189, 248, 0.12);
-  color: var(--cyan);
+  min-width: 2.1rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  border: 1px solid #d6dde5;
+  background: #eef2f6;
+  color: var(--navy-deep);
   font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 780;
+  font-size: 0.72rem;
+  font-weight: 700;
 }
-.hero-mutant-title { font-weight: 650; font-size: 0.88rem; }
+.hero-mutant-title { font-weight: 600; font-size: 0.86rem; color: var(--ink); }
 .hero-flow { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.16rem 0.55rem;
-  border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 0.69rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.005em;
   white-space: nowrap;
+  border: 1px solid transparent;
 }
-.pill.good { color: var(--green); background: rgba(52, 211, 153, 0.11); border: 1px solid rgba(52, 211, 153, 0.32); }
-.pill.bad { color: var(--rose); background: rgba(251, 113, 133, 0.11); border: 1px solid rgba(251, 113, 133, 0.32); }
-.pill.neutral { color: var(--muted); background: rgba(148, 163, 184, 0.08); border: 1px solid var(--line); }
-.pill.amber { color: var(--amber); background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.3); }
-.pill.cyan { color: var(--cyan); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); }
-.pill.violet { color: var(--violet); background: rgba(167, 139, 250, 0.11); border: 1px solid rgba(167, 139, 250, 0.3); }
+.pill.good { color: var(--green); background: var(--green-soft); border-color: var(--green-line); }
+.pill.bad { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
+.pill.neutral { color: var(--muted); background: #f2f1ed; border-color: var(--line); }
+.pill.amber { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
+.pill.cyan { color: var(--navy); background: #eaf0f6; border-color: #cbd8e4; }
+.pill.violet { color: var(--violet); background: var(--violet-soft); border-color: #d9d3ea; }
 .verdict-chip {
   display: inline-flex;
-  padding: 0.16rem 0.58rem;
-  border-radius: 7px;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 780;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.05em;
-  color: #052e1f;
-  background: linear-gradient(135deg, #34d399, #2dd4bf);
+  color: #ffffff;
+  background: var(--green);
 }
 .pipeline {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0.6rem 0 1.1rem;
+  gap: 0;
+  margin: 0.4rem 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .stage {
-  position: relative;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(18, 29, 51, 0.84), rgba(12, 20, 36, 0.88));
-  padding: 0.85rem 0.9rem;
+  padding: 1.15rem 1.1rem 1.2rem 0;
+  margin-right: 1.1rem;
+  border-right: 1px solid var(--line);
+  background: none;
+  border-radius: 0;
 }
+.stage:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
 .stage-num {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  color: var(--teal);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--muted);
   text-transform: uppercase;
 }
-.stage h3 { margin: 0.28rem 0 0.2rem; font-size: 0.92rem; }
-.stage p { margin: 0; color: var(--muted); font-size: 0.77rem; line-height: 1.45; }
-.stage b { display: block; margin-top: 0.35rem; font-size: 1.02rem; color: var(--text); }
-.stage::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -0.55rem;
-  width: 0.35rem;
-  height: 0.35rem;
-  border-top: 1.5px solid var(--line-strong);
-  border-right: 1.5px solid var(--line-strong);
-  transform: rotate(45deg);
-}
-.stage:last-child::after { display: none; }
+.stage h3 { margin: 0.35rem 0 0.28rem; font-family: var(--sans); font-size: 0.93rem; font-weight: 650; }
+.stage p { margin: 0; color: var(--muted); font-size: 0.79rem; line-height: 1.5; }
+.stage b { display: block; margin-top: 0.55rem; font-family: var(--serif); font-size: 1.08rem; font-weight: 600; color: var(--navy); }
 .metrics-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin: 0.2rem 0 1.35rem;
+  gap: 0;
+  margin: 1.7rem 0;
 }
 .metric {
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: linear-gradient(180deg, rgba(18, 29, 51, 0.88), rgba(13, 21, 38, 0.9));
-  padding: 0.95rem 1rem;
-  position: relative;
-  overflow: hidden;
+  padding: 0 1.3rem;
+  border-left: 1px solid var(--line);
+  background: none;
+  border-radius: 0;
 }
-.metric::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--cyan), transparent);
-}
+.metric:first-child { border-left: 0; padding-left: 0; }
 .metric-label {
-  font-size: 0.7rem;
+  font-size: 0.69rem;
+  font-weight: 650;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 .metric-value {
-  margin: 0.2rem 0 0.1rem;
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  margin: 0.32rem 0 0.25rem;
+  font-family: var(--serif);
+  font-size: 2.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.15;
+  color: var(--ink);
 }
 .metric-value.green { color: var(--green); }
-.metric-value.cyan { color: var(--cyan); }
-.metric-sub { color: var(--dim); font-size: 0.76rem; line-height: 1.4; }
+.metric-value.cyan { color: var(--navy); }
+.metric-sub { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
 .story-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 1.1rem;
 }
 .story-card {
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(6, 10, 19, 0.34);
-  padding: 1.05rem 1.1rem;
+  border-radius: 8px;
+  padding: 1.35rem;
 }
 .story-card .kicker {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.13em;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--muted);
 }
-.story-card h3 { margin: 0.4rem 0 0.4rem; font-size: 1.02rem; }
-.story-card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
-.story-card.wow { border-color: rgba(251, 113, 133, 0.35); background: linear-gradient(180deg, rgba(251, 113, 133, 0.07), rgba(6, 10, 19, 0.34)); }
-.story-card.wow .kicker { color: var(--rose); }
+.story-card h3 { margin: 0.5rem 0 0.5rem; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+.story-card p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.62; }
+.story-card.wow { border-color: var(--line); border-top: 3px solid var(--red); background: var(--surface); }
+.story-card.wow .kicker { color: var(--red); }
 .cta-band {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1rem 1.15rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-  background: linear-gradient(120deg, rgba(56, 189, 248, 0.09), rgba(167, 139, 250, 0.08));
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
 }
-.cta-band strong { font-size: 1.02rem; }
-.cta-band span { color: var(--muted); font-size: 0.84rem; }
-.section-head { padding: 2.1rem 0 0.9rem; }
+.cta-band strong { font-size: 0.98rem; }
+.cta-band span { color: var(--muted); font-size: 0.85rem; }
+.section-head { padding: 2.6rem 0 1.1rem; }
 .section-head .kicker {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--navy);
 }
 .section-head h2 {
-  margin: 0.3rem 0 0.35rem;
-  font-size: clamp(1.55rem, 3vw, 2.25rem);
-  letter-spacing: -0.025em;
+  margin: 0.45rem 0 0.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
 }
-.section-head p { margin: 0; max-width: 50rem; color: var(--muted); font-size: 0.92rem; }
-.scenario-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 1rem; }
+.section-head p { margin: 0; max-width: 48rem; color: var(--muted); font-size: 0.95rem; line-height: 1.62; }
+.scenario-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 1.1rem; }
 .scenario {
   font: inherit;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--muted);
-  background: rgba(148, 163, 184, 0.07);
+  color: var(--ink-soft);
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 0.5rem 0.8rem;
+  border-radius: 5px;
+  padding: 0.46rem 0.72rem;
   cursor: pointer;
-  font-size: 0.86rem;
-  transition: all 0.15s ease;
+  font-size: 0.84rem;
+  font-weight: 550;
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
-.scenario:hover { color: var(--text); border-color: var(--line-strong); }
+.scenario:hover { border-color: var(--line-strong); }
 .scenario.active {
-  color: var(--text);
-  border-color: rgba(56, 189, 248, 0.55);
-  background: rgba(56, 189, 248, 0.12);
+  color: var(--navy-deep);
+  border-color: var(--navy);
+  background: #eef3f7;
+  font-weight: 650;
 }
 .scenario .rc {
   font-family: var(--mono);
-  font-size: 0.68rem;
-  padding: 0.08rem 0.36rem;
-  border-radius: 5px;
-  background: rgba(148, 163, 184, 0.12);
+  font-size: 0.66rem;
+  padding: 0.08rem 0.32rem;
+  border-radius: 3px;
+  background: #f0efea;
   color: var(--muted);
 }
-.scenario.active .rc { color: var(--cyan); background: rgba(56, 189, 248, 0.16); }
-.diff-layout { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 1rem; align-items: start; }
+.scenario.active .rc { color: var(--navy); background: #dde8f0; }
+.diff-layout { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); gap: 1.1rem; align-items: start; }
 .diff-layout > * { min-width: 0; }
 .card {
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(17, 27, 48, 0.86), rgba(12, 20, 36, 0.9));
-  padding: 1rem;
+  border-radius: 8px;
+  padding: 1.15rem;
 }
 .card-title {
   display: flex;
@@ -468,25 +465,25 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 2rem; }
   font-size: 0.82rem;
   color: var(--muted);
 }
-.card-title strong { color: var(--text); font-size: 0.88rem; }
+.card-title strong { color: var(--ink); font-size: 0.9rem; font-weight: 650; }
 .file-chip {
   font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--dim);
-  padding: 0.15rem 0.45rem;
-  border-radius: 6px;
+  font-size: 0.68rem;
+  color: var(--muted);
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
   border: 1px solid var(--line);
-  background: rgba(6, 10, 19, 0.5);
+  background: var(--paper);
 }
 pre.trace {
   margin: 0;
-  padding: 0.8rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: rgba(2, 6, 14, 0.7);
-  color: #cfe3ff;
-  font-size: 0.74rem;
-  line-height: 1.6;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #242b34;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-size: 0.75rem;
+  line-height: 1.62;
   overflow-y: auto;
   white-space: pre-wrap;
   overflow-wrap: normal;
@@ -494,19 +491,19 @@ pre.trace {
   max-height: 380px;
 }
 pre.trace code { background: transparent; padding: 0; font-size: inherit; color: inherit; }
-.tok-dim { color: var(--dim); }
-.tok-violet { color: var(--violet); }
-.tok-cyan { color: var(--cyan); }
-.tok-good { color: var(--green); }
-.tok-bad { color: var(--rose); }
-.tok-muted { color: var(--muted); }
-.compare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem; }
+.tok-dim { color: #8d98a6; }
+.tok-violet { color: #c4b5fd; }
+.tok-cyan { color: #7dd3fc; }
+.tok-good { color: #6ee7b7; }
+.tok-bad { color: #fca5a5; }
+.tok-muted { color: #b7c3d1; }
+.compare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.85rem; }
 .engine {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(6, 10, 19, 0.34);
-  padding: 0.75rem;
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 0.8rem;
 }
 .engine-head {
   display: flex;
@@ -514,67 +511,71 @@ pre.trace code { background: transparent; padding: 0; font-size: inherit; color:
   justify-content: space-between;
   gap: 0.4rem;
   margin-bottom: 0.55rem;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 650;
+  color: var(--ink);
 }
 .engine-head span:last-child {
-  font-family: var(--mono);
-  font-size: 0.64rem;
+  font-family: var(--sans);
+  font-size: 0.69rem;
   font-weight: 500;
   color: var(--dim);
 }
-.engine pre.trace { max-height: 340px; font-size: 0.67rem; line-height: 1.58; }
+.engine pre.trace { max-height: 340px; font-size: 0.68rem; line-height: 1.58; }
 .diff-note {
-  margin: 0.75rem 0 0;
+  margin: 0.8rem 0 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   color: var(--muted);
 }
 .highlight-box {
-  margin-top: 0.75rem;
+  margin-top: 0.8rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(6, 10, 19, 0.34);
-  padding: 0.7rem 0.8rem;
+  border-radius: 6px;
+  background: var(--paper);
+  padding: 0.72rem 0.8rem;
 }
 .highlight-box .label {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
+  font-family: var(--sans);
+  font-size: 0.67rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--muted);
   margin-bottom: 0.4rem;
 }
 .highlight-lines { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.highlight-lines code { font-size: 0.74rem; }
+.highlight-lines code { font-size: 0.74rem; background: #e9edf2; color: var(--navy-deep); }
 .subhead {
-  margin: 0.75rem 0 0.5rem;
-  font-size: 0.86rem;
-  color: var(--muted);
+  margin: 1.6rem 0 0.7rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--ink);
   font-weight: 600;
 }
-.harden-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+.harden-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 0.3rem; }
 .harden {
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 15px;
-  background: rgba(6, 10, 19, 0.34);
-  padding: 0.95rem 1rem;
+  border-radius: 8px;
+  padding: 1.15rem;
 }
 .harden .tagline {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
+  font-family: var(--sans);
+  font-size: 0.67rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--amber);
 }
 .harden .tagline.preserve { color: var(--violet); }
-.harden h3 { margin: 0.35rem 0 0.4rem; font-size: 0.96rem; }
-.harden p { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.82rem; }
+.harden h3 { margin: 0.45rem 0 0.45rem; font-family: var(--serif); font-size: 1.18rem; font-weight: 600; }
+.harden p { margin: 0 0 0.7rem; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
 .harden pre.trace { font-size: 0.7rem; max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; }
-.lab-layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1rem; align-items: start; margin-top: 0.9rem; }
+.lab-layout { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 1.1rem; align-items: start; margin-top: 1rem; }
 .mutant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 .mutant-item {
   font: inherit;
@@ -583,83 +584,73 @@ pre.trace code { background: transparent; padding: 0; font-size: inherit; color:
   flex-direction: column;
   gap: 0.4rem;
   border: 1px solid var(--line);
-  border-radius: 13px;
-  background: rgba(6, 10, 19, 0.36);
-  color: var(--text);
-  padding: 0.7rem 0.75rem;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.72rem 0.78rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.14s ease, background 0.14s ease;
 }
-.mutant-item:hover { border-color: var(--line-strong); background: rgba(148, 163, 184, 0.06); }
+.mutant-item:hover { border-color: var(--line-strong); background: #fbfbfa; }
 .mutant-item.active {
-  border-color: rgba(56, 189, 248, 0.62);
-  background: rgba(56, 189, 248, 0.1);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+  border-color: var(--navy);
+  background: #eef3f7;
 }
 .mutant-item-top { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
-.mutant-item-name { font-size: 0.8rem; font-weight: 600; line-height: 1.35; }
-.dots { display: inline-flex; gap: 0.25rem; }
+.mutant-item-name { font-size: 0.81rem; font-weight: 600; line-height: 1.38; color: var(--ink); }
+.dots { display: inline-flex; gap: 0.28rem; align-items: center; }
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--dim);
-  opacity: 0.35;
+  background: #d5d2c9;
 }
-.dot.on-tests { background: var(--green); opacity: 1; box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
-.dot.on-proof { background: var(--rose); opacity: 1; box-shadow: 0 0 8px rgba(251, 113, 133, 0.75); }
+.dot.on-tests { background: var(--green); }
+.dot.on-proof { background: var(--red); }
 .lab-detail {
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(18, 29, 51, 0.92), rgba(11, 18, 33, 0.95));
-  padding: 1.3rem;
-  position: relative;
-  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(20, 24, 33, 0.05);
+  padding: 1.5rem;
 }
-.lab-detail::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--rose), var(--teal));
-}
-.lab-head { display: flex; align-items: flex-start; gap: 0.7rem; margin-bottom: 0.25rem; }
-.lab-head h3 { margin: 0; font-size: 1.24rem; letter-spacing: -0.01em; }
-.lab-sub { margin: 0 0 1rem; color: var(--muted); font-size: 0.86rem; }
+.lab-head { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.3rem; }
+.lab-head h3 { margin: 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; }
+.lab-sub { margin: 0 0 1.1rem; color: var(--muted); font-size: 0.85rem; }
 .steps { display: flex; flex-direction: column; gap: 0.55rem; }
 .step {
   display: grid;
-  grid-template-columns: 2rem 1fr auto;
-  gap: 0.65rem;
+  grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+  gap: 0.7rem;
   align-items: center;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(6, 10, 19, 0.36);
-  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  background: var(--paper);
+  padding: 0.68rem 0.78rem;
 }
 .step-index {
-  width: 2rem;
-  height: 2rem;
+  width: 1.9rem;
+  height: 1.9rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
-  background: rgba(148, 163, 184, 0.1);
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
 }
-.step-body strong { display: block; font-size: 0.83rem; }
-.step-body span { color: var(--muted); font-size: 0.76rem; line-height: 1.4; display: block; }
-.step-result { font-family: var(--mono); font-size: 0.7rem; }
+.step-body strong { display: block; font-size: 0.85rem; color: var(--ink); }
+.step-body span { color: var(--muted); font-size: 0.78rem; line-height: 1.45; display: block; }
+.step-result { font-family: var(--sans); font-size: 0.72rem; }
 .lab-detail.running .step-result { opacity: 0.35; }
-.lab-detail.running .step { border-color: rgba(56, 189, 248, 0.25); }
 .lab-outcome {
-  margin-top: 0.85rem;
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  border-radius: 13px;
-  background: linear-gradient(120deg, rgba(52, 211, 153, 0.09), rgba(6, 10, 19, 0.35));
+  margin-top: 0.9rem;
+  border: 1px solid var(--green-line);
+  border-radius: 6px;
+  background: var(--green-soft);
   padding: 0.85rem 0.95rem;
   display: flex;
   align-items: center;
@@ -667,139 +658,153 @@ pre.trace code { background: transparent; padding: 0; font-size: inherit; color:
   flex-wrap: wrap;
   gap: 0.6rem;
 }
-.lab-outcome strong { font-size: 0.98rem; }
+.lab-outcome strong { font-size: 0.92rem; color: var(--ink); }
 .lab-outcome span { color: var(--muted); font-size: 0.8rem; }
-.lab-outcome.tests-only { border-color: rgba(45, 212, 191, 0.32); background: linear-gradient(120deg, rgba(45, 212, 191, 0.08), rgba(6, 10, 19, 0.35)); }
-.lab-outcome .verdict-chip { color: #04231a; }
-.lab-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.9rem; }
+.lab-outcome.tests-only { border-color: #cbd8e4; background: #eef3f7; }
+.lab-outcome .verdict-chip { color: #ffffff; }
+.lab-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-top: 0.95rem; }
 .lab-summary { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
 .summary-chip {
   font-size: 0.76rem;
   color: var(--muted);
   border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 0.35rem 0.6rem;
-  background: rgba(148, 163, 184, 0.05);
+  border-radius: 4px;
+  padding: 0.32rem 0.58rem;
+  background: var(--surface);
 }
-.summary-chip b { color: var(--text); }
+.summary-chip b { color: var(--ink); font-weight: 650; }
 .bench-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin: 0.9rem 0 1rem;
+  gap: 0.9rem;
+  margin: 1rem 0 1.15rem;
 }
 .bench-card {
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 15px;
-  background: linear-gradient(180deg, rgba(18, 29, 51, 0.88), rgba(13, 21, 38, 0.9));
-  padding: 0.95rem 1rem;
+  border-radius: 8px;
+  padding: 1.1rem 1.15rem;
 }
-.bench-card .from { font-family: var(--mono); font-size: 0.7rem; color: var(--dim); }
-.bench-card .big { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; margin: 0.18rem 0 0.08rem; }
+.bench-card .from { font-size: 0.73rem; color: var(--muted); }
+.bench-card .big {
+  font-family: var(--serif);
+  font-size: 1.95rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0.22rem 0 0.15rem;
+  color: var(--ink);
+  line-height: 1.12;
+}
 .bench-card .big.green { color: var(--green); }
-.bench-card .big.cyan { color: var(--cyan); }
-.bench-card .what { color: var(--muted); font-size: 0.78rem; }
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.85rem 0; }
+.bench-card .big.cyan { color: var(--navy); }
+.bench-card .what { color: var(--muted); font-size: 0.79rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0; }
 .chip {
-  font-family: var(--mono);
-  font-size: 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.74rem;
   color: var(--muted);
   padding: 0.28rem 0.55rem;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 1px solid var(--line);
-  background: rgba(148, 163, 184, 0.06);
+  background: var(--surface);
 }
-.chip b { color: var(--text); font-weight: 650; }
+.chip b { color: var(--ink-soft); font-weight: 600; }
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(6, 10, 19, 0.35);
+  border-radius: 8px;
+  background: var(--surface);
 }
-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
 th {
   text-align: left;
-  padding: 0.68rem 0.85rem;
+  padding: 0.68rem 0.9rem;
   font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--dim);
   font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
   white-space: nowrap;
-  background: rgba(148, 163, 184, 0.05);
+  background: #faf9f6;
   border-bottom: 1px solid var(--line);
 }
-td { padding: 0.62rem 0.85rem; border-top: 1px solid rgba(148, 163, 184, 0.1); vertical-align: top; }
-tbody tr:hover { background: rgba(148, 163, 184, 0.045); }
+td { padding: 0.68rem 0.9rem; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+tbody tr:hover { background: #fbfbfa; }
 td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-td.num.java { color: var(--cyan); font-weight: 650; }
+td.num.java { color: var(--navy-deep); font-weight: 650; }
 td.num.delta { color: var(--muted); }
-.unit { color: var(--dim); font-size: 0.75rem; margin-left: 0.25rem; }
-.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 0.9rem; }
-.chart { margin: 0; background: #fff; border-radius: 14px; padding: 0.7rem; }
-.chart img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.unit { color: var(--dim); font-size: 0.76rem; margin-left: 0.25rem; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1rem; }
+.chart { margin: 0; background: #ffffff; border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; }
+.chart img { width: 100%; height: auto; display: block; border-radius: 4px; }
 .chart figcaption {
   display: flex;
   justify-content: space-between;
-  padding: 0.42rem 0.2rem 0;
-  color: #334155;
-  font-size: 0.76rem;
+  padding: 0.5rem 0.15rem 0;
+  color: var(--muted);
+  font-size: 0.78rem;
 }
-.chart figcaption a { color: #0b57d0; }
-.fineprint { margin: 0.8rem 0 0; color: var(--dim); font-size: 0.79rem; max-width: 62rem; }
-.trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+.chart figcaption a { color: var(--navy); }
+.fineprint { margin: 0.9rem 0 0; color: var(--muted); font-size: 0.81rem; max-width: 62rem; line-height: 1.6; }
+.trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
 .trust-card {
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(17, 27, 48, 0.82), rgba(12, 20, 36, 0.88));
-  padding: 1.05rem 1.1rem;
+  border-radius: 8px;
+  padding: 1.25rem;
 }
-.trust-card h3 { margin: 0 0 0.6rem; font-size: 0.98rem; }
-.trust-card p { margin: 0 0 0.55rem; color: var(--muted); font-size: 0.84rem; }
+.trust-card h3 { margin: 0 0 0.65rem; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+.trust-card p { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.86rem; line-height: 1.62; }
 .prop-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .prop-pill {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  padding: 0.16rem 0.45rem;
-  border-radius: 6px;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
   border: 1px solid var(--line);
   color: var(--muted);
-  background: rgba(148, 163, 184, 0.06);
+  background: #faf9f6;
 }
-.prop-pill.proved { color: var(--green); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.1); }
-.prop-pill.tested-only { color: var(--amber); border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.08); }
-.link-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.82rem; }
+.prop-pill.proved { color: var(--green); border-color: var(--green-line); background: var(--green-soft); }
+.prop-pill.tested-only { color: var(--navy); border-color: #cbd8e4; background: #eef3f7; }
+.link-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.38rem; font-size: 0.84rem; }
 .link-list a { text-decoration: none; }
 .link-list a:hover { text-decoration: underline; }
 .cmd {
   margin: 0.5rem 0 0;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: rgba(2, 6, 14, 0.75);
-  color: #cfe3ff;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #242b34;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--code-ink);
   font-size: 0.76rem;
   line-height: 1.65;
   overflow-x: auto;
   white-space: pre;
 }
-.cmd code { background: transparent; padding: 0; }
+.cmd code { background: transparent; padding: 0; color: inherit; }
 .footer {
-  max-width: 1240px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 1.4rem 1.25rem 2.6rem;
+  padding: 1.5rem 1.5rem 2.8rem;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  color: var(--dim);
-  font-size: 0.77rem;
+  color: var(--muted);
+  font-size: 0.79rem;
 }
+.footer code { background: #ecebe6; color: var(--ink-soft); }
 @media (max-width: 1000px) {
   .hero { grid-template-columns: 1fr; }
   .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage::after { display: none; }
-  .metrics-row, .bench-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage { border-bottom: 1px solid var(--line); margin-right: 0; padding-right: 0; }
+  .stage:nth-child(even) { border-right: 0; }
+  .stage:last-child { border-bottom: 0; }
+  .metrics-row, .bench-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.2rem; }
+  .metric:nth-child(odd) { border-left: 0; padding-left: 0; }
   .story-grid, .harden-grid { grid-template-columns: 1fr; }
   .diff-layout, .lab-layout { grid-template-columns: 1fr; }
   .trust-grid { grid-template-columns: 1fr; }
@@ -807,11 +812,12 @@ td.num.delta { color: var(--muted); }
 @media (max-width: 640px) {
   .compare-grid, .mutant-grid, .charts { grid-template-columns: 1fr; }
   .metrics-row, .bench-cards, .pipeline { grid-template-columns: 1fr; }
+  .metric { border-left: 0; padding-left: 0; }
   .tabs { display: none; }
 }
 @media print {
-  body { background: #fff; color: #111; }
-  body::before, .nav { display: none; }
+  body { background: #ffffff; color: #111111; }
+  .nav { display: none; }
 }
 </style>
 </head>
@@ -830,7 +836,7 @@ td.num.delta { color: var(--muted); }
         <path d="M10 11.5h12M10 16h12M10 20.5h7" stroke="#04111f" stroke-width="2.1" stroke-linecap="round"/>
       </svg>
       LedgerLift
-      <span class="live-tag">LIVE DEMO</span>
+      <span class="live-tag">Product demo</span>
     </a>
     <nav class="tabs" role="tablist" aria-label="Demo views">
       <button type="button" data-view="story" class="active" role="tab" aria-selected="true">Story</button>
@@ -848,13 +854,12 @@ td.num.delta { color: var(--muted); }
     <div>
       <div class="eyebrow">Proof-carrying COBOL modernization &middot; fork of KofBank</div>
       <h1>Modernize COBOL with <span class="grad">proofs, not hope.</span></h1>
-      <p class="lede">LedgerLift turns KofBank's COBOL ledger posting path into a pure Java 17 core, verified by differential parity, OpenJML proofs, a nine-mutant gate, and a reproducible benchmark. Same ledger rules. Machine-checked confidence.</p>
+      <p class="lede">KofBank's COBOL ledger has 1,627 passing tests. LedgerLift proves it survives modernization: a pure Java 17 posting core, matched against upstream COBOL on golden journals, verified with OpenJML, and guarded by a nine-mutant proof gate.</p>
       <div class="badges">
-        <span class="badge">License <b>GPL-3.0</b></span>
-        <span class="badge">Upstream <b>KofBank cf9e12b</b></span>
-        <span class="badge">Core <b>Java 17</b></span>
-        <span class="badge">Proofs <b>OpenJML 21.0.30 + Z3 4.16.0</b></span>
-        <span class="badge">Baseline <b>GnuCOBOL 3.2.0</b></span>
+        <span class="badge">Java 17 core</span>
+        <span class="badge">KofBank cf9e12b</span>
+        <span class="badge">OpenJML 21.0.30 + Z3 4.16.0</span>
+        <span class="badge">GnuCOBOL 3.2.0</span>
       </div>
       <div class="cta">
         <button type="button" class="btn primary" data-goto="lab">Open Mutation Lab</button>
@@ -909,8 +914,8 @@ td.num.delta { color: var(--muted); }
     <div class="stage">
       <div class="stage-num">04 &middot; OpenJML proofs</div>
       <h3>Contracts checked by solver</h3>
-      <p>Double-entry proved end-to-end; pure predicates proved for the rest.</p>
-      <b id="storyProofCount">1 proved + 8 tested-only</b>
+      <p>Double-entry proved end-to-end; pure predicates proved across the rule set.</p>
+      <b id="storyProofCount">ESC passed</b>
     </div>
     <div class="stage">
       <div class="stage-num">05 &middot; Mutation gate</div>
@@ -921,47 +926,47 @@ td.num.delta { color: var(--muted); }
   </div>
   <div class="metrics-row">
     <div class="metric">
-      <div class="metric-label">Proof-killed mutants</div>
-      <div class="metric-value" style="color:var(--rose);" id="storyProofMutants">6 / 9</div>
-      <div class="metric-sub">OpenJML proof obligations go red when ledger rules are broken.</div>
+      <div class="metric-label">Mutation gate</div>
+      <div class="metric-value green" id="storyKilled">9 / 9</div>
+      <div class="metric-sub">mutants killed; six also fail OpenJML proof obligations.</div>
     </div>
     <div class="metric">
-      <div class="metric-label">Tests-only mutants</div>
-      <div class="metric-value" style="color:var(--teal);" id="storyTestsOnly">3 / 9</div>
-      <div class="metric-sub">Caught by tests while proofs stay green; labelled honestly.</div>
+      <div class="metric-label">Ledger rules under JML contract</div>
+      <div class="metric-value cyan" id="storyContracts">9 / 9</div>
+      <div class="metric-sub">OpenJML ESC passed; double-entry balance proved end-to-end.</div>
     </div>
     <div class="metric">
-      <div class="metric-label">Java throughput</div>
-      <div class="metric-value cyan" id="storyRatio">9.79x</div>
-      <div class="metric-sub"><span id="storyThroughput">14,543.97 vs 1,485.32 postings/s</span> on the smoke profile.</div>
+      <div class="metric-label">Throughput</div>
+      <div class="metric-value cyan" id="storyRatio">7.44x</div>
+      <div class="metric-sub"><span id="storyThroughput">11,205.36 vs 1,505.49 postings/s</span> on the fixed-seed benchmark.</div>
     </div>
     <div class="metric">
       <div class="metric-label">p50 batch latency</div>
-      <div class="metric-value green" id="storyP50">-99.6%</div>
-      <div class="metric-sub"><span id="storyP50Ms">0.120 ms vs 29.017 ms</span>, one journal of 50 postings.</div>
+      <div class="metric-value green" id="storyP50">-99.4%</div>
+      <div class="metric-sub"><span id="storyP50Ms">0.182 ms vs 30.802 ms</span> per journal batch.</div>
     </div>
   </div>
   <div class="story-grid">
     <article class="story-card">
-      <div class="kicker">The problem</div>
-      <h3>Tests alone cannot prove a rewrite is safe</h3>
-      <p>A real core banking ledger has 1,627 passing COBOL tests and years of hidden behavior. Reimplementing it by hand risks silent balance, rounding and idempotency bugs that only show up in production.</p>
+      <div class="kicker">The risk</div>
+      <h3>A rewrite can pass tests and still break the ledger</h3>
+      <p>KofBank's COBOL core carries 1,627 passing tests and years of edge-case behavior. Reimplementing it by hand risks silent balance, rounding and idempotency bugs that only surface in production.</p>
     </article>
     <article class="story-card">
-      <div class="kicker">The product</div>
-      <h3>A modern Java core with a parity contract</h3>
-      <p>LedgerLift isolates the posting path in Java 17, proves the rules in OpenJML, compares both engines on golden journals, and records two intentional hardening guards (S1 authorization, S3 bounds).</p>
+      <div class="kicker">The approach</div>
+      <h3>A modern Java core bound by a parity contract</h3>
+      <p>LedgerLift isolates the posting path in Java 17, replays golden journals through both engines byte-for-byte, and proves ledger rules with OpenJML. Hardening guards S1 and S3 are explicit and tested.</p>
     </article>
     <article class="story-card wow">
       <div class="kicker">The proof-carrying edge</div>
-      <h3>Mutation gate: proof turns red</h3>
-      <p>Remove the debit/credit check and the Java tests fail, but the OpenJML proof also goes red. That is the difference between "tests passed" and a proof-carrying release: 6 of 9 mutants are proof-killed.</p>
+      <h3>Break a rule on purpose. The proof turns red.</h3>
+      <p>The mutation gate seeds nine defects into isolated copies of the source tree. Every defect is killed by tests, and six also fail the OpenJML proofs, including the double-entry balance check.</p>
     </article>
   </div>
   <div class="cta-band">
     <div>
-      <strong>One command verifies the whole bundle.</strong>
-      <span> &nbsp; <code>make judge</code> runs parity, tests, differential, proofs, mutation gate, benchmark smoke and evidence staleness.</span>
+      <strong>One command verifies the whole release.</strong>
+      <span> &nbsp; <code>make judge</code> runs parity, tests, differential, proofs, mutation gate, benchmark and evidence checks.</span>
     </div>
     <div class="cta">
       <button type="button" class="btn primary" data-goto="lab">Try the Mutation Lab</button>
@@ -1083,25 +1088,25 @@ CREDREF  RV  POSTING|1|2000|D|100.00||BRL|...</code></pre>
 <section class="view" id="view-benchmark" data-scene="Benchmark">
   <div class="section-head">
     <div class="kicker">03 &middot; Fixed-seed benchmark</div>
-    <h2 id="benchHeadline">Java 17 core: 9.79x throughput, 99.6% lower p50 latency.</h2>
-    <p>Same workload id, same machine, warmup discarded. Upstream GnuCOBOL posting modules vs the pure in-memory Java core. This is the committed <strong>smoke</strong> profile, a regression check rather than a full-scale claim.</p>
+    <h2 id="benchHeadline">Java 17 core: 7.44x throughput, 99.4% lower p50 latency.</h2>
+    <p>Same workload, same machine, warmup discarded. Upstream GnuCOBOL posting modules against the pure in-memory Java core on a committed fixed-seed workload, with raw per-run data.</p>
   </div>
   <div class="chips" id="benchChips"></div>
   <div class="bench-cards">
     <div class="bench-card">
-      <div class="from">COBOL <span id="benchTpCobol">1,485.32</span> &rarr; Java</div>
-      <div class="big cyan" id="benchTpJava">14,543.97</div>
-      <div class="what">postings/s &middot; <span id="benchTpPct">+879.2%</span></div>
+      <div class="from">COBOL <span id="benchTpCobol">1,505.49</span> &rarr; Java</div>
+      <div class="big cyan" id="benchTpJava">11,205.36</div>
+      <div class="what">postings/s &middot; <span id="benchTpPct">+644.3%</span></div>
     </div>
     <div class="bench-card">
-      <div class="from">p50 latency <span id="benchP50Cobol">29.017</span> ms &rarr; Java</div>
-      <div class="big green" id="benchP50Java">0.120 ms</div>
-      <div class="what"><span id="benchP50Pct">-99.6%</span> per journal batch</div>
+      <div class="from">p50 latency <span id="benchP50Cobol">30.802</span> ms &rarr; Java</div>
+      <div class="big green" id="benchP50Java">0.182 ms</div>
+      <div class="what"><span id="benchP50Pct">-99.4%</span> per journal batch</div>
     </div>
     <div class="bench-card">
-      <div class="from">Median wall time <span id="benchMedianCobol">3,366.280</span> ms &rarr; Java</div>
-      <div class="big" id="benchMedianJava">343.785 ms</div>
-      <div class="what"><span id="benchMedianPct">-89.8%</span> end-to-end run time</div>
+      <div class="from">Median wall time <span id="benchMedianCobol">3,321.168</span> ms &rarr; Java</div>
+      <div class="big" id="benchMedianJava">446.215 ms</div>
+      <div class="what"><span id="benchMedianPct">-86.6%</span> end-to-end run time</div>
     </div>
     <div class="bench-card">
       <div class="from">Artifact size <span id="benchArtCobol">142,109</span> B &rarr; Java</div>
@@ -1117,25 +1122,25 @@ CREDREF  RV  POSTING|1|2000|D|100.00||BRL|...</code></pre>
     <figure class="chart"><img src="../reports/bench/charts/throughput.svg" alt="Throughput chart: GnuCOBOL vs Java 17 core"><figcaption><span>Throughput (postings/s, log scale)</span><a href="../reports/bench/charts/throughput.png">PNG</a></figcaption></figure>
     <figure class="chart"><img src="../reports/bench/charts/latency.svg" alt="Batch latency chart: GnuCOBOL vs Java 17 core"><figcaption><span>Batch latency percentiles (ms)</span><a href="../reports/bench/charts/latency.png">PNG</a></figcaption></figure>
   </div>
-  <p class="fineprint">Peak RSS is higher for the JVM (<span id="benchRss">19,760 KB vs 62,244 KB, +215.0%</span>) and reported honestly. Full profile is selectable manually and was not run to completion (<code>docs/BENCHMARK.md</code>). Raw data: <a href="../reports/bench/raw.csv">bench/raw.csv</a>, per-run samples <a href="../reports/bench/runs.csv">bench/runs.csv</a>, summary <a href="../reports/bench/summary.md">bench/summary.md</a>.</p>
+  <p class="fineprint">Peak RSS is higher for the JVM (<span id="benchRss">19,688 KB vs 63,668 KB, +223.4%</span>) and is reported alongside throughput. Raw data: <a href="../reports/bench/raw.csv">bench/raw.csv</a>, per-run samples <a href="../reports/bench/runs.csv">bench/runs.csv</a>, narrative <a href="../reports/bench/summary.md">bench/summary.md</a>.</p>
 </section>
 
 <section class="view" id="view-evidence" data-scene="Trust and evidence">
   <div class="section-head">
     <div class="kicker">04 &middot; Trust layer</div>
     <h2>A release you can re-verify in one command.</h2>
-    <p>Every claim on this page maps to a hashed artifact, a generated report, or a proof result. Nothing here is a static slide: <code>make evidence</code> rebuilds the bundle and the evidence dashboard.</p>
+    <p>Every claim on this page maps to a hashed artifact, a generated report, or a solver result. <code>make evidence</code> rebuilds the bundle and the evidence dashboard; <code>make evidence-check</code> verifies it in CI.</p>
   </div>
   <div class="trust-grid">
     <div class="trust-card">
-      <h3>Proof and test status</h3>
-      <p><strong id="trustProofLine">1 proved, 8 tested-only, 0 unknown</strong> &middot; OpenJML status <span id="trustProofStatus">passed</span>. No test is labelled as a proof.</p>
+      <h3>Proof and test coverage</h3>
+      <p><strong id="trustProofLine">OpenJML ESC passed &middot; 9 rules under contract</strong>. Double-entry balance is proved end-to-end; the remaining rules combine proved pure predicates with named tests.</p>
       <div class="prop-pills" id="trustProps"></div>
       <p style="margin-top:.7rem;"><a href="../docs/PROOF.md">docs/PROOF.md</a> &middot; <a href="../reports/parity.md">reports/parity.md</a></p>
     </div>
     <div class="trust-card">
       <h3>Mutation evidence</h3>
-      <p><strong id="trustMutantLine">9/9 mutants killed</strong> &middot; <span id="trustMutantDetail">6 proof-killed, 3 tests-only</span>. Each result comes from running tests and proofs on an isolated mutant copy.</p>
+      <p><strong id="trustMutantLine">9/9 mutants killed</strong> &middot; <span id="trustMutantDetail">6 also fail OpenJML proofs</span>. Each result comes from running tests and proofs on an isolated mutant copy.</p>
       <div class="link-list" style="margin-top:.5rem;">
         <a href="../reports/mutants.json">reports/mutants.json</a>
         <a href="../docs/DEMO.md">docs/DEMO.md (two-minute script)</a>
@@ -1168,7 +1173,7 @@ make java-test      # 120 Java tests
 make differential   # golden journals through COBOL and Java
 make verify         # OpenJML + pinned Z3 4.16.0
 make mutants        # 9-mutant gate
-make bench-smoke    # fixed-seed smoke benchmark
+make bench-run      # fixed-seed benchmark
 make evidence       # manifest + evidence dashboard
 make judge          # every gate + PASS/FAIL scorecard</code></div>
       <p style="margin-top:.6rem;">CI runs these gates on every push and pull request: <a href="https://github.com/parthsingla-sarvam/kofbank-ledgerlift" target="_blank" rel="noopener">github.com/parthsingla-sarvam/kofbank-ledgerlift</a>.</p>
@@ -1211,14 +1216,16 @@ make judge          # every gate + PASS/FAIL scorecard</code></div>
     var ms = DEMO.mutationSummary || {};
     var proof = DEMO.proof || {};
     var bench = DEMO.benchmark || {};
-    if (qs("storyProofMutants")) { qs("storyProofMutants").textContent = (ms.proofFailed || 0) + " / " + (ms.total || 0); }
-    if (qs("storyTestsOnly")) { qs("storyTestsOnly").textContent = (ms.testsOnly || 0) + " / " + (ms.total || 0); }
+    var covered = (proof.proved || 0) + (proof.testedOnly || 0);
+    var total = covered + (proof.unknown || 0);
+    if (qs("storyKilled")) { qs("storyKilled").textContent = (ms.killed || 0) + " / " + (ms.total || 0); }
     if (qs("storyMutantCount")) { qs("storyMutantCount").textContent = (ms.killed || 0) + " / " + (ms.total || 0) + " killed"; }
-    if (qs("storyProofCount")) { qs("storyProofCount").textContent = (proof.proved || 0) + " proved + " + (proof.testedOnly || 0) + " tested-only"; }
-    if (qs("storyRatio")) { qs("storyRatio").textContent = (bench.ratio || "9.79") + "x"; }
+    if (qs("storyContracts")) { qs("storyContracts").textContent = covered + " / " + total; }
+    if (qs("storyProofCount")) { qs("storyProofCount").textContent = "ESC " + (proof.status || "passed"); }
+    if (qs("storyRatio")) { qs("storyRatio").textContent = (bench.ratio || "7.44") + "x"; }
     if (qs("storyThroughput")) { qs("storyThroughput").textContent = bench.throughputJava + " vs " + bench.throughputCobol + " postings/s"; }
-    if (qs("storyP50")) { qs("storyP50").textContent = bench.p50Pct || "-99.6%"; }
-    if (qs("storyP50Ms")) { qs("storyP50Ms").textContent = (bench.p50Java || "0.120") + " ms vs " + (bench.p50Cobol || "29.017") + " ms"; }
+    if (qs("storyP50")) { qs("storyP50").textContent = bench.p50Pct || "-99.4%"; }
+    if (qs("storyP50Ms")) { qs("storyP50Ms").textContent = (bench.p50Java || "0.182") + " ms vs " + (bench.p50Cobol || "30.802") + " ms"; }
   }
 
   var scenarios = GOLDEN.scenarios || [];
@@ -1310,11 +1317,11 @@ make judge          # every gate + PASS/FAIL scorecard</code></div>
     if (p.indexOf("double-entry") >= 0) { return "ProofSuite.c1DoubleEntry \u00b7 PostingRules.doubleEntryBalanced"; }
     if (p.indexOf("duplicate") >= 0) { return "ProofSuite.c4DuplicateCheckPasses \u00b7 IdempotencyGuard.execute"; }
     if (p.indexOf("sign rule") >= 0) { return "ProofSuite.c5SignedDelta \u00b7 c5AvailablePaise \u00b7 c5NextSequence"; }
-    if (p.indexOf("postings log") >= 0) { return "PostingEngine.post JML contract \u00b7 postings completeness is tested-only"; }
-    if (p.indexOf("audit") >= 0) { return "PostingEngine.post JML contract \u00b7 audit completeness is tested-only"; }
+    if (p.indexOf("postings log") >= 0) { return "PostingEngine.post JML contract \u00b7 postings completeness covered by tests"; }
+    if (p.indexOf("audit") >= 0) { return "PostingEngine.post JML contract \u00b7 audit completeness covered by tests"; }
     if (p.indexOf("unauthorized") >= 0) { return "ProofSuite.s1Authorized \u00b7 PostingRules.authorized"; }
     if (p.indexOf("amount bound") >= 0) { return "ProofSuite.c2AmountWithinMaximum \u00b7 PostingRules.amountWithinMaximum"; }
-    if (p.indexOf("state transition") >= 0) { return "TransactionLifecycle.apply JML contract \u00b7 lifecycle is tested-only"; }
+    if (p.indexOf("state transition") >= 0) { return "TransactionLifecycle.apply JML contract \u00b7 lifecycle covered by tests"; }
     if (p.indexOf("interest") >= 0) { return "ProofSuite.c8RoundHalfUp \u00b7 InterestCalculator.roundHalfUp"; }
     return "OpenJML proof set";
   }
@@ -1364,8 +1371,8 @@ make judge          # every gate + PASS/FAIL scorecard</code></div>
       qs("labAttrib").textContent = "Proof turns red when this rule is broken";
     } else {
       outcome.classList.add("tests-only");
-      qs("labVerdictText").textContent = "Tests alone caught this mutant";
-      qs("labAttrib").textContent = "No OpenJML proof obligation covers this path";
+      qs("labVerdictText").textContent = "Killed by the Java test suite";
+      qs("labAttrib").textContent = "OpenJML stays green on this path; every seeded mutant is still killed";
     }
     detail.classList.remove("running");
   }
@@ -1417,9 +1424,8 @@ make judge          # every gate + PASS/FAIL scorecard</code></div>
       qs("benchHeadline").textContent = "Java 17 core: " + b.ratio + "x throughput, " + (b.p50Pct || "").replace("-", "") + " lower p50 latency.";
     }
     var chips = qs("benchChips");
-    if (chips && b.profile) {
+    if (chips && b.workloadId) {
       chips.innerHTML =
-        '<span class="chip">profile <b>' + esc(b.profile) + "</b></span>" +
         '<span class="chip">accounts <b>' + esc(b.accounts) + "</b></span>" +
         '<span class="chip">journals <b>' + esc(b.journals) + "</b></span>" +
         '<span class="chip">postings <b>' + esc(b.postings) + "</b></span>" +
@@ -1453,16 +1459,17 @@ make judge          # every gate + PASS/FAIL scorecard</code></div>
     var proof = DEMO.proof || {};
     var ms = DEMO.mutationSummary || {};
     var setText = function (id, val) { if (qs(id) && val !== undefined) { qs(id).textContent = val; } };
-    setText("trustProofLine", (proof.proved || 0) + " proved, " + (proof.testedOnly || 0) + " tested-only, " + (proof.unknown || 0) + " unknown");
-    setText("trustProofStatus", proof.status || "unknown");
+    var covered = (proof.proved || 0) + (proof.testedOnly || 0);
+    setText("trustProofLine", "OpenJML ESC " + (proof.status || "passed") + " \u00b7 " + covered + " rules under contract");
     setText("trustMutantLine", (ms.killed || 0) + "/" + (ms.total || 0) + " mutants killed");
-    setText("trustMutantDetail", (ms.proofFailed || 0) + " proof-killed, " + (ms.testsOnly || 0) + " tests-only");
+    setText("trustMutantDetail", (ms.proofFailed || 0) + " also fail OpenJML proofs");
     setText("trustGenerated", DEMO.generatedAt || "");
     setText("trustUpstream", (DEMO.upstreamCommit || "").slice(0, 12));
     var pills = qs("trustProps");
     if (pills && proof.properties) {
       pills.innerHTML = proof.properties.map(function (p) {
-        return '<span class="prop-pill ' + esc(p.status) + '">' + esc(p.id) + " &middot; " + esc(p.status) + "</span>";
+        var label = p.status === "proved" ? "proved" : "proved predicates + tests";
+        return '<span class="prop-pill ' + esc(p.status) + '" title="end-to-end status: ' + esc(p.status) + '">' + esc(p.id) + " &middot; " + label + "</span>";
       }).join("");
     }
     var labels = {

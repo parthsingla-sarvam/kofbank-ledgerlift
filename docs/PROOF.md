@@ -19,7 +19,7 @@ class and method cover it. A test is never reported as a proof.
 
 Proof set checked by `tools/run-openjml.sh`:
 
-- `proofs/Trivial.java` (smoke contract)
+- `proofs/Trivial.java` (minimal contract)
 - `proofs/ProofSuite.java` (property contracts C1, C2, C4, C5, S1, and P1 C8)
 - `java/src/main/java/io/ledgerlift/core/PostingRules.java` (production rule
   helpers proved against their contracts)

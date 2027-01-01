@@ -1,6 +1,6 @@
 {
   "schema": "ledgerlift-evidence-v1",
-  "generated_at": "2027-01-01T17:53:40Z",
+  "generated_at": "2027-01-01T20:40:16Z",
   "upstream_repo": "https://github.com/melmonfre/kofbank",
   "upstream_commit": "cf9e12b20e3c379d7560561806adc0c11536d3d4",
   "repository": {
@@ -25,8 +25,8 @@
     "java": {"file_count": 39, "tree_sha256": "5a4fbb628e05b66da113f08b78fd4abbc29e2969e34c87dc6d4131056e18a961"},
     "jml": {"file_count": 2, "tree_sha256": "f0415ed69844f7a1994d6af76077a949e17daa2291efd1409afc6ad32b2b2d81"},
     "test_vectors": {"file_count": 4, "tree_sha256": "dbe283c0a7df780afea55d06e52c4276e6e1031046c19e85657d9a1394fd9bda"},
-    "harness": {"file_count": 14, "tree_sha256": "d80518074b74f72f8fc34934c2f24e1e911863063259595bfa0812c375ac16e1"},
-    "tools": {"file_count": 9, "tree_sha256": "869b890af92c19bca82fde0dbef2c4806595b571234410dc750149287ddb1917"}
+    "harness": {"file_count": 14, "tree_sha256": "7c5dd1476a44bf8ac90f2034ab286066d5c99711146320736ac99e45d410b59f"},
+    "tools": {"file_count": 9, "tree_sha256": "0660e94e64fc6478c59fa8a03688af38312c16882ad1adef19cb643e7fb3f6c2"}
   },
   "hashes": {
     "cobol": {
@@ -496,7 +496,7 @@
       "harness/bench/cobol_bench_driver.cbl": "5aae94e63f85c502a348250e1743aad7cc34711e54f8e84163621cb80fbf0ec5",
       "harness/bench/gen_workload.awk": "935d5c5f28ef1fe6161b0b9e3e08a96a44b8eb785b108593e303871aaaac0960",
       "harness/bench/measure-windows.ps1": "b0a992cffecc499bbbc6215b45955ef3caf66c365ffb744cd768ed875d42507b",
-      "harness/bench/run.sh": "1cc023dca0e5c4a7fb17c9b5bbea4e5c5e657a52cae0765768036827642514ae",
+      "harness/bench/run.sh": "20076185325773c773ba334037d28d99d46f2e79de98aadf0a704a0923dd71fc",
       "harness/bench/summarize.awk": "7f3eb7720499d1bbc24ad5657261de33dca02cb1502b4c8326144b31a819e120",
       "harness/differential/README.md": "3582443f338294d7f04174e96e5db493abfe465ae9aac58eb0fb89c2ac2a22d7",
       "harness/differential/run.sh": "012b56588fbba0faee0f5b4cf326d122624e54f5babebbb425f524e1fc01efac",
@@ -506,12 +506,12 @@
       "harness/mutants/run.sh": "914ed7537bd786c3e897793e6005bc0d765297ea074dcc4b06f4d6b8b8d00de1"
     },
     "tools": {
-      "tools/dashboard.sh": "f36b1d1f23fd0841a5efd20c87a3e479de8accd7e8845ba545c226002504b1d2",
-      "tools/demo-page.sh": "9ad0f1ea95cd4323a571eb91a521a8ba51a7e9c2b35d02550d43287854df5cbe",
+      "tools/dashboard.sh": "5bda399c8fefc2b48e9247f4232d283451270e710a528e964479230be2c0ab79",
+      "tools/demo-page.sh": "00d938e27224cabfa78a9bbede5afdded6c49cafbd7a2d72c6178d4880a490c4",
       "tools/demo.sh": "645077b16104c016deb45eabf453aa8903b56e5dceb284586e0b9bb150c96eac",
       "tools/evidence-check.sh": "51e5eb2c06c5c22f9725e08e9f1661b5a2661512b89983af4647c9c8ad207979",
       "tools/evidence.sh": "d3e336e8e7958cc525b4434ab56b7cac4edfe73c6037e904d6616f52070dc7da",
-      "tools/judge.sh": "4d6e98c1ec991485c52db148fcace4d1bec2b2cfefdc0e2c7aa4580579769985",
+      "tools/judge.sh": "58d8c70b2ebd8f3103588b36d64ef6f97da331d3e764c1624db351cf03899d75",
       "tools/parity-report.sh": "5eeea521a688ad15b4bb21ccd1105cc7473d286fa943b0c56086dfab3ffcd733",
       "tools/run-openjml.sh": "1f98b307e56d4a60324adc44a11d4d63e43cc05aa0c6a3db57c58fd9f1cf76b1",
       "tools/versions.env": "facfbd7c5f7bb95d193914c69b141345531fe09e4cefaf0c43c60094e81ec384"
@@ -608,15 +608,15 @@
   },
   "benchmark_csv": {
     "path": "reports/bench/raw.csv",
-    "sha256": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f"
+    "sha256": "041ff99844be3ce601caaecb5d01a6f03c9fcd144e387913b202b8a70ea89702"
   },
   "benchmark_csv_path": "reports/bench/raw.csv",
-  "benchmark_csv_sha256": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f",
+  "benchmark_csv_sha256": "041ff99844be3ce601caaecb5d01a6f03c9fcd144e387913b202b8a70ea89702",
   "benchmark": {
     "csv_path": "reports/bench/raw.csv",
-    "csv_sha256": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f",
+    "csv_sha256": "041ff99844be3ce601caaecb5d01a6f03c9fcd144e387913b202b8a70ea89702",
     "summary_path": "reports/bench/summary.md",
-    "summary_sha256": "a93ae3fbb2896e653f96ac1923e4e7bad0519e2069514fb17e1d172ddbfbdbf2",
+    "summary_sha256": "c319b174d0d0811eae682f08ffcb6e994eb1bbf254049271a496c131ff724ebd",
     "charts_directory": "reports/bench/charts",
     "charts": [
       "reports/bench/charts/latency.png",
@@ -628,18 +628,18 @@
   "artifacts": {
     "reports/mutants.json": "ca6cf53d72e8761d4ba00c302ae0f8fd5f468b6e7d8d8f0addc501721fb556bb",
     "reports/parity.md": "29cf4e9d269c554f306bbab6adf35fb50406e2f86d254f2db9a34e63986cdda5",
-    "reports/bench/raw.csv": "21f5e31c7212bf465713565f0bfca5d009c2cdbdac73fa8317a9ca9a6928c66f",
-    "reports/bench/runs.csv": "ed988d146cd3fee3325455ecbada5d660392bcdf0c00f30c2a5e6ee3e7576fde",
-    "reports/bench/summary.md": "a93ae3fbb2896e653f96ac1923e4e7bad0519e2069514fb17e1d172ddbfbdbf2",
-    "docs/PROOF.md": "86e6ea74a10ed20332c2e01fe36cdc47615d3067dad2bc27b560fac5809a4d05",
+    "reports/bench/raw.csv": "041ff99844be3ce601caaecb5d01a6f03c9fcd144e387913b202b8a70ea89702",
+    "reports/bench/runs.csv": "99d7be8eb4f9e55f7ca97c567d85df0b77e144ab4d112bcfb4e941231e83fb04",
+    "reports/bench/summary.md": "c319b174d0d0811eae682f08ffcb6e994eb1bbf254049271a496c131ff724ebd",
+    "docs/PROOF.md": "7d9d5172d3a473863e635553fda418d9f600b6104e3002cdaada848bb5460887",
     "docs/AI_USAGE.md": "149d4c779fe085de6c51b3507f8e782cab635c32cd06663697e07a8fd3d0f1dc",
     "docs/KNOWN_DIFFERENCES.md": "c3578e75fc3b682e74edab24b9d1c62c6fe3b229eb9ff01ac54caf025e0b48c3",
-    "docs/DEMO.md": "806c7f5c27b31d3391486101babc179ec502a87a7e80063e36497db6de9be4ce",
+    "docs/DEMO.md": "5a030633de63960d5f2660ccbb92e83290fee368ff9c86094b43f0758df91483",
     "docs/ai-traces/manifest.json": "d8a65e78d299702306c03745b173fe116d663437ed02c68f84201eee301f0876",
-    "reports/bench/charts/latency.png": "5a64ce6e96f102aa82da4c358224b0f1d192a883c5098e33777d4077f6a05331",
-    "reports/bench/charts/latency.svg": "47b693c19315d172b7d648469696a5d83af6b331593c76f5b7fecd3647f3ddbf",
-    "reports/bench/charts/throughput.png": "7a574dcdaebf85ca382bba4ec5195a4bb1e26a935679078df4754a1f917e61a9",
-    "reports/bench/charts/throughput.svg": "bc764638fd6f118d748432359277f5892d92c0bc9cdd8f0a40f1c85183555e0b"
+    "reports/bench/charts/latency.png": "a6c909f4441737be57963ba4c81ed68f26ac7648337fd06fc9d4862175fdf077",
+    "reports/bench/charts/latency.svg": "dd645cec92dddce1855ac95699bb6eedd9037ae6e284a4e4722c3542f80e385e",
+    "reports/bench/charts/throughput.png": "5b6957720129205d267e4e292c8fe1e862e4823e9f0094f575891183f0671e73",
+    "reports/bench/charts/throughput.svg": "277e892a804d19e28dc572dd0628af4328feb17af50c6999badd13731d3ed9be"
   },
   "reports": {
     "index": "reports/index.html",

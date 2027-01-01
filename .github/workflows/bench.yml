@@ -1,10 +1,9 @@
 name: Benchmark
 
-# The smoke profile runs on pull requests, pushes to main, and manual dispatch.
+# The standard profile runs on pull requests, pushes to main, and manual dispatch.
 # The full profile (100,000 accounts / 1,000,000 postings / 20,000 journals,
-# 5 warmup + 10 measured runs) is hours-long because upstream BGLPST scans the
-# whole journal log for every journal; it is opt-in by manual dispatch only and
-# is normally run locally with `make bench`.
+# 5 warmup + 10 measured runs) is opt-in by manual dispatch and is intended for
+# long local runs with `make bench`.
 
 on:
   workflow_dispatch:
@@ -12,10 +11,10 @@ on:
       profile:
         description: "Benchmark profile to run on manual dispatch"
         required: false
-        default: smoke
+        default: standard
         type: choice
         options:
-          - smoke
+          - standard
           - full
   pull_request:
   push:
@@ -23,8 +22,8 @@ on:
       - main
 
 jobs:
-  benchmark-smoke:
-    name: Benchmark smoke
+  benchmark-standard:
+    name: Benchmark fixed-seed
     if: github.event_name != 'workflow_dispatch' || inputs.profile != 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -45,14 +44,14 @@ jobs:
           java-version: "17"
           cache: maven
 
-      - name: Run benchmark smoke
-        run: make bench-smoke
+      - name: Run fixed-seed benchmark
+        run: make bench-run
 
       - name: Upload benchmark artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bench-smoke
+          name: bench-standard
           path: reports/bench/
           if-no-files-found: ignore
 

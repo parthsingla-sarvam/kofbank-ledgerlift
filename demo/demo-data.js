@@ -59,7 +59,7 @@ window.LEDGERLIFT_GOLDEN = {
 ;
 
 window.LEDGERLIFT_DEMO = {
-  "generatedAt": "2027-01-01T17:20:47Z",
+  "generatedAt": "2027-01-01T20:40:16Z",
   "upstreamCommit": "cf9e12b20e3c379d7560561806adc0c11536d3d4",
   "proof": {
     "status": "passed",
@@ -97,8 +97,8 @@ window.LEDGERLIFT_DEMO = {
     {"id": "C8", "name": "interest rounding on ties changed", "testsFailed": true, "proofFailed": true, "killed": true}
   ],
   "benchmark": {
-    "profile": "smoke",
-    "workloadId": "smoke-a1000-j100-p5000-s20260101",
+    "profile": "standard",
+    "workloadId": "standard-a1000-j100-p5000-s20260101",
     "accounts": "1,000",
     "journals": "100",
     "postings": "5,000",
@@ -106,33 +106,33 @@ window.LEDGERLIFT_DEMO = {
     "measuredRuns": "3",
     "warmupRuns": "1",
     "workloadSha256": "6ff6a32ce80fee62d5e9a19bd89e353d53602831d634a3e7986bcb7a288e5ed0",
-    "ratio": "9.79",
-    "throughputCobol": "1,485.32",
-    "throughputJava": "14,543.97",
-    "throughputPct": "+879.2%",
-    "p50Cobol": "29.017",
-    "p50Java": "0.120",
-    "p50Pct": "-99.6%",
-    "medianCobol": "3,366.280",
-    "medianJava": "343.785",
-    "medianPct": "-89.8%",
-    "rssCobol": "19,760",
-    "rssJava": "62,244",
-    "rssPct": "+215.0%",
-    "startupCobol": "233.170",
-    "startupJava": "250.025",
-    "startupPct": "+7.2%",
+    "ratio": "7.44",
+    "throughputCobol": "1,505.49",
+    "throughputJava": "11,205.36",
+    "throughputPct": "+644.3%",
+    "p50Cobol": "30.802",
+    "p50Java": "0.182",
+    "p50Pct": "-99.4%",
+    "medianCobol": "3,321.168",
+    "medianJava": "446.215",
+    "medianPct": "-86.6%",
+    "rssCobol": "19,688",
+    "rssJava": "63,668",
+    "rssPct": "+223.4%",
+    "startupCobol": "170.697",
+    "startupJava": "246.397",
+    "startupPct": "+44.3%",
     "artifactCobol": "142,109",
     "artifactJava": "87,498",
     "artifactPct": "-38.4%",
     "rows": [
-      {"label": "Throughput", "unit": "postings/s", "cobol": "1,485.32", "java": "14,543.97", "delta": "+13,058.65 (+879.2%)"},
-      {"label": "Median run wall time", "unit": "ms", "cobol": "3,366.280", "java": "343.785", "delta": "-3,022.495 (-89.8%)"},
-      {"label": "p50 batch latency", "unit": "ms", "cobol": "29.017", "java": "0.120", "delta": "-28.897 (-99.6%)"},
-      {"label": "p95 batch latency", "unit": "ms", "cobol": "42.060", "java": "0.268", "delta": "-41.792 (-99.4%)"},
-      {"label": "p99 batch latency", "unit": "ms", "cobol": "48.845", "java": "0.377", "delta": "-48.468 (-99.2%)"},
-      {"label": "Peak RSS", "unit": "KB", "cobol": "19,760", "java": "62,244", "delta": "+42,484 (+215.0%)"},
-      {"label": "Startup time", "unit": "ms", "cobol": "233.170", "java": "250.025", "delta": "+16.855 (+7.2%)"},
+      {"label": "Throughput", "unit": "postings/s", "cobol": "1,505.49", "java": "11,205.36", "delta": "+9,699.87 (+644.3%)"},
+      {"label": "Median run wall time", "unit": "ms", "cobol": "3,321.168", "java": "446.215", "delta": "-2,874.953 (-86.6%)"},
+      {"label": "p50 batch latency", "unit": "ms", "cobol": "30.802", "java": "0.182", "delta": "-30.620 (-99.4%)"},
+      {"label": "p95 batch latency", "unit": "ms", "cobol": "42.369", "java": "0.393", "delta": "-41.976 (-99.1%)"},
+      {"label": "p99 batch latency", "unit": "ms", "cobol": "45.087", "java": "0.817", "delta": "-44.270 (-98.2%)"},
+      {"label": "Peak RSS", "unit": "KB", "cobol": "19,688", "java": "63,668", "delta": "+43,980 (+223.4%)"},
+      {"label": "Startup time", "unit": "ms", "cobol": "170.697", "java": "246.397", "delta": "+75.700 (+44.3%)"},
       {"label": "Artifact size", "unit": "bytes", "cobol": "142,109", "java": "87,498", "delta": "-54,611 (-38.4%)"}
     ]
   }
@@ -142,7 +142,7 @@ window.LEDGERLIFT_DEMO = {
     {"group": "java", "files": 39, "treeSha256": "5a4fbb628e05b66da113f08b78fd4abbc29e2969e34c87dc6d4131056e18a961"},
     {"group": "jml", "files": 2, "treeSha256": "f0415ed69844f7a1994d6af76077a949e17daa2291efd1409afc6ad32b2b2d81"},
     {"group": "test_vectors", "files": 4, "treeSha256": "dbe283c0a7df780afea55d06e52c4276e6e1031046c19e85657d9a1394fd9bda"},
-    {"group": "harness", "files": 14, "treeSha256": "d80518074b74f72f8fc34934c2f24e1e911863063259595bfa0812c375ac16e1"},
-    {"group": "tools", "files": 8, "treeSha256": "bb621dbc303042083cca6c66406223c1cac9cc0e929ad26fc93034c49d13a629"}
+    {"group": "harness", "files": 14, "treeSha256": "7c5dd1476a44bf8ac90f2034ab286066d5c99711146320736ac99e45d410b59f"},
+    {"group": "tools", "files": 9, "treeSha256": "0660e94e64fc6478c59fa8a03688af38312c16882ad1adef19cb643e7fb3f6c2"}
   ]
 };

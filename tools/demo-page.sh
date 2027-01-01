@@ -12,7 +12,7 @@ OUT=demo/demo-data.js
 
 for f in "$MANIFEST" "$RAW" "$MUTANTS" "$GOLDEN"; do
     if [ ! -f "$f" ]; then
-        echo "[demo-page] missing $f; run make evidence / make bench-smoke first" >&2
+        echo "[demo-page] missing $f; run make evidence / make bench-run first" >&2
         exit 1
     fi
 done

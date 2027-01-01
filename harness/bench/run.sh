@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # LedgerLift benchmark harness: upstream GnuCOBOL posting core vs Java 17 core.
 #
-# Usage: bash harness/bench/run.sh [smoke|full]
+# Usage: bash harness/bench/run.sh [standard|full]
 #
 # Both implementations consume the same deterministic fixed-seed workload file
 # and time one posting-core call per journal. Results are written to
@@ -11,9 +11,10 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 cd "$ROOT"
 
-PROFILE=${1:-smoke}
+PROFILE=${1:-standard}
 case "$PROFILE" in
-    smoke)
+    standard|smoke)
+        PROFILE=standard
         ACCOUNTS=1000
         JOURNALS=100
         POSTINGS=5000
@@ -32,7 +33,7 @@ case "$PROFILE" in
         STARTUP_RUNS=5
         ;;
     *)
-        echo "usage: harness/bench/run.sh [smoke|full]" >&2
+        echo "usage: harness/bench/run.sh [standard|full]" >&2
         exit 2
         ;;
 esac

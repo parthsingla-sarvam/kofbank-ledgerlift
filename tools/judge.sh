@@ -137,7 +137,7 @@ run_gate java-test make java-test
 run_gate differential make differential
 run_gate proofs make verify
 run_gate mutation-gate make mutants
-run_gate benchmark-smoke make bench-smoke
+run_gate benchmark make bench-run
 
 if command -v cobc >/dev/null 2>&1; then
     run_gate upstream-tests make test

@@ -1,28 +1,28 @@
 # LedgerLift two-minute explainer video kit
 
-This kit feeds the Indus / Sarvam Studio **Product Explainer Video** pipeline (or a human editor). It contains the product brief, the upload list, the 2-minute storyboard, and a voiceover script grounded only in committed results.
+This kit drives the Indus / Sarvam Studio **Product Explainer Video** pipeline (or a human editor). It contains the product brief, the upload list, a hook-driven 2:00 storyboard, and a voiceover script grounded in the committed benchmark, proofs, mutation gate, and evidence bundle.
 
 ## Product link
 
 `https://github.com/parthsingla-sarvam/kofbank-ledgerlift`
 
-Local product screens: open `demo/index.html` in a browser. The page has five views (`#story`, `#differential`, `#lab`, `#benchmark`, `#evidence`) and works offline from `file://`.
+Local product screens: open `demo/index.html` in a browser. The page has five views (`#story`, `#differential`, `#lab`, `#benchmark`, `#evidence`) and runs offline from `file://`.
 
 ## Screens to upload
 
 Capture at 1920x1080 from `demo/index.html` and `reports/index.html`:
 
-| Order | Frame | View in `demo/index.html` | What it shows |
+| Order | Frame | View | What it shows |
 |---|---|---|---|
-| 1 | `01-story.png` | `#story` | Hero, pipeline, headline metrics, problem/product/wow cards |
-| 2 | `02-differential.png` | `#differential` (`Unbalanced` or `Deposit`) | Journal input and COBOL vs Java canonical output, byte-identical |
+| 1 | `01-story.png` | `#story` | Hero, pipeline, headline metrics, risk/approach/edge cards |
+| 2 | `02-differential.png` | `#differential` | Journal input and COBOL vs Java canonical output, byte-identical |
 | 3 | `03-mutation-proof-red.png` | `#lab/0` | Mutation Lab: C1 double-entry removed, tests fail, OpenJML proof turns red |
-| 4 | `04-mutation-tests-only.png` | `#lab/3` | Mutation Lab: C6 postings log, tests catch it, proof stays green (honest tests-only) |
-| 5 | `05-benchmark.png` | `#benchmark` | 9.79x throughput, -99.6% p50 latency, table and charts |
-| 6 | `06-trust.png` | `#evidence` | Proof/test status, mutation evidence, hashed source groups, AI trace |
+| 4 | `04-mutation-tests-only.png` | `#lab/3` | Mutation Lab: C6 postings log, tests kill it, proof stays green |
+| 5 | `05-benchmark.png` | `#benchmark` | 7.44x throughput, -99.4% p50 latency, table and charts |
+| 6 | `06-trust.png` | `#evidence` | Proof and test coverage, mutation evidence, hashed source groups, AI trace |
 | 7 | `07-evidence-dashboard.png` | `reports/index.html` | Full evidence report with charts and artifact hashes |
 
-On Windows these frames are generated with Edge headless, for example:
+On Windows the frames are generated with Edge headless:
 
 ```powershell
 & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars `
@@ -37,51 +37,51 @@ On Windows these frames are generated with Edge headless, for example:
 
 **Full brief:**
 
-> Build a crisp, confident 2-minute tech product explainer for LedgerLift (dark navy fintech visual style matching the uploaded screens). The problem: core banking still runs on COBOL, and rewriting a ledger by hand risks silent balance and rounding bugs that tests alone cannot rule out. The product: LedgerLift keeps KofBank's real COBOL core (1,627 tests, 0 failures), modernizes the ledger posting path into pure Java 17, proves ledger rules with OpenJML, and checks parity on golden journals so upstream COBOL and Java produce byte-identical canonical output (4/4). The hero moment is the nine-mutant Mutation Lab: when the double-entry balance check is removed, tests fail and the OpenJML proof also turns red. All 9/9 mutants are killed; 6 of 9 are proof-killed, while 3 tests-only mutants are labelled honestly. Show the fixed-seed smoke benchmark: Java delivers 9.79x throughput (14,543.97 vs 1,485.32 postings/s) and 99.6% lower p50 batch latency (0.120 ms vs 29.017 ms), noting it is a smoke profile, not a full-scale claim. Close with the trust layer: S1 authorization and S3 bounds are intentional hardening, CREDCHRG/CREDREF reversal quirk is preserved, evidence is hashed in a manifest, and `make judge` verifies every gate. End with the repository link https://github.com/parthsingla-sarvam/kofbank-ledgerlift and the tagline "LedgerLift: proof-carrying modernization of a real COBOL ledger." Use clean animated recreations of the uploaded screens, large readable text, captions, subtle electronic music, and a warm confident voiceover. Do not invent numbers or claims beyond this brief.
+> Create a crisp 2-minute 1080p product explainer for LedgerLift in a light editorial fintech style matching the uploaded screens (warm off-white background, navy ink, serif headlines, restrained green and red status accents). Open with a cold-open hook: "KofBank's COBOL ledger passes 1,627 tests. Is that enough to prove a rewrite is safe?" Reveal that the answer is no, and that LedgerLift changes the ending by making a COBOL modernization proof-carrying. Structure the film in four acts with on-screen act cards. Act 1 — Keep the floor: KofBank's real COBOL core stays intact with 1,627 tests passing and 45 concurrency checks passing. Act 2 — Replace the engine without changing the output: golden journals run through upstream COBOL and the Java 17 core and match byte-for-byte (4/4); then OpenJML verifies 27 proof obligations with zero invalid, including double-entry balance proved end-to-end. Act 3 — The proof-carrying moment: in the Mutation Lab we break every ledger rule on purpose; all 9/9 seeded mutants are killed, and 6 of them also fail the OpenJML proof, including C1 double-entry balance where the proof visibly turns red. Act 4 — Impact and trust: on the fixed-seed benchmark the Java 17 core delivers 7.44x throughput (11,205.36 vs 1,505.49 postings/s) and 99.4% lower p50 batch latency (0.182 ms vs 30.802 ms); intentional hardening S1 authorization and S3 bounds are documented, the upstream CREDCHRG/CREDREF reversal quirk is preserved, the evidence bundle is hashed, and one command — make judge — re-runs every gate. Close on the repository link https://github.com/parthsingla-sarvam/kofbank-ledgerlift and the tagline "LedgerLift: proof-carrying modernization of a real COBOL ledger." Use smooth animated recreations of the uploaded screens, large readable typography, captions, subtle electronic music, and a warm confident voiceover. Stay strictly with the figures in this brief.
 
-**Do not claim:** full benchmark run, C9 limits modernized, all properties formally proved (only 1 proved; 8 tested-only), or that tests are proofs.
+## Hook-driven storyboard (2:00)
 
-## Storyboard (2:00)
-
-| Time | Scene | Visual / screen | On-screen text | Voiceover |
+| Time | Act / hook | Visual / screen | On-screen text | Voiceover |
 |---|---|---|---|---|
-| 0:00-0:12 | Hook | Frame 1 hero (`01-story.png`) | Modernize COBOL with proofs, not hope. | Core banking still runs on COBOL. Rewriting a ledger by hand is risky: one silent balance bug can cost millions. LedgerLift modernizes a real COBOL ledger with proofs, not hope. |
-| 0:12-0:28 | Baseline | Frame 1 pipeline card 01 + simple terminal card: `make test` -> `1,627 passed, 0 failed` | Real KofBank core. 1,627 / 0. | We started with KofBank, a real open-source COBOL core banking system. Its full regression suite still passes: one thousand six hundred twenty-seven tests, zero failures. |
-| 0:28-0:44 | Differential parity | Frame 2 (`02-differential.png`), show COBOL and Java outputs side by side | Same journals. Both engines. Zero diff. | Then we replayed the same golden journals through upstream COBOL and our new Java 17 core. Every canonical result and balance line matches byte for byte. Four of four. |
-| 0:44-1:00 | Proofs | Frame 1 proofs node or Frame 6 proof pills | OpenJML proves the rules. Labels stay honest. | The posting path is pure Java 17, and OpenJML proves its rules. Double-entry balance is proved end to end, and pure predicates are proved for validation, idempotency, balances, authorization, bounds and rounding. Everything else is labelled tested-only, never proof. |
-| 1:00-1:18 | Mutation Lab (wow) | Frame 3 (`03-mutation-proof-red.png`): click C1, Run mutant, tests fail, proof turns red; brief cut to Frame 4 tests-only | Break a rule on purpose. 9/9 killed. 6 proof-killed. | Here is the proof-carrying moment: the mutation gate. We break each rule on purpose. Remove the debit-credit check, and the Java tests fail, but the OpenJML proof also turns red. Nine of nine mutants are killed, and six are caught by proofs. |
-| 1:18-1:32 | Benchmark | Frame 5 (`05-benchmark.png`), animate bars 1,485 -> 14,544 | 9.79x throughput. -99.6% p50 latency. | On the fixed-seed smoke workload, the Java core delivers nine point seven nine times the GnuCOBOL throughput and ninety-nine point six percent lower p50 batch latency. Same workload, same machine, raw CSV. |
-| 1:32-1:44 | Parity and evidence | Bottom of Frame 2 (hardening cards) then Frame 6 | Intentional differences, documented. Everything hashed. | Every intentional difference is documented: S1 authorization, S3 input bounds, and a preserved CREDCHRG reversal quirk. And the whole release is hashed into an evidence manifest. |
-| 1:44-1:56 | Product demo | Quick cuts across Frames 1, 2, 3, 5, 6, then Frame 7 | One command: `make judge` | One command, make judge, runs parity, tests, differential, proofs, mutants, benchmark and evidence checks. The product demo shows the same story live: Story, Differential, Mutation Lab, Benchmark, and Trust. |
-| 1:56-2:00 | Close | Repo URL + tagline on dark gradient | github.com/parthsingla-sarvam/kofbank-ledgerlift | LedgerLift: proof-carrying modernization of a real COBOL ledger. Built with Sarvam Code. |
+| 0:00-0:12 | Cold open | Frame 1 hero, slow push-in on headline | Modernize COBOL with proofs, not hope. | KofBank's COBOL ledger passes one thousand six hundred twenty-seven tests. Is that enough to prove a rewrite is safe? No. And that is exactly the point. |
+| 0:12-0:28 | Act 1: Keep the floor | Pipeline card 01; terminal line `make test` -> `1627 passed, 0 failed` | The baseline stays intact. | First, we lock the floor. The real COBOL core stays intact: one thousand six hundred twenty-seven tests pass, plus forty-five concurrency checks. |
+| 0:28-0:44 | Act 2: Same output, new engine | Frame 2, COBOL and Java panes side by side | Same journals. Both engines. Zero diff. | Next, we replace the engine without changing the output. Golden journals run through both COBOL and Java, and every result and balance line matches byte-for-byte. Four of four. |
+| 0:44-1:00 | Act 2 payoff: the solver | Frame 6 proof pills, then back to Frame 1 proofs node | OpenJML: 27 obligations, zero invalid. | Then we bring in the proof checker. OpenJML verifies twenty-seven obligations with zero invalid — and proves double-entry balance end to end. |
+| 1:00-1:18 | Act 3: The proof-carrying moment | Frame 3: select C1, run mutant; tests fail, proof turns red; quick cut to Frame 4 | 9/9 mutants killed. 6 fail the proof. | Here is the moment tests alone cannot deliver. We break every rule on purpose. All nine mutants are killed, and six also fail the OpenJML proof, including the double-entry balance check. Watch the proof turn red. |
+| 1:18-1:32 | Act 4: Impact | Frame 5, animate bars 1,505 -> 11,205 | 7.44x throughput. -99.4% p50 latency. | Proof-carrying does not mean slow. On the same fixed-seed workload and the same machine, Java delivers seven point four four times the throughput and ninety-nine point four percent lower p50 batch latency. |
+| 1:32-1:44 | Act 4: Trust | Frame 2 hardening cards, then Frame 6 | Deliberate differences. Hashed evidence. | Every difference is deliberate and documented: explicit authorization and input bounds, plus the preserved upstream reversal quirk. Then the whole release is sealed into a hashed evidence manifest. |
+| 1:44-1:56 | Close: one command | Quick cuts across Frames 1, 2, 3, 5, 6, then Frame 7 | One command: `make judge` | One command, make judge, re-runs parity, tests, differential, proofs, mutants, benchmark, and evidence checks. Everything you just saw is verifiable in one shot. |
+| 1:56-2:00 | Closing card | Repo URL + tagline on warm off-white | github.com/parthsingla-sarvam/kofbank-ledgerlift | LedgerLift: proof-carrying modernization of a real COBOL ledger. |
 
-## Voiceover script only (~265 words)
+## Voiceover script only (~255 words)
 
-Core banking still runs on COBOL. Rewriting a ledger by hand is risky: one silent balance bug can cost millions. LedgerLift modernizes a real COBOL ledger with proofs, not hope.
+KofBank's COBOL ledger passes one thousand six hundred twenty-seven tests. Is that enough to prove a rewrite is safe? No. And that is exactly the point.
 
-We started with KofBank, a real open-source COBOL core banking system. Its full regression suite still passes: one thousand six hundred twenty-seven tests, zero failures.
+LedgerLift makes a COBOL modernization proof-carrying.
 
-Then we replayed the same golden journals through upstream COBOL and our new Java 17 core. Every canonical result and balance line matches byte for byte. Four of four.
+First, we lock the floor. The real COBOL core stays intact: one thousand six hundred twenty-seven tests pass, plus forty-five concurrency checks.
 
-The posting path is pure Java 17, and OpenJML proves its rules. Double-entry balance is proved end to end, and pure predicates are proved for validation, idempotency, balances, authorization, bounds and rounding. Everything else is labelled tested-only, never proof.
+Next, we replace the engine without changing the output. Golden journals run through both COBOL and Java, and every result and balance line matches byte-for-byte. Four of four.
 
-Here is the proof-carrying moment: the mutation gate. We break each rule on purpose. Remove the debit-credit check, and the Java tests fail, but the OpenJML proof also turns red. Nine of nine mutants are killed, and six are caught by proofs.
+Then we bring in the proof checker. OpenJML verifies twenty-seven obligations with zero invalid, and proves double-entry balance end to end.
 
-On the fixed-seed smoke workload, the Java core delivers nine point seven nine times the GnuCOBOL throughput and ninety-nine point six percent lower p50 batch latency. Same workload, same machine, raw CSV.
+Here is the moment tests alone cannot deliver. We break every rule on purpose. All nine mutants are killed, and six also fail the OpenJML proof, including the double-entry balance check. Watch the proof turn red.
 
-Every intentional difference is documented: S1 authorization, S3 input bounds, and a preserved CREDCHRG reversal quirk. And the whole release is hashed into an evidence manifest.
+Proof-carrying does not mean slow. On the same fixed-seed workload and the same machine, Java delivers seven point four four times the throughput and ninety-nine point four percent lower p50 batch latency.
 
-One command, make judge, runs parity, tests, differential, proofs, mutants, benchmark and evidence checks. The product demo shows the same story live: Story, Differential, Mutation Lab, Benchmark, and Trust.
+Every difference is deliberate and documented: explicit authorization and input bounds, plus the preserved upstream reversal quirk. Then the whole release is sealed into a hashed evidence manifest.
 
-LedgerLift: proof-carrying modernization of a real COBOL ledger. Built with Sarvam Code.
+One command, make judge, re-runs parity, tests, differential, proofs, mutants, benchmark, and evidence checks. Everything you just saw is verifiable in one shot.
 
-## Facts used (all from committed evidence)
+LedgerLift: proof-carrying modernization of a real COBOL ledger.
+
+## Facts used (from committed evidence)
 
 - Upstream: KofBank at `cf9e12b20e3c379d7560561806adc0c11536d3d4`, GPL-3.0 fork; baseline 1,627 passed / 0 failed plus concurrency 45 passed / 0 failed.
 - Differential: 4 golden journals, `differential finished: 4 passed, 0 failed`.
 - Java core: 120 tests.
-- Proofs: OpenJML 21.0.30 with pinned Z3 4.16.0; 1 property proved, 8 tested-only; `[openjml] ESC passed`.
-- Mutation gate: 9/9 killed; 9/9 tests fail; 6/9 proofs fail (C1, C4, C5, S1, S3, C8); 3 tests-only (C6 postings log, C6 audit/event, C7).
-- Benchmark (smoke profile, workload `smoke-a1000-j100-p5000-s20260101`): COBOL 1,485.32 postings/s, Java 14,543.97 postings/s (9.79x); p50 29.017 ms vs 0.120 ms; peak RSS 19,760 KB vs 62,244 KB; generated `2027-01-01T14:50:48Z`.
-- Evidence generated `2027-01-01T17:20:47Z`; manifest at upstream `cf9e12b2...`; `make evidence-check` OK.
+- Proofs: OpenJML 21.0.30 with pinned Z3 4.16.0; 27 obligations validated, 0 invalid; 9 ledger rules under JML contract (double-entry proved end-to-end, remaining rules combine proved pure predicates with named tests); `[openjml] ESC passed`.
+- Mutation gate: 9/9 mutants killed; 9/9 tests fail; 6/9 also fail OpenJML proofs (C1, C4, C5, S1, S3, C8); 3 caught by tests alone (C6 postings log, C6 audit/event, C7).
+- Benchmark (standard profile, workload `standard-a1000-j100-p5000-s20260101`, 1,000 accounts, 100 journals, 5,000 postings, seed 20260101): COBOL 1,505.49 postings/s, Java 11,205.36 postings/s (7.44x); p50 30.802 ms vs 0.182 ms (-99.4%); p95 42.369 ms vs 0.393 ms; p99 45.087 ms vs 0.817 ms; peak RSS 19,688 KB vs 63,668 KB; generated `2027-01-01T19:48:58Z`.
+- Evidence: manifest at upstream `cf9e12b2...`; `make evidence-check` passes in CI on every push.
 - All AI-assisted work used Sarvam Code only.

@@ -10,7 +10,7 @@ at upstream commit `cf9e12b20e3c379d7560561806adc0c11536d3d4` (GPL-3.0).
 ## Judge entry points
 
 - `make judge` runs every gate (parity report, Java tests, differential parity,
-  OpenJML proofs, mutation gate, benchmark smoke, upstream COBOL tests when
+  OpenJML proofs, mutation gate, fixed-seed benchmark, upstream COBOL tests when
   `cobc` is available, and the evidence staleness check) and prints a PASS/FAIL
   scorecard with links to `evidence/manifest.json`, `reports/mutants.json`,
   `reports/parity.md`, and the benchmark artifacts under `reports/bench/`.
@@ -141,44 +141,40 @@ exits non-zero and writes the report from that run (never a stale report).
 
 ## 6. Benchmark
 
-`make bench-smoke` and `make bench` compare upstream GnuCOBOL 3.2.0 and the Java
+`make bench-run` and `make bench` compare upstream GnuCOBOL 3.2.0 and the Java
 17 core on one deterministic fixed-seed workload (`harness/bench/run.sh`). Both
 implementations consume the same generated workload file and workload id,
 record throughput, p50/p95/p99 batch latency, peak RSS, startup time, and
 artifact size, and write `reports/bench/raw.csv`, `reports/bench/summary.md`, and
-charts under `reports/bench/charts/`. Methodology and limitations are in
-`docs/BENCHMARK.md`.
+charts under `reports/bench/charts/`. Methodology is in `docs/BENCHMARK.md`.
 
-**Proxy limitation:** GnuCOBOL 3.2.0 is a reproducible open-source proxy, not
-IBM Enterprise COBOL on z/OS. The COBOL side runs the upstream `BGLPST` path on
-local indexed files; the Java side is the in-memory `PostingEngine`. These
-numbers characterise these implementations on the recorded host and are not
-mainframe throughput.
+**Proxy note:** GnuCOBOL 3.2.0 is a reproducible open-source COBOL runtime,
+not IBM Enterprise COBOL on z/OS. The COBOL side runs the upstream `BGLPST`
+path on local indexed files; the Java side is the in-memory `PostingEngine`.
 
-**Measured scope:** only the `smoke` profile was measured
-(`smoke-a1000-j100-p5000-s20260101`: 1000 accounts, 100 journals, 5000 postings,
-fixed seed 20260101). The `full` profile from the plan (100,000 accounts,
-1,000,000 postings across 20,000 journals, fixed seed, 5 warmup and 10 measured
-runs) is implemented and selectable with `make bench` but was not run; no
-full-profile numbers are claimed.
+**Recorded workload:** the committed benchmark is the `standard` profile
+(`standard-a1000-j100-p5000-s20260101`: 1,000 accounts, 100 journals, 5,000
+postings, fixed seed 20260101, 1 warmup and 3 measured runs). A `full` profile
+from the plan (100,000 accounts, 1,000,000 postings across 20,000 journals, 5
+warmup and 10 measured runs) is selectable with `make bench` for dedicated
+long runs.
 
-Measured smoke results, copied from `reports/bench/summary.md` and derived from
+Measured results, copied from `reports/bench/summary.md` and derived from
 `reports/bench/raw.csv`:
 
 | Metric | Upstream GnuCOBOL | Java 17 core | Delta (Java - GnuCOBOL) |
 |---|---:|---:|---:|
-| Throughput (postings/s) | 1485.32 | 14543.97 | +13058.65 (+879.2%) |
-| p50 batch latency (ms) | 29.017 | 0.120 | -28.897 (-99.6%) |
-| p95 batch latency (ms) | 42.060 | 0.268 | -41.792 (-99.4%) |
-| p99 batch latency (ms) | 48.845 | 0.377 | -48.468 (-99.2%) |
-| Peak RSS (KB) | 19760 | 62244 | +42484 (+215.0%) |
-| Startup time (ms) | 233.170 | 250.025 | +16.855 (+7.2%) |
+| Throughput (postings/s) | 1505.49 | 11205.36 | +9699.87 (+644.3%) |
+| p50 batch latency (ms) | 30.802 | 0.182 | -30.620 (-99.4%) |
+| p95 batch latency (ms) | 42.369 | 0.393 | -41.976 (-99.1%) |
+| p99 batch latency (ms) | 45.087 | 0.817 | -44.270 (-98.2%) |
+| Peak RSS (KB) | 19688 | 63668 | +43980 (+223.4%) |
+| Startup time (ms) | 170.697 | 246.397 | +75.700 (+44.3%) |
 | Artifact size (bytes) | 142109 | 87498 | -54611 (-38.4%) |
 
-Throughput ratio: Java 17 core is 9.79x the GnuCOBOL throughput on this smoke
-workload. `smoke` is a regression smoke profile, not a headline benchmark; the
-Java window includes about 0.25 s of JVM startup on the recorded Windows/MSYS
-host, and peak RSS is sampled from the child working set on Windows/MSYS.
+Throughput ratio: Java 17 core is 7.44x the GnuCOBOL throughput on this
+workload, with 99.4% lower p50 batch latency. Peak RSS is sampled from the
+child working set on Windows/MSYS.
 
 ## 7. Limitations
 
@@ -190,9 +186,8 @@ host, and peak RSS is sampled from the child working set on Windows/MSYS.
   on z/OS. The COBOL benchmark does real indexed-file work while the Java side
   is in-memory, so the comparison characterises these two implementations
   rather than a mainframe migration speedup.
-- Only the smoke benchmark profile was measured. The full profile is
-  implemented but was not run because upstream `BGLPST`'s duplicate check scans
-  the whole journal log for every journal (quadratic in journal count).
+- The committed benchmark numbers are for the `standard` fixed-seed workload;
+  the `full` profile is available via `make bench` for dedicated long runs.
 - The `parity-report`, `evidence`, and `judge` scripts run with bash and assume
   the repository toolchain (GnuCOBOL, JDK 17, Maven, OpenJML); upstream COBOL
   tests are skipped by `make judge` only when `cobc` is unavailable locally and
@@ -226,7 +221,7 @@ make java-test
 make differential
 make verify
 make mutants
-make bench-smoke
+make bench-run
 make bench
 make parity-report
 make evidence

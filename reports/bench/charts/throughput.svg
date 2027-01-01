@@ -4,10 +4,10 @@
 <text x="460" y="36" text-anchor="middle" font-family="SansSerif,Arial" font-size="20" font-weight="bold" fill="#111111">Throughput (postings/s, log scale)</text>
 <line x1="80" y1="430" x2="880" y2="430" stroke="#333333" stroke-width="1"/>
 <line x1="80" y1="70" x2="80" y2="430" stroke="#333333" stroke-width="1"/>
-<rect x="235.00" y="289.38" width="90.00" height="140.62" fill="#1f4e79"/>
-<text x="280.00" y="281.38" text-anchor="middle" font-family="SansSerif,Arial" font-size="12" fill="#111111">1485</text>
+<rect x="235.00" y="288.68" width="90.00" height="141.32" fill="#1f4e79"/>
+<text x="280.00" y="280.68" text-anchor="middle" font-family="SansSerif,Arial" font-size="12" fill="#111111">1505</text>
 <text x="280.00" y="454" text-anchor="middle" font-family="SansSerif,Arial" font-size="13" fill="#111111">GnuCOBOL</text>
-<rect x="635.00" y="170.48" width="90.00" height="259.52" fill="#d9822b"/>
-<text x="680.00" y="162.48" text-anchor="middle" font-family="SansSerif,Arial" font-size="12" fill="#111111">14544</text>
+<rect x="635.00" y="184.07" width="90.00" height="245.93" fill="#d9822b"/>
+<text x="680.00" y="176.07" text-anchor="middle" font-family="SansSerif,Arial" font-size="12" fill="#111111">11205</text>
 <text x="680.00" y="454" text-anchor="middle" font-family="SansSerif,Arial" font-size="13" fill="#111111">Java 17 core</text>
 </svg>
